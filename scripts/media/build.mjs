@@ -3,16 +3,20 @@
  *
  *   pnpm media:build
  *
- * Source: $MOONBASE_COMMANDER_REF, folders renders/rev1 and web (outside git).
+ * Sources, all outside git:
+ * - $MOONBASE_COMMANDER_REF, folders renders/rev1 and web: renders and the 3D model
+ * - $MOONBASE_WEB_CAPTURES: videos (*.mp4) and their posters (*.png), captured from the site itself
  * Output: .media/, served at /media and copied to the host by sync.sh. File names carry a content hash, so a file
  * never changes once it is published. The folder ends up holding exactly the files the manifest names.
  */
+import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { availableParallelism } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
 
 import prettier from 'prettier';
 import sharp from 'sharp';
@@ -22,6 +26,7 @@ import { optimiseModel } from './optimise-model.mjs';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const REF = resolve(process.env.MOONBASE_COMMANDER_REF ?? join(ROOT, '../electronics/moonbase-commander-ref'));
 const RENDERS = join(REF, 'renders/rev1');
+const CAPTURES = resolve(process.env.MOONBASE_WEB_CAPTURES ?? join(ROOT, '../moonbase-web-agents/media-sources'));
 const OUT = join(ROOT, '.media');
 const CACHE = join(ROOT, 'node_modules/.cache/media');
 const MANIFEST = join(ROOT, 'media/manifest.json');
@@ -143,14 +148,31 @@ async function buildModel({ name, file }) {
   return { name, entry: { file: path, bytes: data.length }, outputs: [{ path, data }] };
 }
 
+/** Videos arrive encoded for the web, so they are only copied. */
+async function buildVideo(file) {
+  const name = basename(file, '.mp4');
+  const data = await readFile(file);
+  const { stdout } = await promisify(execFile)('ffprobe', [
+    ...['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'json'],
+    file,
+  ]);
+  const { width, height } = JSON.parse(stdout).streams[0];
+  const path = `${name}.${hashOf(data)}.mp4`;
+
+  return { name, entry: { file: path, width, height, bytes: data.length }, outputs: [{ path, data }] };
+}
+
+const list = async (folder, pattern) =>
+  (await readdir(folder))
+    .filter((file) => pattern.test(file))
+    .sort()
+    .map((file) => join(folder, file));
+
+const listCaptures = (pattern) => (existsSync(CAPTURES) ? list(CAPTURES, pattern) : []);
+
 async function findImages() {
   const presentation = join(RENDERS, 'presentation/full');
   const boards = join(RENDERS, 'boards');
-  const list = async (folder, pattern) =>
-    (await readdir(folder))
-      .filter((file) => pattern.test(file))
-      .sort()
-      .map((file) => join(folder, file));
 
   return [
     // The sheet with all variants is for print; the site shows the variants one by one.
@@ -164,6 +186,7 @@ async function findImages() {
       file,
       sizes: BOARD_SIZES,
     })),
+    ...(await listCaptures(/\.png$/)).map((file) => ({ name: basename(file, '.png'), file, sizes: STILL_SIZES })),
   ];
 }
 
@@ -174,20 +197,35 @@ if (!existsSync(RENDERS)) {
   throw new Error(`No renders at ${RENDERS}. Set MOONBASE_COMMANDER_REF to the moonbase-commander-ref folder.`);
 }
 
+const videoFiles = await listCaptures(/\.mp4$/);
+const known = JSON.parse(await readFile(MANIFEST, 'utf8').catch(() => '{}')).videos ?? {};
+const missing = Object.keys(known).filter((name) => !videoFiles.some((file) => basename(file, '.mp4') === name));
+
+// Without this check the build would quietly drop a video that a page uses
+if (missing.length > 0) {
+  throw new Error(`No ${missing.map((name) => `${name}.mp4`).join(', ')} in ${CAPTURES}. Set MOONBASE_WEB_CAPTURES.`);
+}
+
 await mkdir(CACHE, { recursive: true });
 
 const images = await mapLimit(await findImages(), buildImage);
 const sequences = [await buildSequence(TURNTABLE)];
 const models = await mapLimit(MODELS, buildModel);
+const videos = await mapLimit(videoFiles, buildVideo);
 
 await rm(OUT, { recursive: true, force: true });
-for (const { path, data } of [...images, ...sequences, ...models].flatMap(({ outputs }) => outputs)) {
+for (const { path, data } of [...images, ...sequences, ...models, ...videos].flatMap(({ outputs }) => outputs)) {
   await mkdir(dirname(join(OUT, path)), { recursive: true });
   await writeFile(join(OUT, path), data);
 }
 
 const entries = (items) => Object.fromEntries(items.map(({ name, entry }) => [name, entry]));
-const manifest = { images: entries(images), models: entries(models), sequences: entries(sequences) };
+const manifest = {
+  images: entries(images),
+  models: entries(models),
+  sequences: entries(sequences),
+  videos: entries(videos),
+};
 await mkdir(dirname(MANIFEST), { recursive: true });
 await writeFile(
   MANIFEST,
@@ -211,4 +249,7 @@ for (const { name, entry } of sequences) {
 }
 for (const { name, entry } of models) {
   console.log(`${name}.glb  ${megabytes(entry.bytes)}`);
+}
+for (const { name, entry } of videos) {
+  console.log(`${name}.mp4  ${megabytes(entry.bytes)}`);
 }

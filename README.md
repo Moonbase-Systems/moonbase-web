@@ -36,7 +36,8 @@ needs no token.
 ## Media
 
 Images, the turntable and the 3D model are not in git. `pnpm media:build` makes them from the renders in
-`$MOONBASE_COMMANDER_REF` (default `../electronics/moonbase-commander-ref`) and writes:
+`$MOONBASE_COMMANDER_REF` (default `../electronics/moonbase-commander-ref`) and from the videos and posters in
+`$MOONBASE_WEB_CAPTURES` (default `../moonbase-web-agents/media-sources`). Videos are copied as they are. It writes:
 
 - `.media/`, served at `/media`. File names carry a content hash, so browsers may cache them forever.
 - `media/manifest.json`, committed: which files this version of the site expects.

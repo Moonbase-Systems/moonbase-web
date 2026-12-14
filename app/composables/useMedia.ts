@@ -3,6 +3,7 @@ import manifest from '../../media/manifest.json';
 export type MediaImageName = keyof typeof manifest.images;
 export type MediaModelName = keyof typeof manifest.models;
 export type MediaSequenceName = keyof typeof manifest.sequences;
+export type MediaVideoName = keyof typeof manifest.videos;
 
 interface EncodedImage {
   file: string;
@@ -24,6 +25,12 @@ export interface MediaSequence {
   width: number;
   height: number;
   frameUrl: (index: number) => string;
+}
+
+export interface MediaVideo {
+  src: string;
+  width: number;
+  height: number;
 }
 
 const mediaUrl = (file: string) => `/media/${file}`;
@@ -60,4 +67,12 @@ export function getMediaSequence(name: MediaSequenceName, displayWidth: number):
 
 export function getMediaModelUrl(name: MediaModelName): string {
   return mediaUrl(manifest.models[name].file);
+}
+
+export function getMediaVideo(name: MediaVideoName): MediaVideo {
+  // While the manifest lists no videos, its type has no entries to look up
+  const videos: Record<string, Omit<MediaVideo, 'src'> & { file: string }> = manifest.videos;
+  const { file, width, height } = videos[name] as (typeof videos)[string];
+
+  return { src: mediaUrl(file), width, height };
 }
