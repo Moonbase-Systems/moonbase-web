@@ -18,6 +18,8 @@ const { t, n } = useI18n();
 const MARGIN = 16;
 const ROW_GAP = 10;
 const ELBOW = 18;
+/** Height of the zoom buttons in the bottom right corner, with the gap above them. */
+const BUTTONS = 34;
 
 /** Elements by the place of their callout. Vue does not promise the order of a template ref array. */
 const labels: (HTMLElement | null)[] = [];
@@ -100,7 +102,7 @@ function place(points: readonly ScreenPoint[], strength: number, width: number, 
       .filter(({ wanted }) => (wanted === side) !== swapped)
       .map(({ index }) => ({ index, ...points[index]!, height: labels[index]?.offsetHeight ?? 0 }))
       .sort((a, b) => a.y - b.y);
-    const tops = spread(column, height);
+    const tops = spread(column, side === 'right' ? height - BUTTONS : height);
 
     for (const [row, { index, x, y, height: own }] of column.entries()) {
       const label = labels[index];
