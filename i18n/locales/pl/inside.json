@@ -4,6 +4,7 @@
       "alt": "{name}, przekrój przez złącza na obu krawędziach.",
       "text": "Przekrój przez złącza, którymi moduł styka się z sąsiadami."
     },
+    "cutFaces": "Powierzchnie cięcia mają umowne kolory: obudowa jest pomarańczowa, a płytki zielone.",
     "exploded": {
       "alt": "{name}, widok rozstrzelony: części obudowy i płytki rozsunięte w pionie.",
       "text": "Części modułu rozsunięte w kolejności, w jakiej leżą w obudowie."
