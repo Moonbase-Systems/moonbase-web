@@ -25,12 +25,26 @@ needs no token.
 | `pnpm typecheck`                | Vue and TypeScript types                                 |
 | `pnpm test`                     | Unit tests                                               |
 | `pnpm build`                    | Production build with prerendered pages                  |
+| `pnpm media:build`              | Web media from the renders, see below                    |
 | `pnpm qa:stills --out <folder>` | Stills of every page, in both languages and at two sizes |
 
 ## Content
 
 - `app/data/commander.ts` is the only place a Commander number lives. Pages and panels read it.
 - Texts are in `i18n/locales/{pl,en}`, one file per feature. Polish is served at `/`, English at `/en`.
+
+## Media
+
+Images, the turntable and the 3D model are not in git. `pnpm media:build` makes them from the renders in
+`$MOONBASE_COMMANDER_REF` (default `../electronics/moonbase-commander-ref`) and writes:
+
+- `.media/`, served at `/media`. File names carry a content hash, so browsers may cache them forever.
+- `media/manifest.json`, committed: which files this version of the site expects.
+
+Pages never write a file name. They use `<MediaStill>` or the functions in `app/composables/useMedia.ts`.
+
+`MEDIA_SYNC_TARGET=<admin>@<host> scripts/media/sync.sh` copies `.media/` to the host. Sync before deploying a version
+with a new manifest. The container reads the folder named by `MEDIA_DIR`.
 
 ## Deployment
 
