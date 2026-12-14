@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { ComponentPublicInstance } from 'vue';
 
+import { isRenderMode } from '~/utils/render-mode';
+
 import TakeApartFallback from './TakeApartFallback.vue';
 
 /** three.js and the model data load only when the section is close. */
@@ -42,9 +44,7 @@ watch(near, (visible) => {
   }
 });
 onMounted(() => {
-  const query = new URLSearchParams(window.location.search);
-
-  if (query.has('render')) {
+  if (isRenderMode()) {
     start();
   }
 });
