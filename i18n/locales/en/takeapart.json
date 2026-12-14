@@ -17,7 +17,7 @@
         "joint": "Edges of two modules with the contacts and the lock",
         "ports": "Rear wall of Core with two USB-C ports"
       },
-      "note": "This browser cannot show the 3D model smoothly, so here are the same views as pictures.",
+      "note": "This browser cannot show the 3D model smoothly, so here is a recording of the same view.",
       "video": "Recording: the Commander row being taken apart"
     },
     "lead": "Turn the row, pick a module and pull its layers apart. The model comes straight from the CAD files.",

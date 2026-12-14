@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { ComponentPublicInstance } from 'vue';
+
 import TakeApartFallback from './TakeApartFallback.vue';
 
 /** three.js and the model data load only when the section is close. */
@@ -11,10 +13,9 @@ const TakeApart = defineAsyncComponent({
 });
 
 const { t } = useI18n();
-const titleId = useId();
 
-const root = useTemplateRef<HTMLElement>('root');
-const near = useElementVisibility(root, { rootMargin: '600px 0px' });
+const section = useTemplateRef<ComponentPublicInstance>('section');
+const near = useElementVisibility(section, { rootMargin: '600px 0px' });
 const mode = ref<'waiting' | 'live' | 'fallback'>('waiting');
 
 function hasWebGL(): boolean {
@@ -50,30 +51,21 @@ onMounted(() => {
 </script>
 
 <template>
-  <section
-    ref="root"
-    :aria-labelledby="titleId"
-    class="gap-xx-lg flex flex-col"
+  <PageSection
+    ref="section"
+    :title="t('takeapart.title')"
     :class="{ 'min-h-[90rem]': mode !== 'fallback' }"
   >
-    <header class="gap-x-sm flex max-w-[64rem] flex-col">
-      <h2
-        :id="titleId"
-        class="text-numeric-lg font-light"
-      >
-        {{ t('takeapart.title') }}
-      </h2>
-      <p
-        v-if="mode !== 'fallback'"
-        class="text-body-lg text-on-surface-dim"
-      >
-        {{ t('takeapart.lead') }}
-      </p>
-    </header>
+    <p
+      v-if="mode !== 'fallback'"
+      class="text-body-lg text-on-surface-dim max-w-[64rem]"
+    >
+      {{ t('takeapart.lead') }}
+    </p>
     <TakeApart
       v-if="mode === 'live'"
       @unsupported="mode = 'fallback'"
     />
     <TakeApartFallback v-else-if="mode === 'fallback'" />
-  </section>
+  </PageSection>
 </template>

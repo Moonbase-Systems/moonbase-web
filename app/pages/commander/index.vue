@@ -55,7 +55,7 @@ const rowContents = computed(() => {
       </ul>
     </PageSection>
 
-    <!-- Mount point: take-apart 3D panel (Web 3D) -->
+    <TakeApartPanel />
 
     <PageSection :title="t('commander.connection.title')">
       <div class="gap-x-md gap-y-xxx-huge grid grid-cols-1 md:grid-cols-2">
