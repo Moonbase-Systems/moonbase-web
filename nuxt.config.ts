@@ -54,6 +54,10 @@ export default defineNuxtConfig({
   ],
   // moonbase-core is public, so no token is needed to download it.
   extends: [[CORE_LAYER_PATH, { install: true }]],
+  fonts: {
+    // @nuxt/fonts would preload this font from /fonts, while the page loads the copy in /_nuxt: 13 KB for nothing
+    families: [{ name: 'Lalezar', preload: false }],
+  },
   security: {
     enabled: !IS_DEV,
     // Loading the turntable takes hundreds of requests, and the site has no API to protect.
