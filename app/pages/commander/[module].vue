@@ -54,6 +54,8 @@ useSeoMeta({
       </div>
     </PageSection>
 
+    <ModuleInside :id="id" />
+
     <PageSection :title="t('commander.boards.title')">
       <p class="text-body-lg max-w-prose">{{ t('commander.boards.body') }}</p>
       <BoardGallery :id="id" />

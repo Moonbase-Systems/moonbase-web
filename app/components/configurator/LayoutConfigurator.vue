@@ -52,27 +52,18 @@ function group<Axis extends keyof Configuration>(
 
 <template>
   <PageSection :title="t('configurator.title')">
-    <div class="gap-md lg:gap-xx-lg grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_32rem]">
-      <div class="gap-md flex min-w-0 flex-col">
+    <div class="gap-md lg:gap-x-xx-lg flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_32rem] lg:grid-rows-[auto_1fr]">
+      <!-- Stays in view on narrow screens, where the options are below it -->
+      <div class="bg-surface py-xxx-sm sticky top-0 z-10 lg:static lg:py-0">
         <MediaStill
           :name="variant.image"
           :alt="alt"
           sizes="(min-width: 1024px) 75vw, 100vw"
           class="border-line aspect-video w-full border object-cover"
         />
-        <div class="gap-x-sm md:gap-md grid grid-cols-2 md:grid-cols-5">
-          <BaseMetric
-            v-for="{ id, value, unit } in values"
-            :key="id"
-            :label="t(`configurator.values.${id}`)"
-            :value="value"
-            :unit="unit"
-            class="min-w-0 max-md:first:col-span-2"
-          />
-        </div>
       </div>
 
-      <div class="gap-md flex flex-col">
+      <div class="gap-md flex flex-col lg:col-start-2 lg:row-span-2 lg:row-start-1">
         <BaseOptionGroup
           v-for="{ axis, title, options } in groups"
           :key="axis"
@@ -88,6 +79,17 @@ function group<Axis extends keyof Configuration>(
           />
         </BaseOptionGroup>
         <p class="text-body-sm text-on-surface-dim">{{ t('configurator.note') }}</p>
+      </div>
+
+      <div class="gap-x-sm md:gap-md grid grid-cols-2 content-start md:grid-cols-5">
+        <BaseMetric
+          v-for="{ id, value, unit } in values"
+          :key="id"
+          :label="t(`configurator.values.${id}`)"
+          :value="value"
+          :unit="unit"
+          class="min-w-0 max-md:first:col-span-2"
+        />
       </div>
     </div>
   </PageSection>

@@ -1,0 +1,17 @@
+{
+  "inside": {
+    "contacts": {
+      "alt": "{name}, section through the connectors on both edges.",
+      "text": "Section through the connectors that touch the neighbouring modules."
+    },
+    "exploded": {
+      "alt": "{name}, exploded view: parts of the enclosure and boards moved apart vertically.",
+      "text": "The parts of the module moved apart in the order in which they sit in the enclosure."
+    },
+    "length": {
+      "alt": "{name}, section along the module.",
+      "text": "Section along the module, from the rear to the front."
+    },
+    "title": "Inside"
+  }
+}
