@@ -1,0 +1,226 @@
+{
+  "takeapart": {
+    "canvas": "3D model of the Commander row. Arrow keys turn it, plus and minus zoom.",
+    "controls": {
+      "explode": "Separation",
+      "hint": "Drag to rotate",
+      "lights": "LEDs and screens",
+      "module": "Module",
+      "off": "Off",
+      "on": "On",
+      "reset": "Reset rotation",
+      "row": "Whole row",
+      "view": "View",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out"
+    },
+    "fallback": {
+      "alt": {
+        "core": "The core module from above at an angle",
+        "joint": "Edges of two modules with the contacts and the lock",
+        "ports": "Rear wall of the core with two USB-C sockets"
+      },
+      "note": "This browser cannot show the 3D model smoothly, so here are the same views as pictures.",
+      "video": "Recording: the Commander row being taken apart"
+    },
+    "lead": "Turn the row, pick a module and pull its layers apart. The model comes straight from the CAD files.",
+    "legend": "Parts shown",
+    "loading": "Loading the model",
+    "metrics": {
+      "boards": "Boards",
+      "depth": "Depth",
+      "height": "Height",
+      "leds": "RGB LEDs",
+      "modules": "Modules",
+      "width": "Width"
+    },
+    "parts": {
+      "battery": {
+        "name": "Li-Po cell",
+        "note": "{capacity} mAh"
+      },
+      "bay": {
+        "name": "Bay",
+        "note": "{width} mm"
+      },
+      "bayContacts": {
+        "name": "Insert contacts",
+        "note": "{count} pins"
+      },
+      "carrier": {
+        "name": "Carrier board",
+        "note": "{controller}"
+      },
+      "channel": {
+        "name": "Channel strip",
+        "note": "{width} mm"
+      },
+      "chocKeys": {
+        "name": "Kailh Choc keys",
+        "note": "{count} pcs"
+      },
+      "chocKeysDeck": {
+        "name": "Kailh Choc keys",
+        "note": "{count} pcs"
+      },
+      "core": {
+        "name": "Core",
+        "note": "{width} mm"
+      },
+      "coreBoard": {
+        "name": "Core board",
+        "note": "power and buses"
+      },
+      "deck": {
+        "name": "ScreenKey deck",
+        "note": "insert"
+      },
+      "deckBoard": {
+        "name": "Deck board",
+        "note": "{controller}"
+      },
+      "encoder-deck": {
+        "name": "Encoder deck",
+        "note": "insert"
+      },
+      "encoderBoard": {
+        "name": "Encoder board"
+      },
+      "fader": {
+        "name": "Motorised fader",
+        "note": "{travel} mm travel"
+      },
+      "floor": {
+        "name": "Floor",
+        "note": "3D print, PETG"
+      },
+      "insertDeck": {
+        "name": "ScreenKey deck",
+        "note": "front insert"
+      },
+      "insertEncoderDeck": {
+        "name": "Encoder deck",
+        "note": "rear insert"
+      },
+      "keyPlate": {
+        "name": "Key plate"
+      },
+      "knobsChannel": {
+        "name": "Encoder knobs",
+        "note": "⌀ {diameter} mm"
+      },
+      "knobsMaster": {
+        "name": "Encoder knobs",
+        "note": "⌀ {diameter} mm"
+      },
+      "latch": {
+        "name": "Latch slider"
+      },
+      "lid": {
+        "name": "Lid",
+        "note": "3D print, PETG"
+      },
+      "lock": {
+        "name": "Lock bar"
+      },
+      "master": {
+        "name": "Master strip",
+        "note": "{width} mm"
+      },
+      "panelBoard": {
+        "name": "Main board",
+        "note": "{controller}"
+      },
+      "pogo": {
+        "name": "Pogo contacts",
+        "note": "{count} pins, {pitch} mm pitch"
+      },
+      "ring": {
+        "name": "LED ring",
+        "note": "{count} LEDs"
+      },
+      "screen": {
+        "name": "Touch screen",
+        "note": "{inches}″, {width} × {height} px"
+      },
+      "screenKeys": {
+        "name": "ScreenKey",
+        "note": "{count} × {width} × {height} px"
+      },
+      "speaker": {
+        "name": "Speaker"
+      },
+      "tongues": {
+        "name": "Lock tongues"
+      },
+      "usbData": {
+        "name": "USB-C",
+        "note": "data"
+      },
+      "usbPower": {
+        "name": "USB-C",
+        "note": "PD power"
+      }
+    },
+    "steps": {
+      "bay": {
+        "label": "Bay",
+        "text": "Two inserts lift out from above. Spring contacts wait for them at the bottom.",
+        "title": "Bay"
+      },
+      "channel": {
+        "label": "Channel",
+        "text": "The motorised fader hangs under the lid, and two encoders stand on their own board with LED rings.",
+        "title": "Channel strip"
+      },
+      "core": {
+        "label": "Core",
+        "text": "Touch screen, speaker and keys above one board that distributes power and the buses.",
+        "title": "Core"
+      },
+      "deck": {
+        "label": "Deck",
+        "text": "Nine keys with their own displays, and a cell that keeps the deck working away from the row.",
+        "title": "ScreenKey deck"
+      },
+      "encoder-deck": {
+        "label": "Encoder deck",
+        "text": "Four encoders with LED rings and a line of Choc keys in the enclosure of an insert.",
+        "title": "Encoder deck"
+      },
+      "joint": {
+        "label": "Joint",
+        "text": "The lock tongues pull the modules together, and the pogo contacts meet head-on.",
+        "title": "The joint between modules"
+      },
+      "layers": {
+        "label": "Layers",
+        "text": "Floors, boards, lids and knobs separate at shared heights. The inserts leave the bay in one piece.",
+        "title": "The whole row, layer by layer"
+      },
+      "master": {
+        "label": "Master",
+        "text": "Built like the channel strip, in a wider enclosure and with larger knobs.",
+        "title": "Master strip"
+      },
+      "ports": {
+        "label": "Ports",
+        "text": "Two USB-C sockets in the core: one for data, one for power.",
+        "title": "Rear wall"
+      },
+      "row": {
+        "label": "Row",
+        "text": "The modules stand locked in one row and report as one controller.",
+        "title": "One device"
+      }
+    },
+    "title": "Take it apart",
+    "tour": "Step by step",
+    "views": {
+      "hero": "Front",
+      "joint": "Joint",
+      "rear": "Ports",
+      "top": "Top"
+    }
+  }
+}

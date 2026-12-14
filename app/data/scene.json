@@ -1,0 +1,3638 @@
+{
+  "credits": [
+    {
+      "author": "omriharel",
+      "changes": "Modified: our cap keeps the saddle, the side ribs and the hollow underside, and has a new socket and a white centre stripe.",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "part": "fader cap",
+      "parts": "fader-cap$",
+      "source": "https://www.thingiverse.com/thing:4557896",
+      "title": "Fader cap for slide potentiometer (4x1 mm)"
+    }
+  ],
+  "explode": {
+    "gap": 10,
+    "insert_lift": 393.3,
+    "layers": {
+      "0": 0.0,
+      "1": 18.7,
+      "10": 243.4,
+      "11": 285.4,
+      "12": 329.4,
+      "3": 59.6,
+      "4": 78.6,
+      "5": 98.6,
+      "6": 145.0,
+      "7": 166.0,
+      "8": 199.9,
+      "9": 228.6
+    },
+    "spread": 30
+  },
+  "generator": "cad/web/export_web.py",
+  "glb": {
+    "axes": "The root node turns and scales the model to glTF (Y up, metres). Below it everything is in mm: x along the row, y away from the operator, z up.",
+    "detail": "full",
+    "file": "row-b1.glb",
+    "root": "row-b1"
+  },
+  "layers": [
+    "lid-screws",
+    "floor",
+    "floor-fittings",
+    "main-board",
+    "standoffs",
+    "upper-board",
+    "rings-and-speaker",
+    "under-lid-plates",
+    "under-lid-parts",
+    "key-boards",
+    "diffusers",
+    "lid",
+    "caps"
+  ],
+  "layouts": [
+    { "id": "B1", "order": ["channel", "channel", "master", "core", ["deck", "encoder-deck"], "cap"], "width": 483.0 },
+    { "id": "B2", "order": ["channel", "channel", "master", ["deck", "encoder-deck"], "core", "cap"], "width": 483.0 },
+    { "id": "B3", "order": [["deck", "encoder-deck"], "channel", "channel", "master", "core", "cap"], "width": 483.0 },
+    {
+      "id": "B4",
+      "order": ["channel", "channel", "master", "core", ["encoder-deck", "encoder-deck"], "cap"],
+      "width": 483.0
+    },
+    { "id": "B5", "order": ["channel", "channel", "master", "core", ["deck", "deck"], "cap"], "width": 483.0 },
+    { "id": "B6", "order": ["channel", "channel", "master", "core", ["encoder-deck", "deck"], "cap"], "width": 483.0 },
+    {
+      "id": "B7",
+      "order": ["channel", "channel", "master", "core", ["deck", "encoder-deck"], ["deck", "encoder-deck"], "cap"],
+      "width": 618.0
+    },
+    { "id": "B8", "order": ["channel", "channel", "master", "core", ["encoder-deck", "blank"], "cap"], "width": 483.0 },
+    { "id": "B9", "order": ["deck_solo"], "width": 112.4 },
+    { "id": "B10", "order": ["channel", "channel", "master", "core", ["encoder-deck", null]], "width": 474.4 },
+    { "id": "B11", "order": ["channel", "channel", "master", "core", ["deck", "encoder-deck"], "cap"], "width": 483.0 }
+  ],
+  "materials": {
+    "leds": ["led-bar", "led-key-amber", "led-key-green", "led-key-red", "led-key-white", "led-ring", "led-status"],
+    "screens": [
+      "screen-7b",
+      "screen-key-1",
+      "screen-key-2",
+      "screen-key-3",
+      "screen-key-4",
+      "screen-key-5",
+      "screen-key-6",
+      "screen-key-7",
+      "screen-key-8",
+      "screen-key-9"
+    ]
+  },
+  "module_gap": 0.6,
+  "modules": [
+    {
+      "bay": null,
+      "boards": { "ring-channel": 2, "strip-channel": 1, "strip-encoders-channel": 1 },
+      "contacts": { "pogo_left": 9, "pogo_right": 9 },
+      "explode": {
+        "gap": 9,
+        "layers": {
+          "0": 0.0,
+          "1": 15.8,
+          "10": 185.1,
+          "11": 226.1,
+          "12": 233.7,
+          "3": 53.7,
+          "4": 67.2,
+          "5": 86.2,
+          "6": 114.9,
+          "7": 132.2,
+          "8": 165.1
+        }
+      },
+      "id": "0-channel",
+      "index": 0,
+      "kind": "channel",
+      "leds": { "addressable": 32, "status": 0 },
+      "origin": [0.0, 0.0, 0.0],
+      "parts": 32,
+      "plan": "strip",
+      "size": [39.4, 236.0, 35.5]
+    },
+    {
+      "bay": null,
+      "boards": { "ring-channel": 2, "strip-channel": 1, "strip-encoders-channel": 1 },
+      "contacts": { "pogo_left": 9, "pogo_right": 9 },
+      "explode": {
+        "gap": 9,
+        "layers": {
+          "0": 0.0,
+          "1": 15.8,
+          "10": 185.1,
+          "11": 226.1,
+          "12": 233.7,
+          "3": 53.7,
+          "4": 67.2,
+          "5": 86.2,
+          "6": 114.9,
+          "7": 132.2,
+          "8": 165.1
+        }
+      },
+      "id": "1-channel",
+      "index": 1,
+      "kind": "channel",
+      "leds": { "addressable": 32, "status": 0 },
+      "origin": [40.0, 0.0, 0.0],
+      "parts": 32,
+      "plan": "strip",
+      "size": [39.4, 236.0, 35.5]
+    },
+    {
+      "bay": null,
+      "boards": { "ring-master": 2, "strip-encoders-master": 1, "strip-master": 1 },
+      "contacts": { "pogo_left": 9, "pogo_right": 9 },
+      "explode": {
+        "gap": 9,
+        "layers": {
+          "0": 0.0,
+          "1": 15.8,
+          "10": 183.1,
+          "11": 224.1,
+          "12": 231.2,
+          "3": 53.7,
+          "4": 67.2,
+          "5": 84.2,
+          "6": 112.9,
+          "7": 128.2,
+          "8": 161.1
+        }
+      },
+      "id": "2-master",
+      "index": 2,
+      "kind": "master",
+      "leds": { "addressable": 32, "status": 0 },
+      "origin": [80.0, 0.0, 0.0],
+      "parts": 32,
+      "plan": "strip",
+      "size": [59.4, 236.0, 35.5]
+    },
+    {
+      "bay": null,
+      "boards": { "core": 1, "core-keys": 1, "core-lightbar": 2, "core-side-key": 2, "nfc-antenna": 1 },
+      "contacts": { "pogo_left": 9, "pogo_right": 9 },
+      "explode": {
+        "gap": 14,
+        "layers": {
+          "0": 0.0,
+          "1": 20.8,
+          "10": 178.85,
+          "11": 224.85,
+          "12": 240.85,
+          "3": 63.7,
+          "5": 82.2,
+          "6": 120.2,
+          "8": 140.45,
+          "9": 163.85
+        }
+      },
+      "id": "3-core",
+      "index": 3,
+      "kind": "core",
+      "leds": { "addressable": 20, "status": 0 },
+      "origin": [140.0, 0.0, 0.0],
+      "parts": 48,
+      "plan": "core",
+      "size": [199.4, 236.0, 35.5]
+    },
+    {
+      "bay": null,
+      "boards": { "bay": 1, "bay-pogo": 2 },
+      "contacts": { "bay_pins": 16, "pogo_left": 9, "pogo_right": 9 },
+      "explode": {
+        "gap": 14,
+        "layers": { "0": 0.0, "1": 22.7, "11": 158.8, "3": 67.6, "4": 90.6, "8": 91.7, "9": 114.8 }
+      },
+      "id": "4-bay",
+      "index": 4,
+      "kind": "bay",
+      "leds": { "addressable": 0, "status": 0 },
+      "origin": [340.0, 0.0, 0.0],
+      "parts": 33,
+      "plan": "bay",
+      "size": [134.4, 236.0, 35.5]
+    },
+    {
+      "bay": "front",
+      "boards": { "nfc-antenna": 1, "screenkey-deck": 1 },
+      "contacts": { "bay_pads": 8 },
+      "explode": {
+        "gap": 10,
+        "layers": { "0": 0.0, "1": 15.6, "10": 107.4, "11": 145.1, "2": 30.1, "3": 49.0, "7": 63.4, "8": 84.8 }
+      },
+      "id": "4-deck",
+      "index": 4,
+      "kind": "deck",
+      "leds": { "addressable": 0, "status": 1 },
+      "origin": [351.0, 0.0, 4.3],
+      "parts": 36,
+      "plan": "deck",
+      "size": [112.4, 117.7, 31.2]
+    },
+    {
+      "bay": "rear",
+      "boards": { "encoder-deck": 1, "encoder-deck-encoders": 1, "encoder-deck-keys": 1, "ring-channel": 4 },
+      "contacts": { "bay_pads": 8 },
+      "explode": {
+        "gap": 14,
+        "layers": {
+          "0": 0.0,
+          "1": 19.6,
+          "10": 156.8,
+          "11": 198.5,
+          "12": 214.5,
+          "3": 37.0,
+          "4": 53.4,
+          "5": 73.4,
+          "6": 107.1,
+          "8": 124.95,
+          "9": 140.5
+        }
+      },
+      "id": "4-encoder-deck",
+      "index": 4,
+      "kind": "encoder-deck",
+      "leds": { "addressable": 67, "status": 0 },
+      "origin": [351.0, 118.3, 4.3],
+      "parts": 31,
+      "plan": "encoder-deck",
+      "size": [112.4, 117.7, 31.2]
+    },
+    {
+      "bay": null,
+      "boards": {},
+      "contacts": {},
+      "explode": { "gap": 0, "layers": {} },
+      "id": "5-cap",
+      "index": 5,
+      "kind": "cap",
+      "leds": { "addressable": 0, "status": 0 },
+      "origin": [475.0, 0.0, 0.0],
+      "parts": 3,
+      "plan": "cap",
+      "size": [8.0, 236.0, 35.5]
+    }
+  ],
+  "parts": [
+    {
+      "board": null,
+      "box": [
+        [1.1, 1.1, 0.8],
+        [38.3, 234.9, 6.8]
+      ],
+      "dir": [0, 0, -1],
+      "id": "0-channel/screws-lid",
+      "layer": 0,
+      "module": "0-channel",
+      "stand_in": false,
+      "step": "lid_screws"
+    },
+    {
+      "board": null,
+      "box": [
+        [2.0, 2.0, 0.0],
+        [37.4, 234.0, 1.5]
+      ],
+      "dir": null,
+      "id": "0-channel/feet",
+      "layer": 1,
+      "module": "0-channel",
+      "stand_in": false,
+      "step": "floor"
+    },
+    {
+      "board": null,
+      "box": [
+        [0.0, 0.0, 1.5],
+        [39.4, 236.0, 33.5]
+      ],
+      "dir": null,
+      "id": "0-channel/floor",
+      "layer": 1,
+      "module": "0-channel",
+      "stand_in": false,
+      "step": "floor"
+    },
+    {
+      "board": null,
+      "box": [
+        [4.7, 4.25, 5.0],
+        [34.2, 231.75, 8.0]
+      ],
+      "dir": null,
+      "id": "0-channel/inserts-boards",
+      "layer": 1,
+      "module": "0-channel",
+      "stand_in": false,
+      "step": "floor"
+    },
+    {
+      "board": null,
+      "box": [
+        [1.25, 1.25, 3.51],
+        [38.15, 234.75, 6.51]
+      ],
+      "dir": null,
+      "id": "0-channel/inserts-lid",
+      "layer": 1,
+      "module": "0-channel",
+      "stand_in": false,
+      "step": "lid"
+    },
+    {
+      "board": null,
+      "box": [
+        [6.75, 123.25, 1.5],
+        [32.25, 224.75, 4.5]
+      ],
+      "dir": null,
+      "id": "0-channel/inserts-wedge",
+      "layer": 1,
+      "module": "0-channel",
+      "stand_in": false,
+      "step": "floor"
+    },
+    {
+      "board": null,
+      "box": [
+        [30.4, -0.2, 3.1],
+        [38.2, 151.45, 8.8]
+      ],
+      "dir": [0, 0, 1],
+      "id": "0-channel/lock-bar",
+      "layer": 1,
+      "module": "0-channel",
+      "stand_in": false,
+      "step": "lock"
+    },
+    {
+      "board": null,
+      "box": [
+        [32.1, 15.0, 3.8],
+        [41.35, 25.0, 15.0]
+      ],
+      "dir": [0, 0, 1],
+      "id": "0-channel/lock-block-0",
+      "layer": 1,
+      "module": "0-channel",
+      "stand_in": false,
+      "step": "lock"
+    },
+    {
+      "board": null,
+      "box": [
+        [32.1, 71.0, 3.8],
+        [41.35, 79.0, 15.0]
+      ],
+      "dir": [0, 0, 1],
+      "id": "0-channel/lock-block-1",
+      "layer": 1,
+      "module": "0-channel",
+      "stand_in": false,
+      "step": "lock"
+    },
+    {
+      "board": null,
+      "box": [
+        [32.1, 125.0, 3.8],
+        [41.35, 135.0, 15.0]
+      ],
+      "dir": [0, 0, 1],
+      "id": "0-channel/lock-block-2",
+      "layer": 1,
+      "module": "0-channel",
+      "stand_in": false,
+      "step": "lock"
+    },
+    {
+      "board": null,
+      "box": [
+        [32.1, 140.5, 3.8],
+        [41.35, 149.5, 15.0]
+      ],
+      "dir": [0, 0, 1],
+      "id": "0-channel/lock-block-3",
+      "layer": 1,
+      "module": "0-channel",
+      "stand_in": false,
+      "step": "lock"
+    },
+    {
+      "board": null,
+      "box": [
+        [2.7, 186.55, 10.12],
+        [36.7, 223.45, 13.58]
+      ],
+      "dir": null,
+      "id": "0-channel/nuts-pogo",
+      "layer": 1,
+      "module": "0-channel",
+      "stand_in": false,
+      "step": "pogo_ears"
+    },
+    {
+      "board": null,
+      "box": [
+        [0.0, 186.75, 10.55],
+        [39.4, 223.25, 13.15]
+      ],
+      "dir": null,
+      "id": "0-channel/screws-pogo",
+      "layer": 1,
+      "module": "0-channel",
+      "stand_in": false,
+      "step": "pogo_ears"
+    },
+    {
+      "board": "strip-channel",
+      "box": [
+        [-0.32, 2.5, 8.0],
+        [40.5, 233.5, 14.1]
+      ],
+      "dir": null,
+      "id": "0-channel/board-carrier",
+      "layer": 3,
+      "module": "0-channel",
+      "stand_in": false,
+      "step": "carrier"
+    },
+    {
+      "board": null,
+      "box": [
+        [4.55, 4.1, 4.6],
+        [34.35, 231.9, 11.6]
+      ],
+      "dir": [0, 0, 1],
+      "id": "0-channel/screws-boards",
+      "layer": 3,
+      "module": "0-channel",
+      "stand_in": false,
+      "step": "board_screws"
+    },
+    {
+      "board": null,
+      "box": [
+        [6.8, 157.6, 6.0],
+        [32.6, 226.4, 12.0]
+      ],
+      "dir": [0, 0, -1],
+      "id": "0-channel/screws-standoff-bottom",
+      "layer": 3,
+      "module": "0-channel",
+      "stand_in": false,
+      "step": "carrier"
+    },
+    {
+      "board": null,
+      "box": [
+        [6.7, 157.5, 9.6],
+        [32.7, 226.5, 19.6]
+      ],
+      "dir": null,
+      "id": "0-channel/standoffs",
+      "layer": 4,
+      "module": "0-channel",
+      "stand_in": false,
+      "step": "carrier"
+    },
+    {
+      "board": "strip-encoders-channel",
+      "box": [
+        [4.7, 156.5, 9.6],
+        [34.7, 227.5, 47.9]
+      ],
+      "dir": [0, 0, 1],
+      "id": "0-channel/board-encoders",
+      "layer": 5,
+      "module": "0-channel",
+      "stand_in": false,
+      "step": "enc_board"
+    },
+    {
+      "board": null,
+      "box": [
+        [6.8, 157.6, 17.2],
+        [32.6, 226.4, 23.2]
+      ],
+      "dir": [0, 0, 1],
+      "id": "0-channel/screws-standoff-top",
+      "layer": 5,
+      "module": "0-channel",
+      "stand_in": false,
+      "step": "standoff_top"
+    },
+    {
+      "board": "ring-channel",
+      "box": [
+        [4.7, 158.5, 28.2],
+        [34.7, 188.5, 29.8]
+      ],
+      "dir": [0, 0, 1],
+      "id": "0-channel/board-ring-0",
+      "layer": 6,
+      "module": "0-channel",
+      "stand_in": false,
+      "step": "rings"
+    },
+    {
+      "board": "ring-channel",
+      "box": [
+        [4.7, 199.5, 28.2],
+        [34.7, 229.5, 29.8]
+      ],
+      "dir": [0, 0, 1],
+      "id": "0-channel/board-ring-1",
+      "layer": 6,
+      "module": "0-channel",
+      "stand_in": false,
+      "step": "rings"
+    },
+    {
+      "board": null,
+      "box": [
+        [14.7, 37.0, 26.0],
+        [24.7, 97.0, 27.0]
+      ],
+      "dir": [0, 0, -1],
+      "id": "0-channel/fader-pads",
+      "layer": 7,
+      "module": "0-channel",
+      "stand_in": false,
+      "step": "fader"
+    },
+    {
+      "board": null,
+      "box": [
+        [2.5, 37.0, 23.5],
+        [36.9, 97.0, 26.0]
+      ],
+      "dir": null,
+      "id": "0-channel/fader-straps",
+      "layer": 7,
+      "module": "0-channel",
+      "stand_in": false,
+      "step": "fader_straps"
+    },
+    {
+      "board": null,
+      "box": [
+        [2.1, 38.1, 21.5],
+        [37.3, 95.9, 29.5]
+      ],
+      "dir": [0, 0, -1],
+      "id": "0-channel/screws-fader-strap",
+      "layer": 7,
+      "module": "0-channel",
+      "stand_in": false,
+      "step": "fader_straps"
+    },
+    {
+      "board": null,
+      "box": [
+        [10.7, 3.0, 5.6],
+        [28.7, 152.0, 41.7]
+      ],
+      "dir": [0, 0, -1],
+      "id": "0-channel/fader",
+      "layer": 8,
+      "module": "0-channel",
+      "stand_in": false,
+      "step": "fader"
+    },
+    {
+      "board": null,
+      "box": [
+        [5.7, 159.5, 30.7],
+        [33.7, 187.5, 35.5]
+      ],
+      "dir": [0, 0, -1],
+      "id": "0-channel/ring-diffuser-0",
+      "layer": 10,
+      "module": "0-channel",
+      "stand_in": false,
+      "step": "diffusers"
+    },
+    {
+      "board": null,
+      "box": [
+        [5.7, 200.5, 30.7],
+        [33.7, 228.5, 35.5]
+      ],
+      "dir": [0, 0, -1],
+      "id": "0-channel/ring-diffuser-1",
+      "layer": 10,
+      "module": "0-channel",
+      "stand_in": false,
+      "step": "diffusers"
+    },
+    {
+      "board": null,
+      "box": [
+        [2.25, 38.25, 26.0],
+        [37.15, 95.75, 29.0]
+      ],
+      "dir": null,
+      "id": "0-channel/inserts-fader",
+      "layer": 11,
+      "module": "0-channel",
+      "stand_in": false,
+      "step": "lid"
+    },
+    {
+      "board": null,
+      "box": [
+        [0.0, 0.0, 3.5],
+        [39.4, 236.0, 35.5]
+      ],
+      "dir": null,
+      "id": "0-channel/lid",
+      "layer": 11,
+      "module": "0-channel",
+      "stand_in": false,
+      "step": "lid"
+    },
+    {
+      "board": null,
+      "box": [
+        [13.9, 64.0, 37.7],
+        [25.5, 90.0, 47.41]
+      ],
+      "dir": [0, 0, 1],
+      "id": "0-channel/fader-cap",
+      "layer": 12,
+      "module": "0-channel",
+      "stand_in": false,
+      "step": "knobs"
+    },
+    {
+      "board": null,
+      "box": [
+        [8.95, 162.75, 36.9],
+        [30.45, 184.25, 53.9]
+      ],
+      "dir": [0, 0, 1],
+      "id": "0-channel/knob-0",
+      "layer": 12,
+      "module": "0-channel",
+      "stand_in": false,
+      "step": "knobs"
+    },
+    {
+      "board": null,
+      "box": [
+        [8.95, 203.75, 36.9],
+        [30.45, 225.25, 53.9]
+      ],
+      "dir": [0, 0, 1],
+      "id": "0-channel/knob-1",
+      "layer": 12,
+      "module": "0-channel",
+      "stand_in": false,
+      "step": "knobs"
+    },
+    {
+      "board": null,
+      "box": [
+        [1.1, 1.1, 0.8],
+        [38.3, 234.9, 6.8]
+      ],
+      "dir": [0, 0, -1],
+      "id": "1-channel/screws-lid",
+      "layer": 0,
+      "module": "1-channel",
+      "stand_in": false,
+      "step": "lid_screws"
+    },
+    {
+      "board": null,
+      "box": [
+        [2.0, 2.0, 0.0],
+        [37.4, 234.0, 1.5]
+      ],
+      "dir": null,
+      "id": "1-channel/feet",
+      "layer": 1,
+      "module": "1-channel",
+      "stand_in": false,
+      "step": "floor"
+    },
+    {
+      "board": null,
+      "box": [
+        [0.0, 0.0, 1.5],
+        [39.4, 236.0, 33.5]
+      ],
+      "dir": null,
+      "id": "1-channel/floor",
+      "layer": 1,
+      "module": "1-channel",
+      "stand_in": false,
+      "step": "floor"
+    },
+    {
+      "board": null,
+      "box": [
+        [4.7, 4.25, 5.0],
+        [34.2, 231.75, 8.0]
+      ],
+      "dir": null,
+      "id": "1-channel/inserts-boards",
+      "layer": 1,
+      "module": "1-channel",
+      "stand_in": false,
+      "step": "floor"
+    },
+    {
+      "board": null,
+      "box": [
+        [1.25, 1.25, 3.51],
+        [38.15, 234.75, 6.51]
+      ],
+      "dir": null,
+      "id": "1-channel/inserts-lid",
+      "layer": 1,
+      "module": "1-channel",
+      "stand_in": false,
+      "step": "lid"
+    },
+    {
+      "board": null,
+      "box": [
+        [6.75, 123.25, 1.5],
+        [32.25, 224.75, 4.5]
+      ],
+      "dir": null,
+      "id": "1-channel/inserts-wedge",
+      "layer": 1,
+      "module": "1-channel",
+      "stand_in": false,
+      "step": "floor"
+    },
+    {
+      "board": null,
+      "box": [
+        [30.4, -0.2, 3.1],
+        [38.2, 151.45, 8.8]
+      ],
+      "dir": [0, 0, 1],
+      "id": "1-channel/lock-bar",
+      "layer": 1,
+      "module": "1-channel",
+      "stand_in": false,
+      "step": "lock"
+    },
+    {
+      "board": null,
+      "box": [
+        [32.1, 15.0, 3.8],
+        [41.35, 25.0, 15.0]
+      ],
+      "dir": [0, 0, 1],
+      "id": "1-channel/lock-block-0",
+      "layer": 1,
+      "module": "1-channel",
+      "stand_in": false,
+      "step": "lock"
+    },
+    {
+      "board": null,
+      "box": [
+        [32.1, 71.0, 3.8],
+        [41.35, 79.0, 15.0]
+      ],
+      "dir": [0, 0, 1],
+      "id": "1-channel/lock-block-1",
+      "layer": 1,
+      "module": "1-channel",
+      "stand_in": false,
+      "step": "lock"
+    },
+    {
+      "board": null,
+      "box": [
+        [32.1, 125.0, 3.8],
+        [41.35, 135.0, 15.0]
+      ],
+      "dir": [0, 0, 1],
+      "id": "1-channel/lock-block-2",
+      "layer": 1,
+      "module": "1-channel",
+      "stand_in": false,
+      "step": "lock"
+    },
+    {
+      "board": null,
+      "box": [
+        [32.1, 140.5, 3.8],
+        [41.35, 149.5, 15.0]
+      ],
+      "dir": [0, 0, 1],
+      "id": "1-channel/lock-block-3",
+      "layer": 1,
+      "module": "1-channel",
+      "stand_in": false,
+      "step": "lock"
+    },
+    {
+      "board": null,
+      "box": [
+        [2.7, 186.55, 10.12],
+        [36.7, 223.45, 13.58]
+      ],
+      "dir": null,
+      "id": "1-channel/nuts-pogo",
+      "layer": 1,
+      "module": "1-channel",
+      "stand_in": false,
+      "step": "pogo_ears"
+    },
+    {
+      "board": null,
+      "box": [
+        [0.0, 186.75, 10.55],
+        [39.4, 223.25, 13.15]
+      ],
+      "dir": null,
+      "id": "1-channel/screws-pogo",
+      "layer": 1,
+      "module": "1-channel",
+      "stand_in": false,
+      "step": "pogo_ears"
+    },
+    {
+      "board": "strip-channel",
+      "box": [
+        [-0.32, 2.5, 8.0],
+        [40.5, 233.5, 14.1]
+      ],
+      "dir": null,
+      "id": "1-channel/board-carrier",
+      "layer": 3,
+      "module": "1-channel",
+      "stand_in": false,
+      "step": "carrier"
+    },
+    {
+      "board": null,
+      "box": [
+        [4.55, 4.1, 4.6],
+        [34.35, 231.9, 11.6]
+      ],
+      "dir": [0, 0, 1],
+      "id": "1-channel/screws-boards",
+      "layer": 3,
+      "module": "1-channel",
+      "stand_in": false,
+      "step": "board_screws"
+    },
+    {
+      "board": null,
+      "box": [
+        [6.8, 157.6, 6.0],
+        [32.6, 226.4, 12.0]
+      ],
+      "dir": [0, 0, -1],
+      "id": "1-channel/screws-standoff-bottom",
+      "layer": 3,
+      "module": "1-channel",
+      "stand_in": false,
+      "step": "carrier"
+    },
+    {
+      "board": null,
+      "box": [
+        [6.7, 157.5, 9.6],
+        [32.7, 226.5, 19.6]
+      ],
+      "dir": null,
+      "id": "1-channel/standoffs",
+      "layer": 4,
+      "module": "1-channel",
+      "stand_in": false,
+      "step": "carrier"
+    },
+    {
+      "board": "strip-encoders-channel",
+      "box": [
+        [4.7, 156.5, 9.6],
+        [34.7, 227.5, 47.9]
+      ],
+      "dir": [0, 0, 1],
+      "id": "1-channel/board-encoders",
+      "layer": 5,
+      "module": "1-channel",
+      "stand_in": false,
+      "step": "enc_board"
+    },
+    {
+      "board": null,
+      "box": [
+        [6.8, 157.6, 17.2],
+        [32.6, 226.4, 23.2]
+      ],
+      "dir": [0, 0, 1],
+      "id": "1-channel/screws-standoff-top",
+      "layer": 5,
+      "module": "1-channel",
+      "stand_in": false,
+      "step": "standoff_top"
+    },
+    {
+      "board": "ring-channel",
+      "box": [
+        [4.7, 158.5, 28.2],
+        [34.7, 188.5, 29.8]
+      ],
+      "dir": [0, 0, 1],
+      "id": "1-channel/board-ring-0",
+      "layer": 6,
+      "module": "1-channel",
+      "stand_in": false,
+      "step": "rings"
+    },
+    {
+      "board": "ring-channel",
+      "box": [
+        [4.7, 199.5, 28.2],
+        [34.7, 229.5, 29.8]
+      ],
+      "dir": [0, 0, 1],
+      "id": "1-channel/board-ring-1",
+      "layer": 6,
+      "module": "1-channel",
+      "stand_in": false,
+      "step": "rings"
+    },
+    {
+      "board": null,
+      "box": [
+        [14.7, 37.0, 26.0],
+        [24.7, 97.0, 27.0]
+      ],
+      "dir": [0, 0, -1],
+      "id": "1-channel/fader-pads",
+      "layer": 7,
+      "module": "1-channel",
+      "stand_in": false,
+      "step": "fader"
+    },
+    {
+      "board": null,
+      "box": [
+        [2.5, 37.0, 23.5],
+        [36.9, 97.0, 26.0]
+      ],
+      "dir": null,
+      "id": "1-channel/fader-straps",
+      "layer": 7,
+      "module": "1-channel",
+      "stand_in": false,
+      "step": "fader_straps"
+    },
+    {
+      "board": null,
+      "box": [
+        [2.1, 38.1, 21.5],
+        [37.3, 95.9, 29.5]
+      ],
+      "dir": [0, 0, -1],
+      "id": "1-channel/screws-fader-strap",
+      "layer": 7,
+      "module": "1-channel",
+      "stand_in": false,
+      "step": "fader_straps"
+    },
+    {
+      "board": null,
+      "box": [
+        [10.7, 3.0, 5.6],
+        [28.7, 152.0, 41.7]
+      ],
+      "dir": [0, 0, -1],
+      "id": "1-channel/fader",
+      "layer": 8,
+      "module": "1-channel",
+      "stand_in": false,
+      "step": "fader"
+    },
+    {
+      "board": null,
+      "box": [
+        [5.7, 159.5, 30.7],
+        [33.7, 187.5, 35.5]
+      ],
+      "dir": [0, 0, -1],
+      "id": "1-channel/ring-diffuser-0",
+      "layer": 10,
+      "module": "1-channel",
+      "stand_in": false,
+      "step": "diffusers"
+    },
+    {
+      "board": null,
+      "box": [
+        [5.7, 200.5, 30.7],
+        [33.7, 228.5, 35.5]
+      ],
+      "dir": [0, 0, -1],
+      "id": "1-channel/ring-diffuser-1",
+      "layer": 10,
+      "module": "1-channel",
+      "stand_in": false,
+      "step": "diffusers"
+    },
+    {
+      "board": null,
+      "box": [
+        [2.25, 38.25, 26.0],
+        [37.15, 95.75, 29.0]
+      ],
+      "dir": null,
+      "id": "1-channel/inserts-fader",
+      "layer": 11,
+      "module": "1-channel",
+      "stand_in": false,
+      "step": "lid"
+    },
+    {
+      "board": null,
+      "box": [
+        [0.0, 0.0, 3.5],
+        [39.4, 236.0, 35.5]
+      ],
+      "dir": null,
+      "id": "1-channel/lid",
+      "layer": 11,
+      "module": "1-channel",
+      "stand_in": false,
+      "step": "lid"
+    },
+    {
+      "board": null,
+      "box": [
+        [13.9, 64.0, 37.7],
+        [25.5, 90.0, 47.41]
+      ],
+      "dir": [0, 0, 1],
+      "id": "1-channel/fader-cap",
+      "layer": 12,
+      "module": "1-channel",
+      "stand_in": false,
+      "step": "knobs"
+    },
+    {
+      "board": null,
+      "box": [
+        [8.95, 162.75, 36.9],
+        [30.45, 184.25, 53.9]
+      ],
+      "dir": [0, 0, 1],
+      "id": "1-channel/knob-0",
+      "layer": 12,
+      "module": "1-channel",
+      "stand_in": false,
+      "step": "knobs"
+    },
+    {
+      "board": null,
+      "box": [
+        [8.95, 203.75, 36.9],
+        [30.45, 225.25, 53.9]
+      ],
+      "dir": [0, 0, 1],
+      "id": "1-channel/knob-1",
+      "layer": 12,
+      "module": "1-channel",
+      "stand_in": false,
+      "step": "knobs"
+    },
+    {
+      "board": null,
+      "box": [
+        [1.1, 1.1, 0.8],
+        [58.3, 234.9, 6.8]
+      ],
+      "dir": [0, 0, -1],
+      "id": "2-master/screws-lid",
+      "layer": 0,
+      "module": "2-master",
+      "stand_in": false,
+      "step": "lid_screws"
+    },
+    {
+      "board": null,
+      "box": [
+        [2.0, 2.0, 0.0],
+        [57.4, 234.0, 1.5]
+      ],
+      "dir": null,
+      "id": "2-master/feet",
+      "layer": 1,
+      "module": "2-master",
+      "stand_in": false,
+      "step": "floor"
+    },
+    {
+      "board": null,
+      "box": [
+        [0.0, 0.0, 1.5],
+        [59.4, 236.0, 33.5]
+      ],
+      "dir": null,
+      "id": "2-master/floor",
+      "layer": 1,
+      "module": "2-master",
+      "stand_in": false,
+      "step": "floor"
+    },
+    {
+      "board": null,
+      "box": [
+        [4.7, 4.25, 5.0],
+        [54.7, 231.75, 8.0]
+      ],
+      "dir": null,
+      "id": "2-master/inserts-boards",
+      "layer": 1,
+      "module": "2-master",
+      "stand_in": false,
+      "step": "floor"
+    },
+    {
+      "board": null,
+      "box": [
+        [1.25, 1.25, 3.51],
+        [58.15, 234.75, 6.51]
+      ],
+      "dir": null,
+      "id": "2-master/inserts-lid",
+      "layer": 1,
+      "module": "2-master",
+      "stand_in": false,
+      "step": "lid"
+    },
+    {
+      "board": null,
+      "box": [
+        [11.25, 11.25, 1.5],
+        [48.25, 229.75, 4.5]
+      ],
+      "dir": null,
+      "id": "2-master/inserts-wedge",
+      "layer": 1,
+      "module": "2-master",
+      "stand_in": false,
+      "step": "floor"
+    },
+    {
+      "board": null,
+      "box": [
+        [50.4, -0.2, 3.1],
+        [58.2, 151.45, 8.8]
+      ],
+      "dir": [0, 0, 1],
+      "id": "2-master/lock-bar",
+      "layer": 1,
+      "module": "2-master",
+      "stand_in": false,
+      "step": "lock"
+    },
+    {
+      "board": null,
+      "box": [
+        [52.1, 15.0, 3.8],
+        [61.35, 25.0, 15.0]
+      ],
+      "dir": [0, 0, 1],
+      "id": "2-master/lock-block-0",
+      "layer": 1,
+      "module": "2-master",
+      "stand_in": false,
+      "step": "lock"
+    },
+    {
+      "board": null,
+      "box": [
+        [52.1, 71.0, 3.8],
+        [61.35, 79.0, 15.0]
+      ],
+      "dir": [0, 0, 1],
+      "id": "2-master/lock-block-1",
+      "layer": 1,
+      "module": "2-master",
+      "stand_in": false,
+      "step": "lock"
+    },
+    {
+      "board": null,
+      "box": [
+        [52.1, 125.0, 3.8],
+        [61.35, 135.0, 15.0]
+      ],
+      "dir": [0, 0, 1],
+      "id": "2-master/lock-block-2",
+      "layer": 1,
+      "module": "2-master",
+      "stand_in": false,
+      "step": "lock"
+    },
+    {
+      "board": null,
+      "box": [
+        [52.1, 140.5, 3.8],
+        [61.35, 149.5, 15.0]
+      ],
+      "dir": [0, 0, 1],
+      "id": "2-master/lock-block-3",
+      "layer": 1,
+      "module": "2-master",
+      "stand_in": false,
+      "step": "lock"
+    },
+    {
+      "board": null,
+      "box": [
+        [2.7, 186.55, 10.12],
+        [56.7, 223.45, 13.58]
+      ],
+      "dir": null,
+      "id": "2-master/nuts-pogo",
+      "layer": 1,
+      "module": "2-master",
+      "stand_in": false,
+      "step": "pogo_ears"
+    },
+    {
+      "board": null,
+      "box": [
+        [0.0, 186.75, 10.55],
+        [59.4, 223.25, 13.15]
+      ],
+      "dir": null,
+      "id": "2-master/screws-pogo",
+      "layer": 1,
+      "module": "2-master",
+      "stand_in": false,
+      "step": "pogo_ears"
+    },
+    {
+      "board": "strip-master",
+      "box": [
+        [-0.32, 2.5, 8.0],
+        [60.5, 233.5, 14.1]
+      ],
+      "dir": null,
+      "id": "2-master/board-carrier",
+      "layer": 3,
+      "module": "2-master",
+      "stand_in": false,
+      "step": "carrier"
+    },
+    {
+      "board": null,
+      "box": [
+        [4.55, 4.1, 4.6],
+        [54.85, 231.9, 11.6]
+      ],
+      "dir": [0, 0, 1],
+      "id": "2-master/screws-boards",
+      "layer": 3,
+      "module": "2-master",
+      "stand_in": false,
+      "step": "board_screws"
+    },
+    {
+      "board": null,
+      "box": [
+        [10.8, 157.6, 6.0],
+        [48.6, 225.4, 12.0]
+      ],
+      "dir": [0, 0, -1],
+      "id": "2-master/screws-standoff-bottom",
+      "layer": 3,
+      "module": "2-master",
+      "stand_in": false,
+      "step": "carrier"
+    },
+    {
+      "board": null,
+      "box": [
+        [10.7, 157.5, 9.6],
+        [48.7, 225.5, 17.6]
+      ],
+      "dir": null,
+      "id": "2-master/standoffs",
+      "layer": 4,
+      "module": "2-master",
+      "stand_in": false,
+      "step": "carrier"
+    },
+    {
+      "board": "strip-encoders-master",
+      "box": [
+        [7.7, 156.5, 9.6],
+        [51.7, 226.5, 45.9]
+      ],
+      "dir": [0, 0, 1],
+      "id": "2-master/board-encoders",
+      "layer": 5,
+      "module": "2-master",
+      "stand_in": false,
+      "step": "enc_board"
+    },
+    {
+      "board": null,
+      "box": [
+        [10.8, 157.6, 15.2],
+        [48.6, 225.4, 21.2]
+      ],
+      "dir": [0, 0, 1],
+      "id": "2-master/screws-standoff-top",
+      "layer": 5,
+      "module": "2-master",
+      "stand_in": false,
+      "step": "standoff_top"
+    },
+    {
+      "board": "ring-master",
+      "box": [
+        [10.7, 154.5, 26.2],
+        [48.7, 192.5, 27.8]
+      ],
+      "dir": [0, 0, 1],
+      "id": "2-master/board-ring-0",
+      "layer": 6,
+      "module": "2-master",
+      "stand_in": false,
+      "step": "rings"
+    },
+    {
+      "board": "ring-master",
+      "box": [
+        [10.7, 195.5, 26.2],
+        [48.7, 233.5, 27.8]
+      ],
+      "dir": [0, 0, 1],
+      "id": "2-master/board-ring-1",
+      "layer": 6,
+      "module": "2-master",
+      "stand_in": false,
+      "step": "rings"
+    },
+    {
+      "board": null,
+      "box": [
+        [24.7, 37.0, 26.0],
+        [34.7, 97.0, 27.0]
+      ],
+      "dir": [0, 0, -1],
+      "id": "2-master/fader-pads",
+      "layer": 7,
+      "module": "2-master",
+      "stand_in": false,
+      "step": "fader"
+    },
+    {
+      "board": null,
+      "box": [
+        [12.5, 37.0, 23.5],
+        [46.9, 97.0, 26.0]
+      ],
+      "dir": null,
+      "id": "2-master/fader-straps",
+      "layer": 7,
+      "module": "2-master",
+      "stand_in": false,
+      "step": "fader_straps"
+    },
+    {
+      "board": null,
+      "box": [
+        [12.1, 38.1, 21.5],
+        [47.3, 95.9, 29.5]
+      ],
+      "dir": [0, 0, -1],
+      "id": "2-master/screws-fader-strap",
+      "layer": 7,
+      "module": "2-master",
+      "stand_in": false,
+      "step": "fader_straps"
+    },
+    {
+      "board": null,
+      "box": [
+        [20.7, 3.0, 5.6],
+        [38.7, 152.0, 41.7]
+      ],
+      "dir": [0, 0, -1],
+      "id": "2-master/fader",
+      "layer": 8,
+      "module": "2-master",
+      "stand_in": false,
+      "step": "fader"
+    },
+    {
+      "board": null,
+      "box": [
+        [11.7, 155.5, 28.7],
+        [47.7, 191.5, 35.5]
+      ],
+      "dir": [0, 0, -1],
+      "id": "2-master/ring-diffuser-0",
+      "layer": 10,
+      "module": "2-master",
+      "stand_in": false,
+      "step": "diffusers"
+    },
+    {
+      "board": null,
+      "box": [
+        [11.7, 196.5, 28.7],
+        [47.7, 232.5, 35.5]
+      ],
+      "dir": [0, 0, -1],
+      "id": "2-master/ring-diffuser-1",
+      "layer": 10,
+      "module": "2-master",
+      "stand_in": false,
+      "step": "diffusers"
+    },
+    {
+      "board": null,
+      "box": [
+        [12.25, 38.25, 26.0],
+        [47.15, 95.75, 29.0]
+      ],
+      "dir": null,
+      "id": "2-master/inserts-fader",
+      "layer": 11,
+      "module": "2-master",
+      "stand_in": false,
+      "step": "lid"
+    },
+    {
+      "board": null,
+      "box": [
+        [0.0, 0.0, 3.5],
+        [59.4, 236.0, 35.5]
+      ],
+      "dir": null,
+      "id": "2-master/lid",
+      "layer": 11,
+      "module": "2-master",
+      "stand_in": false,
+      "step": "lid"
+    },
+    {
+      "board": null,
+      "box": [
+        [23.9, 64.0, 37.7],
+        [35.5, 90.0, 47.41]
+      ],
+      "dir": [0, 0, 1],
+      "id": "2-master/fader-cap",
+      "layer": 12,
+      "module": "2-master",
+      "stand_in": false,
+      "step": "knobs"
+    },
+    {
+      "board": null,
+      "box": [
+        [14.7, 158.5, 37.4],
+        [44.7, 188.5, 47.4]
+      ],
+      "dir": [0, 0, 1],
+      "id": "2-master/knob-0",
+      "layer": 12,
+      "module": "2-master",
+      "stand_in": false,
+      "step": "knobs"
+    },
+    {
+      "board": null,
+      "box": [
+        [14.7, 199.5, 37.4],
+        [44.7, 229.5, 47.4]
+      ],
+      "dir": [0, 0, 1],
+      "id": "2-master/knob-1",
+      "layer": 12,
+      "module": "2-master",
+      "stand_in": false,
+      "step": "knobs"
+    },
+    {
+      "board": null,
+      "box": [
+        [1.1, 1.1, 0.8],
+        [198.3, 234.9, 6.8]
+      ],
+      "dir": [0, 0, -1],
+      "id": "3-core/screws-lid",
+      "layer": 0,
+      "module": "3-core",
+      "stand_in": false,
+      "step": "lid_screws"
+    },
+    {
+      "board": null,
+      "box": [
+        [2.0, 2.0, 0.0],
+        [197.4, 234.0, 1.5]
+      ],
+      "dir": null,
+      "id": "3-core/feet",
+      "layer": 1,
+      "module": "3-core",
+      "stand_in": false,
+      "step": "floor"
+    },
+    {
+      "board": null,
+      "box": [
+        [0.0, 0.0, 1.5],
+        [199.4, 236.0, 33.5]
+      ],
+      "dir": null,
+      "id": "3-core/floor",
+      "layer": 1,
+      "module": "3-core",
+      "stand_in": false,
+      "step": "floor"
+    },
+    {
+      "board": null,
+      "box": [
+        [4.7, 4.95, 5.0],
+        [194.7, 232.45, 8.0]
+      ],
+      "dir": null,
+      "id": "3-core/inserts-boards",
+      "layer": 1,
+      "module": "3-core",
+      "stand_in": false,
+      "step": "floor"
+    },
+    {
+      "board": null,
+      "box": [
+        [1.25, 1.25, 3.51],
+        [198.15, 234.75, 6.51]
+      ],
+      "dir": null,
+      "id": "3-core/inserts-lid",
+      "layer": 1,
+      "module": "3-core",
+      "stand_in": false,
+      "step": "lid"
+    },
+    {
+      "board": null,
+      "box": [
+        [42.25, 6.25, 1.5],
+        [157.25, 229.75, 4.5]
+      ],
+      "dir": null,
+      "id": "3-core/inserts-wedge",
+      "layer": 1,
+      "module": "3-core",
+      "stand_in": false,
+      "step": "floor"
+    },
+    {
+      "board": null,
+      "box": [
+        [190.4, -0.2, 3.1],
+        [198.2, 151.45, 8.8]
+      ],
+      "dir": [0, 0, 1],
+      "id": "3-core/lock-bar",
+      "layer": 1,
+      "module": "3-core",
+      "stand_in": false,
+      "step": "lock"
+    },
+    {
+      "board": null,
+      "box": [
+        [192.1, 15.0, 3.8],
+        [201.35, 25.0, 15.0]
+      ],
+      "dir": [0, 0, 1],
+      "id": "3-core/lock-block-0",
+      "layer": 1,
+      "module": "3-core",
+      "stand_in": false,
+      "step": "lock"
+    },
+    {
+      "board": null,
+      "box": [
+        [192.1, 71.0, 3.8],
+        [201.35, 79.0, 15.0]
+      ],
+      "dir": [0, 0, 1],
+      "id": "3-core/lock-block-1",
+      "layer": 1,
+      "module": "3-core",
+      "stand_in": false,
+      "step": "lock"
+    },
+    {
+      "board": null,
+      "box": [
+        [192.1, 125.0, 3.8],
+        [201.35, 135.0, 15.0]
+      ],
+      "dir": [0, 0, 1],
+      "id": "3-core/lock-block-2",
+      "layer": 1,
+      "module": "3-core",
+      "stand_in": false,
+      "step": "lock"
+    },
+    {
+      "board": null,
+      "box": [
+        [192.1, 140.5, 3.8],
+        [201.35, 149.5, 15.0]
+      ],
+      "dir": [0, 0, 1],
+      "id": "3-core/lock-block-3",
+      "layer": 1,
+      "module": "3-core",
+      "stand_in": false,
+      "step": "lock"
+    },
+    {
+      "board": null,
+      "box": [
+        [2.7, 186.55, 10.12],
+        [196.7, 223.45, 13.58]
+      ],
+      "dir": null,
+      "id": "3-core/nuts-pogo",
+      "layer": 1,
+      "module": "3-core",
+      "stand_in": false,
+      "step": "pogo_ears"
+    },
+    {
+      "board": null,
+      "box": [
+        [0.0, 186.75, 10.55],
+        [199.4, 223.25, 13.15]
+      ],
+      "dir": null,
+      "id": "3-core/screws-pogo",
+      "layer": 1,
+      "module": "3-core",
+      "stand_in": false,
+      "step": "pogo_ears"
+    },
+    {
+      "board": "core",
+      "box": [
+        [-0.32, 3.2, 8.0],
+        [200.5, 235.7, 14.1]
+      ],
+      "dir": [0, 0, 1],
+      "id": "3-core/board-core",
+      "layer": 3,
+      "module": "3-core",
+      "stand_in": false,
+      "step": "core_7b"
+    },
+    {
+      "board": null,
+      "box": [
+        [4.55, 4.8, 4.6],
+        [194.85, 232.6, 11.6]
+      ],
+      "dir": [0, 0, 1],
+      "id": "3-core/screws-boards",
+      "layer": 3,
+      "module": "3-core",
+      "stand_in": false,
+      "step": "board_screws"
+    },
+    {
+      "board": null,
+      "box": [
+        [17.56, 9.18, 20.5],
+        [181.84, 108.35, 35.5]
+      ],
+      "dir": [0, 0, 1],
+      "id": "3-core/screen-7b",
+      "layer": 5,
+      "module": "3-core",
+      "stand_in": true,
+      "step": "core_7b"
+    },
+    {
+      "board": null,
+      "box": [
+        [19.45, 12.17, 9.6],
+        [179.95, 106.36, 20.7]
+      ],
+      "dir": [0, 0, 1],
+      "id": "3-core/standoffs-7b",
+      "layer": 5,
+      "module": "3-core",
+      "stand_in": false,
+      "step": "core_7b"
+    },
+    {
+      "board": null,
+      "box": [
+        [50.2, 152.39, 11.5],
+        [149.2, 196.89, 32.5]
+      ],
+      "dir": [0, 0, -1],
+      "id": "3-core/speaker",
+      "layer": 6,
+      "module": "3-core",
+      "stand_in": false,
+      "step": "speaker"
+    },
+    {
+      "board": null,
+      "box": [
+        [50.7, 152.89, 20.0],
+        [148.7, 196.39, 20.5]
+      ],
+      "dir": [0, 0, -1],
+      "id": "3-core/washers-speaker",
+      "layer": 6,
+      "module": "3-core",
+      "stand_in": false,
+      "step": "speaker"
+    },
+    {
+      "board": null,
+      "box": [
+        [14.9, 128.27, 28.25],
+        [184.5, 178.64, 31.7]
+      ],
+      "dir": [0, 0, -1],
+      "id": "3-core/key-brackets",
+      "layer": 8,
+      "module": "3-core",
+      "stand_in": false,
+      "step": "brackets"
+    },
+    {
+      "board": null,
+      "box": [
+        [80.15, 207.0, 28.5],
+        [119.25, 230.0, 32.7]
+      ],
+      "dir": [0, 0, -1],
+      "id": "3-core/nfc-retainer",
+      "layer": 8,
+      "module": "3-core",
+      "stand_in": false,
+      "step": "nfc_retainer"
+    },
+    {
+      "board": null,
+      "box": [
+        [81.25, 208.1, 26.9],
+        [118.15, 228.9, 33.5]
+      ],
+      "dir": [0, 0, -1],
+      "id": "3-core/screws-antenna",
+      "layer": 8,
+      "module": "3-core",
+      "stand_in": false,
+      "step": "nfc_retainer"
+    },
+    {
+      "board": null,
+      "box": [
+        [18.05, 216.6, 27.5],
+        [181.35, 220.4, 34.5]
+      ],
+      "dir": [0, 0, -1],
+      "id": "3-core/screws-bar",
+      "layer": 8,
+      "module": "3-core",
+      "stand_in": false,
+      "step": "brackets"
+    },
+    {
+      "board": null,
+      "box": [
+        [16.0, 130.38, 26.25],
+        [183.4, 176.54, 33.25]
+      ],
+      "dir": [0, 0, -1],
+      "id": "3-core/screws-bracket",
+      "layer": 8,
+      "module": "3-core",
+      "stand_in": false,
+      "step": "brackets"
+    },
+    {
+      "board": "core-side-key",
+      "box": [
+        [21.2, 163.64, 31.7],
+        [43.2, 185.64, 33.3]
+      ],
+      "dir": [0, 0, -1],
+      "id": "3-core/board-key-side-1",
+      "layer": 9,
+      "module": "3-core",
+      "stand_in": false,
+      "step": "key_boards"
+    },
+    {
+      "board": "core-side-key",
+      "box": [
+        [156.2, 163.64, 31.7],
+        [178.2, 185.64, 33.3]
+      ],
+      "dir": [0, 0, -1],
+      "id": "3-core/board-key-side-2",
+      "layer": 9,
+      "module": "3-core",
+      "stand_in": false,
+      "step": "key_boards"
+    },
+    {
+      "board": "core-keys",
+      "box": [
+        [23.2, 112.82, 31.7],
+        [176.2, 143.27, 33.3]
+      ],
+      "dir": [0, 0, -1],
+      "id": "3-core/board-keys",
+      "layer": 9,
+      "module": "3-core",
+      "stand_in": false,
+      "step": "key_boards"
+    },
+    {
+      "board": "core-lightbar",
+      "box": [
+        [17.45, 216.0, 29.5],
+        [84.45, 221.0, 31.1]
+      ],
+      "dir": [0, 0, -1],
+      "id": "3-core/board-lightbar-1",
+      "layer": 9,
+      "module": "3-core",
+      "stand_in": false,
+      "step": "key_boards"
+    },
+    {
+      "board": "core-lightbar",
+      "box": [
+        [114.95, 216.0, 29.5],
+        [181.95, 221.0, 31.1]
+      ],
+      "dir": [0, 0, -1],
+      "id": "3-core/board-lightbar-2",
+      "layer": 9,
+      "module": "3-core",
+      "stand_in": false,
+      "step": "key_boards"
+    },
+    {
+      "board": "nfc-antenna",
+      "box": [
+        [86.45, 207.5, 32.7],
+        [112.95, 229.5, 33.5]
+      ],
+      "dir": [0, 0, -1],
+      "id": "3-core/board-nfc",
+      "layer": 9,
+      "module": "3-core",
+      "stand_in": false,
+      "step": "nfc"
+    },
+    {
+      "board": null,
+      "box": [
+        [29.2, 10.86, 25.1],
+        [170.2, 15.86, 25.6]
+      ],
+      "dir": [0, 0, -1],
+      "id": "3-core/mic-gaskets",
+      "layer": 9,
+      "module": "3-core",
+      "stand_in": false,
+      "step": "gasket"
+    },
+    {
+      "board": null,
+      "box": [
+        [50.2, 152.39, 32.5],
+        [149.2, 196.89, 33.5]
+      ],
+      "dir": [0, 0, -1],
+      "id": "3-core/speaker-gasket",
+      "layer": 9,
+      "module": "3-core",
+      "stand_in": false,
+      "step": "speaker"
+    },
+    {
+      "board": null,
+      "box": [
+        [23.65, 216.2, 32.5],
+        [175.75, 220.8, 35.5]
+      ],
+      "dir": [0, 0, -1],
+      "id": "3-core/bar-diffuser",
+      "layer": 10,
+      "module": "3-core",
+      "stand_in": false,
+      "step": "bar_diffuser"
+    },
+    {
+      "board": null,
+      "box": [
+        [97.3, 113.42, 33.3],
+        [102.1, 118.22, 35.5]
+      ],
+      "dir": [0, 0, -1],
+      "id": "3-core/light-sensor-cap",
+      "layer": 10,
+      "module": "3-core",
+      "stand_in": false,
+      "step": "als"
+    },
+    {
+      "board": null,
+      "box": [
+        [81.4, 208.25, 30.5],
+        [118.0, 228.75, 33.5]
+      ],
+      "dir": null,
+      "id": "3-core/inserts-antenna",
+      "layer": 11,
+      "module": "3-core",
+      "stand_in": false,
+      "step": "lid"
+    },
+    {
+      "board": null,
+      "box": [
+        [18.2, 216.75, 31.1],
+        [181.2, 220.25, 34.1]
+      ],
+      "dir": null,
+      "id": "3-core/inserts-bar",
+      "layer": 11,
+      "module": "3-core",
+      "stand_in": false,
+      "step": "lid"
+    },
+    {
+      "board": null,
+      "box": [
+        [16.15, 130.52, 30.25],
+        [183.25, 176.39, 33.25]
+      ],
+      "dir": null,
+      "id": "3-core/inserts-bracket",
+      "layer": 11,
+      "module": "3-core",
+      "stand_in": false,
+      "step": "lid"
+    },
+    {
+      "board": null,
+      "box": [
+        [51.95, 154.14, 22.5],
+        [147.45, 195.14, 26.5]
+      ],
+      "dir": null,
+      "id": "3-core/inserts-speaker",
+      "layer": 11,
+      "module": "3-core",
+      "stand_in": false,
+      "step": "lid"
+    },
+    {
+      "board": null,
+      "box": [
+        [0.0, 0.0, 3.5],
+        [199.4, 236.0, 35.5]
+      ],
+      "dir": null,
+      "id": "3-core/lid",
+      "layer": 11,
+      "module": "3-core",
+      "stand_in": false,
+      "step": "lid"
+    },
+    {
+      "board": null,
+      "box": [
+        [91.7, 210.5, 35.1],
+        [107.7, 226.5, 35.5]
+      ],
+      "dir": null,
+      "id": "3-core/nfc-mark",
+      "layer": 11,
+      "module": "3-core",
+      "stand_in": false,
+      "step": "lid"
+    },
+    {
+      "board": null,
+      "box": [
+        [23.45, 123.3, 33.5],
+        [40.95, 141.25, 41.5]
+      ],
+      "dir": [0, 0, 1],
+      "id": "3-core/keycap-1",
+      "layer": 12,
+      "module": "3-core",
+      "stand_in": true,
+      "step": "keycaps"
+    },
+    {
+      "board": null,
+      "box": [
+        [48.45, 123.3, 33.5],
+        [65.95, 141.25, 41.5]
+      ],
+      "dir": [0, 0, 1],
+      "id": "3-core/keycap-2",
+      "layer": 12,
+      "module": "3-core",
+      "stand_in": true,
+      "step": "keycaps"
+    },
+    {
+      "board": null,
+      "box": [
+        [73.45, 123.3, 33.5],
+        [90.95, 141.25, 41.5]
+      ],
+      "dir": [0, 0, 1],
+      "id": "3-core/keycap-3",
+      "layer": 12,
+      "module": "3-core",
+      "stand_in": true,
+      "step": "keycaps"
+    },
+    {
+      "board": null,
+      "box": [
+        [108.45, 123.3, 33.5],
+        [125.95, 141.25, 41.5]
+      ],
+      "dir": [0, 0, 1],
+      "id": "3-core/keycap-4",
+      "layer": 12,
+      "module": "3-core",
+      "stand_in": true,
+      "step": "keycaps"
+    },
+    {
+      "board": null,
+      "box": [
+        [133.45, 123.3, 33.5],
+        [150.95, 141.25, 41.5]
+      ],
+      "dir": [0, 0, 1],
+      "id": "3-core/keycap-5",
+      "layer": 12,
+      "module": "3-core",
+      "stand_in": true,
+      "step": "keycaps"
+    },
+    {
+      "board": null,
+      "box": [
+        [158.45, 123.3, 33.5],
+        [175.95, 141.25, 41.5]
+      ],
+      "dir": [0, 0, 1],
+      "id": "3-core/keycap-6",
+      "layer": 12,
+      "module": "3-core",
+      "stand_in": true,
+      "step": "keycaps"
+    },
+    {
+      "board": null,
+      "box": [
+        [23.45, 165.66, 33.5],
+        [40.95, 183.61, 41.5]
+      ],
+      "dir": [0, 0, 1],
+      "id": "3-core/keycap-side-1",
+      "layer": 12,
+      "module": "3-core",
+      "stand_in": true,
+      "step": "keycaps"
+    },
+    {
+      "board": null,
+      "box": [
+        [158.45, 165.66, 33.5],
+        [175.95, 183.61, 41.5]
+      ],
+      "dir": [0, 0, 1],
+      "id": "3-core/keycap-side-2",
+      "layer": 12,
+      "module": "3-core",
+      "stand_in": true,
+      "step": "keycaps"
+    },
+    {
+      "board": null,
+      "box": [
+        [31.3, 89.2, 0.7],
+        [47.1, 221.1, 8.7]
+      ],
+      "dir": [0, 0, -1],
+      "id": "4-bay/screws-collar",
+      "layer": 0,
+      "module": "4-bay",
+      "stand_in": false,
+      "step": "collars"
+    },
+    {
+      "board": null,
+      "box": [
+        [5.6, 29.1, 0.8],
+        [128.9, 158.4, 6.8]
+      ],
+      "dir": [0, 0, -1],
+      "id": "4-bay/screws-lid",
+      "layer": 0,
+      "module": "4-bay",
+      "stand_in": false,
+      "step": "lid_screws"
+    },
+    {
+      "board": "bay",
+      "box": [
+        [2.95, 2.5, 3.51],
+        [131.45, 233.5, 12.3]
+      ],
+      "dir": [0, 0, 1],
+      "id": "4-bay/board-bay",
+      "layer": 1,
+      "module": "4-bay",
+      "stand_in": false,
+      "step": "boards"
+    },
+    {
+      "board": null,
+      "box": [
+        [2.0, 2.0, 0.0],
+        [132.4, 234.0, 1.5]
+      ],
+      "dir": null,
+      "id": "4-bay/feet",
+      "layer": 1,
+      "module": "4-bay",
+      "stand_in": false,
+      "step": "floor"
+    },
+    {
+      "board": null,
+      "box": [
+        [0.0, 0.0, 1.5],
+        [134.4, 236.0, 35.5]
+      ],
+      "dir": null,
+      "id": "4-bay/floor",
+      "layer": 1,
+      "module": "4-bay",
+      "stand_in": false,
+      "step": "floor"
+    },
+    {
+      "board": null,
+      "box": [
+        [4.25, 163.46, 5.0],
+        [130.15, 166.96, 8.0]
+      ],
+      "dir": null,
+      "id": "4-bay/inserts-boards",
+      "layer": 1,
+      "module": "4-bay",
+      "stand_in": false,
+      "step": "floor"
+    },
+    {
+      "board": null,
+      "box": [
+        [5.75, 29.25, 3.51],
+        [128.75, 158.25, 6.51]
+      ],
+      "dir": null,
+      "id": "4-bay/inserts-lid",
+      "layer": 1,
+      "module": "4-bay",
+      "stand_in": false,
+      "step": "lid"
+    },
+    {
+      "board": null,
+      "box": [
+        [127.9, -0.2, 3.1],
+        [133.2, 151.45, 8.8]
+      ],
+      "dir": [0, 0, 1],
+      "id": "4-bay/lock-bar",
+      "layer": 1,
+      "module": "4-bay",
+      "stand_in": false,
+      "step": "lock"
+    },
+    {
+      "board": null,
+      "box": [
+        [127.9, 15.0, 3.8],
+        [136.35, 25.0, 15.0]
+      ],
+      "dir": [0, 0, 1],
+      "id": "4-bay/lock-block-0",
+      "layer": 1,
+      "module": "4-bay",
+      "stand_in": false,
+      "step": "lock"
+    },
+    {
+      "board": null,
+      "box": [
+        [127.9, 71.0, 3.8],
+        [136.35, 79.0, 15.0]
+      ],
+      "dir": [0, 0, 1],
+      "id": "4-bay/lock-block-1",
+      "layer": 1,
+      "module": "4-bay",
+      "stand_in": false,
+      "step": "lock"
+    },
+    {
+      "board": null,
+      "box": [
+        [127.9, 125.0, 3.8],
+        [136.35, 135.0, 15.0]
+      ],
+      "dir": [0, 0, 1],
+      "id": "4-bay/lock-block-2",
+      "layer": 1,
+      "module": "4-bay",
+      "stand_in": false,
+      "step": "lock"
+    },
+    {
+      "board": null,
+      "box": [
+        [127.9, 140.5, 3.8],
+        [136.35, 149.5, 15.0]
+      ],
+      "dir": [0, 0, 1],
+      "id": "4-bay/lock-block-3",
+      "layer": 1,
+      "module": "4-bay",
+      "stand_in": false,
+      "step": "lock"
+    },
+    {
+      "board": null,
+      "box": [
+        [2.7, 186.55, 10.12],
+        [131.7, 223.45, 13.58]
+      ],
+      "dir": null,
+      "id": "4-bay/nuts-pogo",
+      "layer": 1,
+      "module": "4-bay",
+      "stand_in": false,
+      "step": "pogo_ears"
+    },
+    {
+      "board": null,
+      "box": [
+        [0.0, 186.75, 10.55],
+        [134.4, 223.25, 13.15]
+      ],
+      "dir": null,
+      "id": "4-bay/screws-pogo",
+      "layer": 1,
+      "module": "4-bay",
+      "stand_in": false,
+      "step": "pogo_ears"
+    },
+    {
+      "board": "bay-pogo",
+      "box": [
+        [-0.32, 160.21, 5.1],
+        [9.0, 233.5, 14.1]
+      ],
+      "dir": [0, 0, 1],
+      "id": "4-bay/board-pogo-l",
+      "layer": 3,
+      "module": "4-bay",
+      "stand_in": false,
+      "step": "boards"
+    },
+    {
+      "board": "bay-pogo",
+      "box": [
+        [125.4, 160.21, 5.1],
+        [135.5, 233.5, 14.1]
+      ],
+      "dir": [0, 0, 1],
+      "id": "4-bay/board-pogo-r",
+      "layer": 3,
+      "module": "4-bay",
+      "stand_in": false,
+      "step": "boards"
+    },
+    {
+      "board": null,
+      "box": [
+        [4.1, 163.31, 4.6],
+        [130.3, 167.11, 11.6]
+      ],
+      "dir": [0, 0, 1],
+      "id": "4-bay/screws-boards",
+      "layer": 3,
+      "module": "4-bay",
+      "stand_in": false,
+      "step": "board_screws"
+    },
+    {
+      "board": null,
+      "box": [
+        [27.0, 88.0, 5.1],
+        [51.4, 104.0, 9.6]
+      ],
+      "dir": [0, 0, 1],
+      "id": "4-bay/contact-collar-0",
+      "layer": 4,
+      "module": "4-bay",
+      "stand_in": false,
+      "step": "collars"
+    },
+    {
+      "board": null,
+      "box": [
+        [27.0, 206.3, 5.1],
+        [51.4, 222.3, 9.6]
+      ],
+      "dir": [0, 0, 1],
+      "id": "4-bay/contact-collar-1",
+      "layer": 4,
+      "module": "4-bay",
+      "stand_in": false,
+      "step": "collars"
+    },
+    {
+      "board": null,
+      "box": [
+        [31.45, 89.35, 5.1],
+        [46.95, 220.95, 8.1]
+      ],
+      "dir": [0, 0, 1],
+      "id": "4-bay/inserts-collar",
+      "layer": 4,
+      "module": "4-bay",
+      "stand_in": false,
+      "step": "collars"
+    },
+    {
+      "board": null,
+      "box": [
+        [3.4, -3.0, 22.5],
+        [9.2, 103.0, 32.1]
+      ],
+      "dir": [0, -1, 0],
+      "id": "4-bay/latch-slider-l0",
+      "layer": 8,
+      "module": "4-bay",
+      "stand_in": false,
+      "step": "latch_front"
+    },
+    {
+      "board": null,
+      "box": [
+        [3.4, 147.0, 22.5],
+        [9.2, 239.0, 32.1]
+      ],
+      "dir": [0, 1, 0],
+      "id": "4-bay/latch-slider-l1",
+      "layer": 8,
+      "module": "4-bay",
+      "stand_in": false,
+      "step": "latch_rear"
+    },
+    {
+      "board": null,
+      "box": [
+        [125.2, -3.0, 22.5],
+        [131.0, 103.0, 32.1]
+      ],
+      "dir": [0, -1, 0],
+      "id": "4-bay/latch-slider-r0",
+      "layer": 8,
+      "module": "4-bay",
+      "stand_in": false,
+      "step": "latch_front"
+    },
+    {
+      "board": null,
+      "box": [
+        [125.2, 147.0, 22.5],
+        [131.0, 239.0, 32.1]
+      ],
+      "dir": [0, 1, 0],
+      "id": "4-bay/latch-slider-r1",
+      "layer": 8,
+      "module": "4-bay",
+      "stand_in": false,
+      "step": "latch_rear"
+    },
+    {
+      "board": null,
+      "box": [
+        [6.3, 11.0, 23.0],
+        [11.8, 43.0, 33.5]
+      ],
+      "dir": null,
+      "id": "4-bay/latch-spring-l0-0",
+      "layer": 9,
+      "module": "4-bay",
+      "stand_in": false,
+      "step": "latch_springs"
+    },
+    {
+      "board": null,
+      "box": [
+        [6.3, 71.0, 23.0],
+        [11.8, 103.0, 33.5]
+      ],
+      "dir": null,
+      "id": "4-bay/latch-spring-l0-1",
+      "layer": 9,
+      "module": "4-bay",
+      "stand_in": false,
+      "step": "latch_springs"
+    },
+    {
+      "board": null,
+      "box": [
+        [6.3, 121.0, 23.0],
+        [11.8, 153.0, 33.5]
+      ],
+      "dir": null,
+      "id": "4-bay/latch-spring-l1-0",
+      "layer": 9,
+      "module": "4-bay",
+      "stand_in": false,
+      "step": "latch_springs"
+    },
+    {
+      "board": null,
+      "box": [
+        [6.3, 181.0, 23.0],
+        [11.8, 213.0, 33.5]
+      ],
+      "dir": null,
+      "id": "4-bay/latch-spring-l1-1",
+      "layer": 9,
+      "module": "4-bay",
+      "stand_in": false,
+      "step": "latch_springs"
+    },
+    {
+      "board": null,
+      "box": [
+        [122.6, 11.0, 23.0],
+        [128.1, 43.0, 33.5]
+      ],
+      "dir": null,
+      "id": "4-bay/latch-spring-r0-0",
+      "layer": 9,
+      "module": "4-bay",
+      "stand_in": false,
+      "step": "latch_springs"
+    },
+    {
+      "board": null,
+      "box": [
+        [122.6, 71.0, 23.0],
+        [128.1, 103.0, 33.5]
+      ],
+      "dir": null,
+      "id": "4-bay/latch-spring-r0-1",
+      "layer": 9,
+      "module": "4-bay",
+      "stand_in": false,
+      "step": "latch_springs"
+    },
+    {
+      "board": null,
+      "box": [
+        [122.6, 121.0, 23.0],
+        [128.1, 153.0, 33.5]
+      ],
+      "dir": null,
+      "id": "4-bay/latch-spring-r1-0",
+      "layer": 9,
+      "module": "4-bay",
+      "stand_in": false,
+      "step": "latch_springs"
+    },
+    {
+      "board": null,
+      "box": [
+        [122.6, 181.0, 23.0],
+        [128.1, 213.0, 33.5]
+      ],
+      "dir": null,
+      "id": "4-bay/latch-spring-r1-1",
+      "layer": 9,
+      "module": "4-bay",
+      "stand_in": false,
+      "step": "latch_springs"
+    },
+    {
+      "board": null,
+      "box": [
+        [0.0, 0.0, 3.5],
+        [134.4, 236.0, 35.5]
+      ],
+      "dir": null,
+      "id": "4-bay/lid",
+      "layer": 11,
+      "module": "4-bay",
+      "stand_in": false,
+      "step": "lid"
+    },
+    {
+      "board": null,
+      "box": [
+        [1.1, 11.1, 1.6],
+        [111.3, 86.9, 6.6]
+      ],
+      "dir": [0, 0, -1],
+      "id": "4-deck/screws-lid",
+      "layer": 0,
+      "module": "4-deck",
+      "stand_in": false,
+      "step": "lid_screws"
+    },
+    {
+      "board": null,
+      "box": [
+        [2.0, 2.0, 1.0],
+        [110.4, 115.7, 1.5]
+      ],
+      "dir": null,
+      "id": "4-deck/feet",
+      "layer": 1,
+      "module": "4-deck",
+      "stand_in": false,
+      "step": "floor"
+    },
+    {
+      "board": null,
+      "box": [
+        [0.0, 0.0, 1.5],
+        [112.4, 117.7, 8.0]
+      ],
+      "dir": null,
+      "id": "4-deck/floor",
+      "layer": 1,
+      "module": "4-deck",
+      "stand_in": false,
+      "step": "floor"
+    },
+    {
+      "board": null,
+      "box": [
+        [14.9, 4.95, 5.0],
+        [97.4, 113.95, 8.0]
+      ],
+      "dir": null,
+      "id": "4-deck/inserts-boards",
+      "layer": 1,
+      "module": "4-deck",
+      "stand_in": false,
+      "step": "floor"
+    },
+    {
+      "board": null,
+      "box": [
+        [68.75, 80.85, 3.75],
+        [72.25, 84.35, 6.75]
+      ],
+      "dir": null,
+      "id": "4-deck/inserts-clamp",
+      "layer": 1,
+      "module": "4-deck",
+      "stand_in": false,
+      "step": "floor"
+    },
+    {
+      "board": null,
+      "box": [
+        [1.25, 11.25, 3.51],
+        [111.15, 86.75, 6.51]
+      ],
+      "dir": null,
+      "id": "4-deck/inserts-lid",
+      "layer": 1,
+      "module": "4-deck",
+      "stand_in": false,
+      "step": "lid"
+    },
+    {
+      "board": null,
+      "box": [
+        [5.0, 93.2, 1.5],
+        [107.4, 112.7, 5.5]
+      ],
+      "dir": null,
+      "id": "4-deck/legs",
+      "layer": 1,
+      "module": "4-deck",
+      "stand_in": false,
+      "step": "legs"
+    },
+    {
+      "board": null,
+      "box": [
+        [48.2, 84.55, 1.5],
+        [64.2, 100.55, 1.9]
+      ],
+      "dir": null,
+      "id": "4-deck/nfc-mark",
+      "layer": 1,
+      "module": "4-deck",
+      "stand_in": false,
+      "step": "floor"
+    },
+    {
+      "board": null,
+      "box": [
+        [37.45, 11.8, 4.0],
+        [74.95, 71.3, 13.5]
+      ],
+      "dir": [0, 0, 1],
+      "id": "4-deck/battery",
+      "layer": 2,
+      "module": "4-deck",
+      "stand_in": false,
+      "step": "cell"
+    },
+    {
+      "board": "nfc-antenna",
+      "box": [
+        [45.2, 79.3, 3.5],
+        [67.2, 105.8, 4.3]
+      ],
+      "dir": [0, 0, 1],
+      "id": "4-deck/board-nfc",
+      "layer": 2,
+      "module": "4-deck",
+      "stand_in": false,
+      "step": "nfc"
+    },
+    {
+      "board": null,
+      "box": [
+        [64.7, 79.6, 4.6],
+        [73.5, 85.6, 7.95]
+      ],
+      "dir": [0, 0, 1],
+      "id": "4-deck/nfc-clamp",
+      "layer": 2,
+      "module": "4-deck",
+      "stand_in": false,
+      "step": "nfc_clamp"
+    },
+    {
+      "board": null,
+      "box": [
+        [45.2, 79.3, 4.3],
+        [67.2, 105.8, 4.6]
+      ],
+      "dir": [0, 0, 1],
+      "id": "4-deck/nfc-ferrite",
+      "layer": 2,
+      "module": "4-deck",
+      "stand_in": false,
+      "step": "nfc"
+    },
+    {
+      "board": null,
+      "box": [
+        [68.6, 80.7, 3.95],
+        [72.4, 84.5, 9.55]
+      ],
+      "dir": [0, 0, 1],
+      "id": "4-deck/screws-clamp",
+      "layer": 2,
+      "module": "4-deck",
+      "stand_in": false,
+      "step": "nfc_clamp"
+    },
+    {
+      "board": "screenkey-deck",
+      "box": [
+        [13.15, 3.2, 8.0],
+        [99.25, 117.4, 12.9]
+      ],
+      "dir": [0, 0, 1],
+      "id": "4-deck/board-deck",
+      "layer": 3,
+      "module": "4-deck",
+      "stand_in": false,
+      "step": "board"
+    },
+    {
+      "board": null,
+      "box": [
+        [35.64, 111.0, 9.6],
+        [40.64, 116.0, 11.25]
+      ],
+      "dir": [0, 0, 1],
+      "id": "4-deck/light-sensor-seal",
+      "layer": 3,
+      "module": "4-deck",
+      "stand_in": false,
+      "step": "als_seal"
+    },
+    {
+      "board": null,
+      "box": [
+        [14.75, 4.8, 4.6],
+        [97.55, 114.1, 11.6]
+      ],
+      "dir": [0, 0, 1],
+      "id": "4-deck/screws-boards",
+      "layer": 3,
+      "module": "4-deck",
+      "stand_in": false,
+      "step": "board_screws"
+    },
+    {
+      "board": null,
+      "box": [
+        [5.0, 5.0, 14.8],
+        [107.4, 115.45, 29.2]
+      ],
+      "dir": [0, 0, -1],
+      "id": "4-deck/key-plate",
+      "layer": 7,
+      "module": "4-deck",
+      "stand_in": false,
+      "step": "plate"
+    },
+    {
+      "board": null,
+      "box": [
+        [37.14, 112.5, 11.65],
+        [39.14, 114.5, 29.1]
+      ],
+      "dir": [0, 0, -1],
+      "id": "4-deck/light-sensor-rod",
+      "layer": 7,
+      "module": "4-deck",
+      "stand_in": false,
+      "step": "als_sleeve"
+    },
+    {
+      "board": null,
+      "box": [
+        [36.2, 111.55, 11.25],
+        [40.1, 115.45, 29.2]
+      ],
+      "dir": [0, 0, -1],
+      "id": "4-deck/light-sensor-sleeve",
+      "layer": 7,
+      "module": "4-deck",
+      "stand_in": false,
+      "step": "als_sleeve"
+    },
+    {
+      "board": null,
+      "box": [
+        [60.05, 111.7, 8.5],
+        [69.65, 117.2, 14.1]
+      ],
+      "dir": [0, -1, 0],
+      "id": "4-deck/power-button",
+      "layer": 7,
+      "module": "4-deck",
+      "stand_in": false,
+      "step": "pusher"
+    },
+    {
+      "board": null,
+      "box": [
+        [36.24, 38.81, 14.9],
+        [76.15, 78.72, 20.9]
+      ],
+      "dir": [0, 0, -1],
+      "id": "4-deck/screws-plate",
+      "layer": 7,
+      "module": "4-deck",
+      "stand_in": false,
+      "step": "plate"
+    },
+    {
+      "board": null,
+      "box": [
+        [8.19, 6.16, 14.9],
+        [104.21, 111.42, 21.9]
+      ],
+      "dir": [0, 0, -1],
+      "id": "4-deck/screws-sk",
+      "layer": 7,
+      "module": "4-deck",
+      "stand_in": false,
+      "step": "plate"
+    },
+    {
+      "board": null,
+      "box": [
+        [55.0, 115.3, 9.8],
+        [57.4, 117.7, 12.3]
+      ],
+      "dir": [0, -1, 0],
+      "id": "4-deck/status-light-pipe",
+      "layer": 7,
+      "module": "4-deck",
+      "stand_in": false,
+      "step": "light_pipe"
+    },
+    {
+      "board": null,
+      "box": [
+        [7.08, 77.27, 17.8],
+        [33.09, 112.58, 41.8]
+      ],
+      "dir": [0, 0, -1],
+      "id": "4-deck/screenkey-1",
+      "layer": 8,
+      "module": "4-deck",
+      "stand_in": true,
+      "step": "screenkeys"
+    },
+    {
+      "board": null,
+      "box": [
+        [43.2, 77.27, 17.8],
+        [69.21, 112.58, 41.8]
+      ],
+      "dir": [0, 0, -1],
+      "id": "4-deck/screenkey-2",
+      "layer": 8,
+      "module": "4-deck",
+      "stand_in": true,
+      "step": "screenkeys"
+    },
+    {
+      "board": null,
+      "box": [
+        [79.3, 77.27, 17.8],
+        [105.32, 112.58, 41.8]
+      ],
+      "dir": [0, 0, -1],
+      "id": "4-deck/screenkey-3",
+      "layer": 8,
+      "module": "4-deck",
+      "stand_in": true,
+      "step": "screenkeys"
+    },
+    {
+      "board": null,
+      "box": [
+        [7.08, 41.16, 17.8],
+        [33.09, 76.47, 41.8]
+      ],
+      "dir": [0, 0, -1],
+      "id": "4-deck/screenkey-4",
+      "layer": 8,
+      "module": "4-deck",
+      "stand_in": true,
+      "step": "screenkeys"
+    },
+    {
+      "board": null,
+      "box": [
+        [43.2, 41.16, 17.8],
+        [69.21, 76.47, 41.8]
+      ],
+      "dir": [0, 0, -1],
+      "id": "4-deck/screenkey-5",
+      "layer": 8,
+      "module": "4-deck",
+      "stand_in": true,
+      "step": "screenkeys"
+    },
+    {
+      "board": null,
+      "box": [
+        [79.3, 41.16, 17.8],
+        [105.32, 76.47, 41.8]
+      ],
+      "dir": [0, 0, -1],
+      "id": "4-deck/screenkey-6",
+      "layer": 8,
+      "module": "4-deck",
+      "stand_in": true,
+      "step": "screenkeys"
+    },
+    {
+      "board": null,
+      "box": [
+        [7.08, 5.05, 17.8],
+        [33.09, 40.36, 41.8]
+      ],
+      "dir": [0, 0, -1],
+      "id": "4-deck/screenkey-7",
+      "layer": 8,
+      "module": "4-deck",
+      "stand_in": true,
+      "step": "screenkeys"
+    },
+    {
+      "board": null,
+      "box": [
+        [43.2, 5.05, 17.8],
+        [69.21, 40.36, 41.8]
+      ],
+      "dir": [0, 0, -1],
+      "id": "4-deck/screenkey-8",
+      "layer": 8,
+      "module": "4-deck",
+      "stand_in": true,
+      "step": "screenkeys"
+    },
+    {
+      "board": null,
+      "box": [
+        [79.3, 5.05, 17.8],
+        [105.32, 40.36, 41.8]
+      ],
+      "dir": [0, 0, -1],
+      "id": "4-deck/screenkey-9",
+      "layer": 8,
+      "module": "4-deck",
+      "stand_in": true,
+      "step": "screenkeys"
+    },
+    {
+      "board": null,
+      "box": [
+        [35.94, 111.3, 29.2],
+        [40.35, 115.7, 31.2]
+      ],
+      "dir": [0, 0, -1],
+      "id": "4-deck/light-sensor-cap",
+      "layer": 10,
+      "module": "4-deck",
+      "stand_in": false,
+      "step": "als"
+    },
+    {
+      "board": null,
+      "box": [
+        [72.05, 111.3, 29.2],
+        [76.46, 115.7, 31.2]
+      ],
+      "dir": [0, 0, -1],
+      "id": "4-deck/light-sensor-cap-blind",
+      "layer": 10,
+      "module": "4-deck",
+      "stand_in": false,
+      "step": "als"
+    },
+    {
+      "board": null,
+      "box": [
+        [36.39, 38.96, 17.8],
+        [76.01, 78.57, 20.8]
+      ],
+      "dir": null,
+      "id": "4-deck/inserts-plate",
+      "layer": 11,
+      "module": "4-deck",
+      "stand_in": false,
+      "step": "lid"
+    },
+    {
+      "board": null,
+      "box": [
+        [0.0, 0.0, 3.5],
+        [112.4, 117.7, 31.2]
+      ],
+      "dir": null,
+      "id": "4-deck/lid",
+      "layer": 11,
+      "module": "4-deck",
+      "stand_in": false,
+      "step": "lid"
+    },
+    {
+      "board": null,
+      "box": [
+        [1.1, 1.1, 1.6],
+        [111.3, 116.6, 6.6]
+      ],
+      "dir": [0, 0, -1],
+      "id": "4-encoder-deck/screws-lid",
+      "layer": 0,
+      "module": "4-encoder-deck",
+      "stand_in": false,
+      "step": "lid_screws"
+    },
+    {
+      "board": null,
+      "box": [
+        [2.0, 2.0, 1.0],
+        [110.4, 115.7, 1.5]
+      ],
+      "dir": null,
+      "id": "4-encoder-deck/feet",
+      "layer": 1,
+      "module": "4-encoder-deck",
+      "stand_in": false,
+      "step": "floor"
+    },
+    {
+      "board": null,
+      "box": [
+        [0.0, 0.0, 1.5],
+        [112.4, 117.7, 8.0]
+      ],
+      "dir": null,
+      "id": "4-encoder-deck/floor",
+      "layer": 1,
+      "module": "4-encoder-deck",
+      "stand_in": false,
+      "step": "floor"
+    },
+    {
+      "board": null,
+      "box": [
+        [14.9, 4.25, 5.0],
+        [97.4, 113.25, 8.0]
+      ],
+      "dir": null,
+      "id": "4-encoder-deck/inserts-boards",
+      "layer": 1,
+      "module": "4-encoder-deck",
+      "stand_in": false,
+      "step": "floor"
+    },
+    {
+      "board": null,
+      "box": [
+        [1.25, 1.25, 3.51],
+        [111.15, 116.45, 6.51]
+      ],
+      "dir": null,
+      "id": "4-encoder-deck/inserts-lid",
+      "layer": 1,
+      "module": "4-encoder-deck",
+      "stand_in": false,
+      "step": "lid"
+    },
+    {
+      "board": "encoder-deck",
+      "box": [
+        [13.15, 2.5, 8.0],
+        [99.25, 115.2, 9.6]
+      ],
+      "dir": null,
+      "id": "4-encoder-deck/board-panel",
+      "layer": 3,
+      "module": "4-encoder-deck",
+      "stand_in": false,
+      "step": "carrier"
+    },
+    {
+      "board": null,
+      "box": [
+        [14.75, 4.1, 4.6],
+        [97.55, 113.4, 11.6]
+      ],
+      "dir": [0, 0, 1],
+      "id": "4-encoder-deck/screws-boards",
+      "layer": 3,
+      "module": "4-encoder-deck",
+      "stand_in": false,
+      "step": "board_screws"
+    },
+    {
+      "board": null,
+      "box": [
+        [15.3, 39.3, 6.0],
+        [97.1, 107.1, 12.0]
+      ],
+      "dir": [0, 0, -1],
+      "id": "4-encoder-deck/screws-standoff-bottom",
+      "layer": 3,
+      "module": "4-encoder-deck",
+      "stand_in": false,
+      "step": "carrier"
+    },
+    {
+      "board": null,
+      "box": [
+        [15.2, 39.2, 9.6],
+        [97.2, 107.2, 15.6]
+      ],
+      "dir": null,
+      "id": "4-encoder-deck/standoffs",
+      "layer": 4,
+      "module": "4-encoder-deck",
+      "stand_in": false,
+      "step": "carrier"
+    },
+    {
+      "board": "encoder-deck-encoders",
+      "box": [
+        [14.2, 38.2, 9.6],
+        [98.2, 108.2, 43.9]
+      ],
+      "dir": [0, 0, 1],
+      "id": "4-encoder-deck/board-encoders",
+      "layer": 5,
+      "module": "4-encoder-deck",
+      "stand_in": false,
+      "step": "enc_board"
+    },
+    {
+      "board": null,
+      "box": [
+        [15.3, 39.3, 13.2],
+        [97.1, 107.1, 19.2]
+      ],
+      "dir": [0, 0, 1],
+      "id": "4-encoder-deck/screws-standoff-top",
+      "layer": 5,
+      "module": "4-encoder-deck",
+      "stand_in": false,
+      "step": "standoff_top"
+    },
+    {
+      "board": "ring-channel",
+      "box": [
+        [16.2, 40.2, 24.2],
+        [46.2, 70.2, 25.8]
+      ],
+      "dir": [0, 0, 1],
+      "id": "4-encoder-deck/board-ring-1",
+      "layer": 6,
+      "module": "4-encoder-deck",
+      "stand_in": false,
+      "step": "rings"
+    },
+    {
+      "board": "ring-channel",
+      "box": [
+        [66.2, 40.2, 24.2],
+        [96.2, 70.2, 25.8]
+      ],
+      "dir": [0, 0, 1],
+      "id": "4-encoder-deck/board-ring-2",
+      "layer": 6,
+      "module": "4-encoder-deck",
+      "stand_in": false,
+      "step": "rings"
+    },
+    {
+      "board": "ring-channel",
+      "box": [
+        [16.2, 81.2, 24.2],
+        [46.2, 111.2, 25.8]
+      ],
+      "dir": [0, 0, 1],
+      "id": "4-encoder-deck/board-ring-3",
+      "layer": 6,
+      "module": "4-encoder-deck",
+      "stand_in": false,
+      "step": "rings"
+    },
+    {
+      "board": "ring-channel",
+      "box": [
+        [66.2, 81.2, 24.2],
+        [96.2, 111.2, 25.8]
+      ],
+      "dir": [0, 0, 1],
+      "id": "4-encoder-deck/board-ring-4",
+      "layer": 6,
+      "module": "4-encoder-deck",
+      "stand_in": false,
+      "step": "rings"
+    },
+    {
+      "board": null,
+      "box": [
+        [15.9, 9.98, 23.95],
+        [96.5, 17.98, 27.4]
+      ],
+      "dir": [0, 0, -1],
+      "id": "4-encoder-deck/key-brackets",
+      "layer": 8,
+      "module": "4-encoder-deck",
+      "stand_in": false,
+      "step": "brackets"
+    },
+    {
+      "board": null,
+      "box": [
+        [17.0, 12.08, 21.95],
+        [95.4, 15.88, 28.95]
+      ],
+      "dir": [0, 0, -1],
+      "id": "4-encoder-deck/screws-bracket",
+      "layer": 8,
+      "module": "4-encoder-deck",
+      "stand_in": false,
+      "step": "brackets"
+    },
+    {
+      "board": "encoder-deck-keys",
+      "box": [
+        [22.2, 2.97, 27.4],
+        [90.2, 24.97, 29.0]
+      ],
+      "dir": [0, 0, -1],
+      "id": "4-encoder-deck/board-keys",
+      "layer": 9,
+      "module": "4-encoder-deck",
+      "stand_in": false,
+      "step": "key_board"
+    },
+    {
+      "board": null,
+      "box": [
+        [17.2, 41.2, 26.7],
+        [45.2, 69.2, 31.2]
+      ],
+      "dir": [0, 0, -1],
+      "id": "4-encoder-deck/ring-diffuser-1",
+      "layer": 10,
+      "module": "4-encoder-deck",
+      "stand_in": false,
+      "step": "diffusers"
+    },
+    {
+      "board": null,
+      "box": [
+        [67.2, 41.2, 26.7],
+        [95.2, 69.2, 31.2]
+      ],
+      "dir": [0, 0, -1],
+      "id": "4-encoder-deck/ring-diffuser-2",
+      "layer": 10,
+      "module": "4-encoder-deck",
+      "stand_in": false,
+      "step": "diffusers"
+    },
+    {
+      "board": null,
+      "box": [
+        [17.2, 82.2, 26.7],
+        [45.2, 110.2, 31.2]
+      ],
+      "dir": [0, 0, -1],
+      "id": "4-encoder-deck/ring-diffuser-3",
+      "layer": 10,
+      "module": "4-encoder-deck",
+      "stand_in": false,
+      "step": "diffusers"
+    },
+    {
+      "board": null,
+      "box": [
+        [67.2, 82.2, 26.7],
+        [95.2, 110.2, 31.2]
+      ],
+      "dir": [0, 0, -1],
+      "id": "4-encoder-deck/ring-diffuser-4",
+      "layer": 10,
+      "module": "4-encoder-deck",
+      "stand_in": false,
+      "step": "diffusers"
+    },
+    {
+      "board": null,
+      "box": [
+        [17.15, 12.23, 25.95],
+        [95.25, 15.73, 28.95]
+      ],
+      "dir": null,
+      "id": "4-encoder-deck/inserts-bracket",
+      "layer": 11,
+      "module": "4-encoder-deck",
+      "stand_in": false,
+      "step": "lid"
+    },
+    {
+      "board": null,
+      "box": [
+        [0.0, 0.0, 3.5],
+        [112.4, 117.7, 31.2]
+      ],
+      "dir": null,
+      "id": "4-encoder-deck/lid",
+      "layer": 11,
+      "module": "4-encoder-deck",
+      "stand_in": false,
+      "step": "lid"
+    },
+    {
+      "board": null,
+      "box": [
+        [22.45, 5.0, 29.2],
+        [39.95, 22.95, 37.2]
+      ],
+      "dir": [0, 0, 1],
+      "id": "4-encoder-deck/keycap-1",
+      "layer": 12,
+      "module": "4-encoder-deck",
+      "stand_in": true,
+      "step": "knobs"
+    },
+    {
+      "board": null,
+      "box": [
+        [47.45, 5.0, 29.2],
+        [64.95, 22.95, 37.2]
+      ],
+      "dir": [0, 0, 1],
+      "id": "4-encoder-deck/keycap-2",
+      "layer": 12,
+      "module": "4-encoder-deck",
+      "stand_in": true,
+      "step": "knobs"
+    },
+    {
+      "board": null,
+      "box": [
+        [72.45, 5.0, 29.2],
+        [89.95, 22.95, 37.2]
+      ],
+      "dir": [0, 0, 1],
+      "id": "4-encoder-deck/keycap-3",
+      "layer": 12,
+      "module": "4-encoder-deck",
+      "stand_in": true,
+      "step": "knobs"
+    },
+    {
+      "board": null,
+      "box": [
+        [20.45, 44.45, 32.9],
+        [41.95, 65.95, 49.9]
+      ],
+      "dir": [0, 0, 1],
+      "id": "4-encoder-deck/knob-1",
+      "layer": 12,
+      "module": "4-encoder-deck",
+      "stand_in": false,
+      "step": "knobs"
+    },
+    {
+      "board": null,
+      "box": [
+        [70.45, 44.45, 32.9],
+        [91.95, 65.95, 49.9]
+      ],
+      "dir": [0, 0, 1],
+      "id": "4-encoder-deck/knob-2",
+      "layer": 12,
+      "module": "4-encoder-deck",
+      "stand_in": false,
+      "step": "knobs"
+    },
+    {
+      "board": null,
+      "box": [
+        [20.45, 85.45, 32.9],
+        [41.95, 106.95, 49.9]
+      ],
+      "dir": [0, 0, 1],
+      "id": "4-encoder-deck/knob-3",
+      "layer": 12,
+      "module": "4-encoder-deck",
+      "stand_in": false,
+      "step": "knobs"
+    },
+    {
+      "board": null,
+      "box": [
+        [70.45, 85.45, 32.9],
+        [91.95, 106.95, 49.9]
+      ],
+      "dir": [0, 0, 1],
+      "id": "4-encoder-deck/knob-4",
+      "layer": 12,
+      "module": "4-encoder-deck",
+      "stand_in": false,
+      "step": "knobs"
+    },
+    {
+      "board": null,
+      "box": [
+        [0.5, 2.5, 0.0],
+        [7.5, 233.5, 1.5]
+      ],
+      "dir": null,
+      "id": "5-cap/feet",
+      "layer": 1,
+      "module": "5-cap",
+      "stand_in": false,
+      "step": "cap"
+    },
+    {
+      "board": null,
+      "box": [
+        [2.25, 28.25, 1.5],
+        [5.75, 223.75, 4.5]
+      ],
+      "dir": null,
+      "id": "5-cap/inserts-wedge",
+      "layer": 1,
+      "module": "5-cap",
+      "stand_in": false,
+      "step": "cap"
+    },
+    {
+      "board": null,
+      "box": [
+        [0.0, 0.0, 1.5],
+        [8.0, 236.0, 35.5]
+      ],
+      "dir": null,
+      "id": "5-cap/end-cap",
+      "layer": 12,
+      "module": "5-cap",
+      "stand_in": false,
+      "step": "cap"
+    }
+  ],
+  "pogo": { "pins": 9, "pitch": 2.54 },
+  "row": "B1",
+  "schema": 1,
+  "size": [483.0, 236.0, 35.5],
+  "steps": {
+    "bay": [
+      { "dir": null, "id": "floor", "puts_in": null, "sub": "main" },
+      { "dir": [0, 0, 1], "id": "lock", "puts_in": null, "sub": "main" },
+      { "dir": [0, 0, 1], "id": "boards", "puts_in": null, "sub": "main" },
+      { "dir": null, "id": "board_screws", "puts_in": null, "screw_dirs": [[0, 0, 1]], "sub": "main" },
+      { "dir": [0, 0, 1], "id": "collars", "puts_in": null, "screw_dirs": [[0, 0, -1]], "sub": "main" },
+      { "dir": null, "id": "pogo_ears", "puts_in": null, "screw_dirs": ["outward"], "sub": "main" },
+      { "dir": null, "id": "lid", "puts_in": null, "sub": "lid" },
+      { "dir": null, "id": "latch_springs", "puts_in": null, "sub": "lid" },
+      { "dir": [0, 0, 1], "id": "lid_close", "puts_in": "lid", "sub": "main" },
+      { "dir": null, "id": "lid_screws", "puts_in": null, "screw_dirs": [[0, 0, -1]], "sub": "main" },
+      { "dir": [0, -1, 0], "id": "latch_front", "puts_in": null, "sub": "main" },
+      { "dir": [0, 1, 0], "id": "latch_rear", "puts_in": null, "sub": "main" }
+    ],
+    "cap": [{ "dir": null, "id": "cap", "puts_in": null, "sub": "main" }],
+    "core": [
+      { "dir": null, "id": "floor", "puts_in": null, "sub": "main" },
+      { "dir": [0, 0, 1], "id": "lock", "puts_in": null, "sub": "main" },
+      { "dir": [0, 0, 1], "id": "core_7b", "puts_in": null, "sub": "main" },
+      { "dir": null, "id": "board_screws", "puts_in": null, "screw_dirs": [[0, 0, 1]], "sub": "main" },
+      { "dir": null, "id": "pogo_ears", "puts_in": null, "screw_dirs": ["outward"], "sub": "main" },
+      { "dir": null, "id": "plugs_floor", "puts_in": null, "sub": "main" },
+      { "dir": null, "id": "lid", "puts_in": null, "sub": "lid" },
+      { "dir": [0, 0, -1], "id": "als", "puts_in": null, "sub": "lid" },
+      { "dir": [0, 0, -1], "id": "bar_diffuser", "puts_in": null, "sub": "lid" },
+      { "dir": [0, 0, 1], "id": "choc", "puts_in": null, "sub": "lid" },
+      { "dir": [0, 0, -1], "id": "key_boards", "puts_in": null, "sub": "lid" },
+      { "dir": [0, 0, -1], "id": "brackets", "puts_in": null, "screw_dirs": [[0, 0, -1]], "sub": "lid" },
+      { "dir": [0, 0, -1], "id": "nfc", "puts_in": null, "sub": "lid" },
+      { "dir": [0, 0, -1], "id": "nfc_retainer", "puts_in": null, "screw_dirs": [[0, 0, -1]], "sub": "lid" },
+      { "dir": null, "id": "plugs_lid", "puts_in": null, "sub": "lid" },
+      { "dir": [0, 0, -1], "id": "speaker", "puts_in": null, "sub": "lid" },
+      { "dir": [0, 0, -1], "id": "gasket", "puts_in": null, "sub": "lid" },
+      { "dir": [0, 0, 1], "id": "lid_close", "puts_in": "lid", "sub": "main" },
+      { "dir": null, "id": "lid_screws", "puts_in": null, "screw_dirs": [[0, 0, -1]], "sub": "main" },
+      { "dir": [0, 0, 1], "id": "keycaps", "puts_in": null, "sub": "main" }
+    ],
+    "deck": [
+      { "dir": null, "id": "floor", "puts_in": null, "sub": "main" },
+      { "dir": [0, 0, 1], "id": "nfc", "puts_in": null, "sub": "main" },
+      { "dir": [0, 0, 1], "id": "nfc_clamp", "puts_in": null, "screw_dirs": [[0, 0, 1]], "sub": "main" },
+      { "dir": null, "id": "legs", "puts_in": null, "sub": "main" },
+      { "dir": [0, 0, 1], "id": "cell", "puts_in": null, "sub": "main" },
+      { "dir": [0, 0, 1], "id": "board", "puts_in": null, "sub": "main" },
+      { "dir": null, "id": "board_screws", "puts_in": null, "screw_dirs": [[0, 0, 1]], "sub": "main" },
+      { "dir": null, "id": "plugs_floor", "puts_in": null, "sub": "main" },
+      { "dir": [0, 0, 1], "id": "als_seal", "puts_in": null, "sub": "main" },
+      { "dir": null, "id": "lid", "puts_in": null, "sub": "lid" },
+      { "dir": [0, 0, -1], "id": "als", "puts_in": null, "sub": "lid" },
+      { "dir": [0, 0, -1], "id": "als_sleeve", "puts_in": null, "sub": "lid" },
+      { "dir": [0, 0, -1], "id": "screenkeys", "puts_in": null, "sub": "lid" },
+      { "dir": [0, 0, -1], "id": "plate", "puts_in": null, "screw_dirs": [[0, 0, -1]], "sub": "lid" },
+      {
+        "dir": null,
+        "id": "pusher",
+        "path": [
+          [0, -1, 0, 6.0],
+          [0, 0, -1]
+        ],
+        "puts_in": null,
+        "sub": "lid"
+      },
+      {
+        "dir": null,
+        "id": "light_pipe",
+        "path": [
+          [0, -1, 0, 3.0],
+          [0, 0, -1]
+        ],
+        "puts_in": null,
+        "sub": "lid"
+      },
+      { "dir": [0, 0, 1], "id": "lid_close", "puts_in": "lid", "sub": "main" },
+      { "dir": null, "id": "lid_screws", "puts_in": null, "screw_dirs": [[0, 0, -1]], "sub": "main" }
+    ],
+    "encoder-deck": [
+      { "dir": null, "id": "floor", "puts_in": null, "sub": "main" },
+      { "dir": null, "id": "carrier", "puts_in": null, "screw_dirs": [[0, 0, -1]], "sub": "stack" },
+      { "dir": [0, 0, 1], "id": "enc_board", "puts_in": null, "sub": "stack" },
+      { "dir": null, "id": "standoff_top", "puts_in": null, "screw_dirs": [[0, 0, 1]], "sub": "stack" },
+      { "dir": [0, 0, 1], "id": "rings", "puts_in": null, "sub": "stack" },
+      { "dir": [0, 0, 1], "id": "stack", "puts_in": "stack", "sub": "main" },
+      { "dir": null, "id": "board_screws", "puts_in": null, "screw_dirs": [[0, 0, 1]], "sub": "main" },
+      { "dir": null, "id": "plugs_floor", "puts_in": null, "sub": "main" },
+      { "dir": null, "id": "lid", "puts_in": null, "sub": "lid" },
+      { "dir": [0, 0, -1], "id": "diffusers", "puts_in": null, "sub": "lid" },
+      { "dir": [0, 0, 1], "id": "choc", "puts_in": null, "sub": "lid" },
+      {
+        "dir": null,
+        "id": "key_board",
+        "path": [
+          [0, 0, -1, 5.0],
+          [0, 0.71, -0.71]
+        ],
+        "puts_in": null,
+        "sub": "lid"
+      },
+      { "dir": [0, 0, -1], "id": "brackets", "puts_in": null, "screw_dirs": [[0, 0, -1]], "sub": "lid" },
+      { "dir": null, "id": "plugs_lid", "puts_in": null, "sub": "lid" },
+      { "dir": [0, 0, 1], "id": "lid_close", "puts_in": "lid", "sub": "main" },
+      { "dir": null, "id": "lid_screws", "puts_in": null, "screw_dirs": [[0, 0, -1]], "sub": "main" },
+      { "dir": [0, 0, 1], "id": "knobs", "puts_in": null, "sub": "main" }
+    ],
+    "strip": [
+      { "dir": null, "id": "floor", "puts_in": null, "sub": "main" },
+      { "dir": [0, 0, 1], "id": "lock", "puts_in": null, "sub": "main" },
+      { "dir": null, "id": "carrier", "puts_in": null, "screw_dirs": [[0, 0, -1]], "sub": "stack" },
+      { "dir": [0, 0, 1], "id": "enc_board", "puts_in": null, "sub": "stack" },
+      { "dir": null, "id": "standoff_top", "puts_in": null, "screw_dirs": [[0, 0, 1]], "sub": "stack" },
+      { "dir": [0, 0, 1], "id": "rings", "puts_in": null, "sub": "stack" },
+      { "dir": [0, 0, 1], "id": "stack", "puts_in": "stack", "sub": "main" },
+      { "dir": null, "id": "board_screws", "puts_in": null, "screw_dirs": [[0, 0, 1]], "sub": "main" },
+      { "dir": null, "id": "pogo_ears", "puts_in": null, "screw_dirs": ["outward"], "sub": "main" },
+      { "dir": null, "id": "plugs_floor", "puts_in": null, "sub": "main" },
+      { "dir": null, "id": "lid", "puts_in": null, "sub": "lid" },
+      { "dir": [0, 0, -1], "id": "diffusers", "puts_in": null, "sub": "lid" },
+      {
+        "dir": null,
+        "id": "fader",
+        "path": [
+          [0, 0, -1, 4.0],
+          [0, 0.71, -0.71]
+        ],
+        "puts_in": null,
+        "sub": "lid"
+      },
+      { "dir": null, "id": "fader_straps", "puts_in": null, "screw_dirs": [[0, 0, -1]], "sub": "lid" },
+      { "dir": null, "id": "plug_fb", "puts_in": null, "sub": "lid" },
+      { "dir": [0, 0, 1], "id": "lid_close", "puts_in": "lid", "sub": "main" },
+      { "dir": null, "id": "lid_screws", "puts_in": null, "screw_dirs": [[0, 0, -1]], "sub": "main" },
+      { "dir": [0, 0, 1], "id": "knobs", "puts_in": null, "sub": "main" }
+    ]
+  },
+  "units": "mm"
+}
