@@ -3,11 +3,8 @@
     "canvas": "Model 3D rzędu Commandera. Strzałki obracają, plus i minus przybliżają.",
     "controls": {
       "explode": "Rozsunięcie",
-      "hint": "Przeciągnij, aby obrócić",
       "lights": "Diody i ekrany",
       "module": "Moduł",
-      "off": "Wyłączone",
-      "on": "Włączone",
       "reset": "Wyzeruj obrót",
       "row": "Cały rząd",
       "view": "Widok",
@@ -210,8 +207,8 @@
       },
       "row": {
         "label": "Rząd",
-        "text": "Moduły stoją zamknięte w jednym rzędzie i zgłaszają się jako jeden kontroler.",
-        "title": "Jedno urządzenie"
+        "text": "Moduły stoją w jednym rzędzie, spięte zamkami. Z komputerem łączy je core.",
+        "title": "Zamknięty rząd"
       }
     },
     "title": "Rozbierz go na części",
