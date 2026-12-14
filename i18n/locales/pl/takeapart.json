@@ -1,0 +1,226 @@
+{
+  "takeapart": {
+    "canvas": "Model 3D rzędu Commandera. Strzałki obracają, plus i minus przybliżają.",
+    "controls": {
+      "explode": "Rozsunięcie",
+      "hint": "Przeciągnij, aby obrócić",
+      "lights": "Diody i ekrany",
+      "module": "Moduł",
+      "off": "Wyłączone",
+      "on": "Włączone",
+      "reset": "Wyzeruj obrót",
+      "row": "Cały rząd",
+      "view": "Widok",
+      "zoomIn": "Przybliż",
+      "zoomOut": "Oddal"
+    },
+    "fallback": {
+      "alt": {
+        "core": "Moduł core z góry pod kątem",
+        "joint": "Krawędzie dwóch modułów ze stykami i zamkiem",
+        "ports": "Tylna ścianka core z dwoma gniazdami USB-C"
+      },
+      "note": "Ta przeglądarka nie pokaże modelu 3D płynnie, więc oto te same widoki na obrazach.",
+      "video": "Nagranie: rząd Commandera rozbierany na części"
+    },
+    "lead": "Obróć rząd, wybierz moduł i rozsuń jego warstwy. Model pochodzi wprost z plików CAD.",
+    "legend": "Opis części",
+    "loading": "Wczytuję model",
+    "metrics": {
+      "boards": "Płytki",
+      "depth": "Głębokość",
+      "height": "Wysokość",
+      "leds": "Diody RGB",
+      "modules": "Moduły",
+      "width": "Szerokość"
+    },
+    "parts": {
+      "battery": {
+        "name": "Ogniwo Li-Po",
+        "note": "{capacity} mAh"
+      },
+      "bay": {
+        "name": "Bay",
+        "note": "{width} mm"
+      },
+      "bayContacts": {
+        "name": "Styki wkładu",
+        "note": "{count} pinów"
+      },
+      "carrier": {
+        "name": "Płytka nośna",
+        "note": "{controller}"
+      },
+      "channel": {
+        "name": "Channel strip",
+        "note": "{width} mm"
+      },
+      "chocKeys": {
+        "name": "Klawisze Kailh Choc",
+        "note": "{count} szt."
+      },
+      "chocKeysDeck": {
+        "name": "Klawisze Kailh Choc",
+        "note": "{count} szt."
+      },
+      "core": {
+        "name": "Core",
+        "note": "{width} mm"
+      },
+      "coreBoard": {
+        "name": "Płytka core",
+        "note": "zasilanie i magistrale"
+      },
+      "deck": {
+        "name": "ScreenKey deck",
+        "note": "wkład"
+      },
+      "deckBoard": {
+        "name": "Płytka decka",
+        "note": "{controller}"
+      },
+      "encoder-deck": {
+        "name": "Encoder deck",
+        "note": "wkład"
+      },
+      "encoderBoard": {
+        "name": "Płytka enkoderów"
+      },
+      "fader": {
+        "name": "Fader z silnikiem",
+        "note": "skok {travel} mm"
+      },
+      "floor": {
+        "name": "Dno",
+        "note": "druk 3D, PETG"
+      },
+      "insertDeck": {
+        "name": "ScreenKey deck",
+        "note": "wkład przedni"
+      },
+      "insertEncoderDeck": {
+        "name": "Encoder deck",
+        "note": "wkład tylny"
+      },
+      "keyPlate": {
+        "name": "Płyta klawiszy"
+      },
+      "knobsChannel": {
+        "name": "Gałki enkoderów",
+        "note": "⌀ {diameter} mm"
+      },
+      "knobsMaster": {
+        "name": "Gałki enkoderów",
+        "note": "⌀ {diameter} mm"
+      },
+      "latch": {
+        "name": "Suwak zatrzasku"
+      },
+      "lid": {
+        "name": "Pokrywa",
+        "note": "druk 3D, PETG"
+      },
+      "lock": {
+        "name": "Listwa zamka"
+      },
+      "master": {
+        "name": "Master strip",
+        "note": "{width} mm"
+      },
+      "panelBoard": {
+        "name": "Płytka główna",
+        "note": "{controller}"
+      },
+      "pogo": {
+        "name": "Styki pogo",
+        "note": "{count} pinów, raster {pitch} mm"
+      },
+      "ring": {
+        "name": "Pierścień LED",
+        "note": "{count} diod"
+      },
+      "screen": {
+        "name": "Ekran dotykowy",
+        "note": "{inches}″, {width} × {height} px"
+      },
+      "screenKeys": {
+        "name": "ScreenKey",
+        "note": "{count} × {width} × {height} px"
+      },
+      "speaker": {
+        "name": "Głośnik"
+      },
+      "tongues": {
+        "name": "Pióra zamka"
+      },
+      "usbData": {
+        "name": "USB-C",
+        "note": "dane"
+      },
+      "usbPower": {
+        "name": "USB-C",
+        "note": "zasilanie PD"
+      }
+    },
+    "steps": {
+      "bay": {
+        "label": "Bay",
+        "text": "Dwa wkłady wyjmuje się do góry. Na dole czekają na nie styki sprężynowe.",
+        "title": "Bay"
+      },
+      "channel": {
+        "label": "Channel",
+        "text": "Fader z silnikiem wisi pod pokrywą, a dwa enkodery stoją na własnej płytce z pierścieniami LED.",
+        "title": "Channel strip"
+      },
+      "core": {
+        "label": "Core",
+        "text": "Ekran dotykowy, głośnik i klawisze nad jedną płytką, która rozdziela zasilanie i magistrale.",
+        "title": "Core"
+      },
+      "deck": {
+        "label": "Deck",
+        "text": "Dziewięć klawiszy z własnymi ekranami i ogniwo, dzięki któremu deck działa też poza rzędem.",
+        "title": "ScreenKey deck"
+      },
+      "encoder-deck": {
+        "label": "Encoder deck",
+        "text": "Cztery enkodery z pierścieniami LED i rząd klawiszy Choc w obudowie wkładu.",
+        "title": "Encoder deck"
+      },
+      "joint": {
+        "label": "Złącze",
+        "text": "Pióra zamka ściągają moduły do siebie, a styki pogo spotykają się na wprost.",
+        "title": "Złącze między modułami"
+      },
+      "layers": {
+        "label": "Warstwy",
+        "text": "Dna, płytki, pokrywy i gałki rozsuwają się na wspólnych wysokościach. Wkłady wychodzą z bay jako całość.",
+        "title": "Cały rząd, warstwa po warstwie"
+      },
+      "master": {
+        "label": "Master",
+        "text": "Ta sama budowa co channel strip, w szerszej obudowie i z większymi gałkami.",
+        "title": "Master strip"
+      },
+      "ports": {
+        "label": "Porty",
+        "text": "Dwa gniazda USB-C w core: jedno na dane, drugie na zasilanie.",
+        "title": "Tylna ścianka"
+      },
+      "row": {
+        "label": "Rząd",
+        "text": "Moduły stoją zamknięte w jednym rzędzie i zgłaszają się jako jeden kontroler.",
+        "title": "Jedno urządzenie"
+      }
+    },
+    "title": "Rozbierz go na części",
+    "tour": "Krok po kroku",
+    "views": {
+      "hero": "Z przodu",
+      "joint": "Złącze",
+      "rear": "Porty",
+      "top": "Z góry"
+    }
+  }
+}
