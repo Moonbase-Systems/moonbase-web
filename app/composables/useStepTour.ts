@@ -7,6 +7,7 @@ import {
   useStorage,
 } from '@vueuse/core';
 
+import { isRenderMode } from '~/utils/render-mode';
 import { createStepTour, type StepTour, type TourMode, type TourStep } from '~/utils/step-tour';
 
 /** One preference for all panels: who switches one to manual does not want the others to move either. */
@@ -65,7 +66,7 @@ export function useStepTour<Id extends string>({ id, steps, root, ready }: UseSt
   );
 
   onMounted(() => {
-    if (!new URLSearchParams(window.location.search).has('render')) {
+    if (!isRenderMode()) {
       return;
     }
     external.value = true;

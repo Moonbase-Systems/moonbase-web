@@ -29,7 +29,7 @@ const text = computed(() =>
   }),
 );
 
-/** The detail that shows the current step. Narrow screens have room for this one only. */
+/** The detail that shows the current step. Below the `xl` width only this one fits with readable labels. */
 const FOCUS: Record<DockingStep, 'front' | 'lock' | 'connector'> = {
   align: 'front',
   lower: 'front',
@@ -56,7 +56,9 @@ const focus = computed(() => FOCUS[step.value]);
         {{ text }}
       </p>
 
-      <div class="gap-x-xx-lg gap-y-md grid lg:grid-cols-[minmax(0,1fr)_32rem]">
+      <div
+        class="gap-x-md gap-y-md lg:gap-x-xx-lg grid md:grid-cols-[minmax(0,1fr)_28rem] lg:grid-cols-[minmax(0,1fr)_32rem]"
+      >
         <div
           role="img"
           :aria-label="t('docking.figure')"
@@ -72,23 +74,25 @@ const focus = computed(() => FOCUS[step.value]);
             />
           </BaseFrame>
 
-          <div class="gap-md grid md:grid-cols-3">
+          <div class="gap-md grid xl:grid-cols-3">
             <BaseFrame
               v-for="detail in DETAILS"
               :key="detail"
               :label="t(`docking.views.${detail}`)"
               :active="detail === focus"
               class="p-x-sm"
-              :class="detail === focus ? '' : 'max-md:hidden'"
+              :class="detail === focus ? '' : 'max-xl:hidden'"
             >
               <DockingFront
                 v-if="detail === 'front'"
                 :state="state"
+                class="mx-auto max-w-[52rem]"
               />
               <DockingPlan
                 v-else
                 :state="state"
                 :view="detail"
+                class="mx-auto max-w-[52rem]"
               />
             </BaseFrame>
           </div>
@@ -98,11 +102,11 @@ const focus = computed(() => FOCUS[step.value]);
           :tour="tour"
           :title="t('docking.tour')"
           :labels="labels"
-          class="self-start lg:row-span-2"
+          class="self-start md:row-span-2"
         />
 
         <div class="gap-md flex min-w-0 flex-col">
-          <div class="gap-x-sm md:gap-md grid grid-cols-2 md:grid-cols-4">
+          <div class="gap-x-sm md:gap-md grid grid-cols-2 xl:grid-cols-4">
             <BaseMetric
               :label="t('docking.values.gap')"
               :value="millimetres(state.gap)"
