@@ -114,43 +114,43 @@
     },
     "board-core-keys-3d": {
       "avif": [
-        { "file": "board-core-keys-3d-640.2e1f744a24.avif", "width": 640 },
-        { "file": "board-core-keys-3d-1280.28b00127c6.avif", "width": 1280 },
-        { "file": "board-core-keys-3d-1920.106157fe2a.avif", "width": 1920 }
+        { "file": "board-core-keys-3d-640.81f9f778af.avif", "width": 640 },
+        { "file": "board-core-keys-3d-1280.c18b37cddc.avif", "width": 1280 },
+        { "file": "board-core-keys-3d-1920.c5ceb9f916.avif", "width": 1920 }
       ],
-      "height": 1930,
+      "height": 1914,
       "webp": [
-        { "file": "board-core-keys-3d-640.243dec87ca.webp", "width": 640 },
-        { "file": "board-core-keys-3d-1280.d15a5822a2.webp", "width": 1280 },
-        { "file": "board-core-keys-3d-1920.80bea28d3e.webp", "width": 1920 }
+        { "file": "board-core-keys-3d-640.f40bcd14d6.webp", "width": 640 },
+        { "file": "board-core-keys-3d-1280.e3f44b6b19.webp", "width": 1280 },
+        { "file": "board-core-keys-3d-1920.7973e4120d.webp", "width": 1920 }
       ],
       "width": 3840
     },
     "board-core-keys-bottom": {
       "avif": [
-        { "file": "board-core-keys-bottom-640.b4f919116b.avif", "width": 640 },
-        { "file": "board-core-keys-bottom-1280.b34e6e16b1.avif", "width": 1280 },
-        { "file": "board-core-keys-bottom-1920.e17a2e5d62.avif", "width": 1920 }
+        { "file": "board-core-keys-bottom-640.5265120536.avif", "width": 640 },
+        { "file": "board-core-keys-bottom-1280.2a42571e43.avif", "width": 1280 },
+        { "file": "board-core-keys-bottom-1920.c8d4d0f5af.avif", "width": 1920 }
       ],
       "height": 888,
       "webp": [
-        { "file": "board-core-keys-bottom-640.735d3877ea.webp", "width": 640 },
-        { "file": "board-core-keys-bottom-1280.54406bab8c.webp", "width": 1280 },
-        { "file": "board-core-keys-bottom-1920.920ba91eb8.webp", "width": 1920 }
+        { "file": "board-core-keys-bottom-640.9d976e4805.webp", "width": 640 },
+        { "file": "board-core-keys-bottom-1280.003817f945.webp", "width": 1280 },
+        { "file": "board-core-keys-bottom-1920.6247020261.webp", "width": 1920 }
       ],
       "width": 3840
     },
     "board-core-keys-top": {
       "avif": [
-        { "file": "board-core-keys-top-640.a597a4fbb1.avif", "width": 640 },
-        { "file": "board-core-keys-top-1280.64a834dcb6.avif", "width": 1280 },
-        { "file": "board-core-keys-top-1920.8078874040.avif", "width": 1920 }
+        { "file": "board-core-keys-top-640.48341db03e.avif", "width": 640 },
+        { "file": "board-core-keys-top-1280.01cdd730d3.avif", "width": 1280 },
+        { "file": "board-core-keys-top-1920.d1bf0f50f0.avif", "width": 1920 }
       ],
       "height": 888,
       "webp": [
-        { "file": "board-core-keys-top-640.381724af37.webp", "width": 640 },
-        { "file": "board-core-keys-top-1280.28c9472c4b.webp", "width": 1280 },
-        { "file": "board-core-keys-top-1920.4ed452ff7d.webp", "width": 1920 }
+        { "file": "board-core-keys-top-640.0e8d09377c.webp", "width": 640 },
+        { "file": "board-core-keys-top-1280.c9395422ad.webp", "width": 1280 },
+        { "file": "board-core-keys-top-1920.b0f46f4f7d.webp", "width": 1920 }
       ],
       "width": 3840
     },
@@ -198,43 +198,43 @@
     },
     "board-core-side-key-3d": {
       "avif": [
-        { "file": "board-core-side-key-3d-640.efe7fc302c.avif", "width": 640 },
-        { "file": "board-core-side-key-3d-1280.f8c1fdfd41.avif", "width": 1280 },
-        { "file": "board-core-side-key-3d-1920.d2ef55c59c.avif", "width": 1920 }
+        { "file": "board-core-side-key-3d-640.2604a47050.avif", "width": 640 },
+        { "file": "board-core-side-key-3d-1280.25d47daa74.avif", "width": 1280 },
+        { "file": "board-core-side-key-3d-1920.370ffe2757.avif", "width": 1920 }
       ],
-      "height": 3111,
+      "height": 2997,
       "webp": [
-        { "file": "board-core-side-key-3d-640.ea640c6740.webp", "width": 640 },
-        { "file": "board-core-side-key-3d-1280.542cef7d4d.webp", "width": 1280 },
-        { "file": "board-core-side-key-3d-1920.f1279b8b4d.webp", "width": 1920 }
+        { "file": "board-core-side-key-3d-640.ec0e58a52a.webp", "width": 640 },
+        { "file": "board-core-side-key-3d-1280.f3f87b5cd9.webp", "width": 1280 },
+        { "file": "board-core-side-key-3d-1920.8e51bcfe83.webp", "width": 1920 }
       ],
       "width": 3840
     },
     "board-core-side-key-bottom": {
       "avif": [
-        { "file": "board-core-side-key-bottom-639.ce5c61f42f.avif", "width": 639 },
-        { "file": "board-core-side-key-bottom-1279.f3efbcaaf3.avif", "width": 1279 },
-        { "file": "board-core-side-key-bottom-1918.8fedb633e2.avif", "width": 1918 }
+        { "file": "board-core-side-key-bottom-639.91454ab637.avif", "width": 639 },
+        { "file": "board-core-side-key-bottom-1279.48c7b58306.avif", "width": 1279 },
+        { "file": "board-core-side-key-bottom-1918.09b23d79f9.avif", "width": 1918 }
       ],
       "height": 3840,
       "webp": [
-        { "file": "board-core-side-key-bottom-639.59dca787c5.webp", "width": 639 },
-        { "file": "board-core-side-key-bottom-1279.70b2a83575.webp", "width": 1279 },
-        { "file": "board-core-side-key-bottom-1918.f494b06d2e.webp", "width": 1918 }
+        { "file": "board-core-side-key-bottom-639.c88f757635.webp", "width": 639 },
+        { "file": "board-core-side-key-bottom-1279.2f8f6423a1.webp", "width": 1279 },
+        { "file": "board-core-side-key-bottom-1918.67fa0dbd39.webp", "width": 1918 }
       ],
       "width": 3836
     },
     "board-core-side-key-top": {
       "avif": [
-        { "file": "board-core-side-key-top-640.b9f3bbcb5e.avif", "width": 640 },
-        { "file": "board-core-side-key-top-1279.8859e074ac.avif", "width": 1279 },
-        { "file": "board-core-side-key-top-1919.db491eb98e.avif", "width": 1919 }
+        { "file": "board-core-side-key-top-640.5233055a52.avif", "width": 640 },
+        { "file": "board-core-side-key-top-1279.58ed7bf755.avif", "width": 1279 },
+        { "file": "board-core-side-key-top-1919.67afcdb332.avif", "width": 1919 }
       ],
       "height": 3840,
       "webp": [
-        { "file": "board-core-side-key-top-640.5803e86384.webp", "width": 640 },
-        { "file": "board-core-side-key-top-1279.1ea72a0536.webp", "width": 1279 },
-        { "file": "board-core-side-key-top-1919.a91f11ad80.webp", "width": 1919 }
+        { "file": "board-core-side-key-top-640.f2f0e4cfff.webp", "width": 640 },
+        { "file": "board-core-side-key-top-1279.ee203b4e23.webp", "width": 1279 },
+        { "file": "board-core-side-key-top-1919.f527fbc077.webp", "width": 1919 }
       ],
       "width": 3838
     },
@@ -324,43 +324,43 @@
     },
     "board-encoder-deck-keys-3d": {
       "avif": [
-        { "file": "board-encoder-deck-keys-3d-640.fa176eb4c6.avif", "width": 640 },
-        { "file": "board-encoder-deck-keys-3d-1280.4dff6a5e8d.avif", "width": 1280 },
-        { "file": "board-encoder-deck-keys-3d-1920.ecaae849f6.avif", "width": 1920 }
+        { "file": "board-encoder-deck-keys-3d-640.e8f2531a59.avif", "width": 640 },
+        { "file": "board-encoder-deck-keys-3d-1280.8b3560c31d.avif", "width": 1280 },
+        { "file": "board-encoder-deck-keys-3d-1920.250a54b387.avif", "width": 1920 }
       ],
-      "height": 2291,
+      "height": 2245,
       "webp": [
-        { "file": "board-encoder-deck-keys-3d-640.86336427b9.webp", "width": 640 },
-        { "file": "board-encoder-deck-keys-3d-1280.de246cf6f8.webp", "width": 1280 },
-        { "file": "board-encoder-deck-keys-3d-1920.b36da8e893.webp", "width": 1920 }
+        { "file": "board-encoder-deck-keys-3d-640.9bb7afc9cd.webp", "width": 640 },
+        { "file": "board-encoder-deck-keys-3d-1280.e7e5c10cc8.webp", "width": 1280 },
+        { "file": "board-encoder-deck-keys-3d-1920.158b1e3af4.webp", "width": 1920 }
       ],
       "width": 3840
     },
     "board-encoder-deck-keys-bottom": {
       "avif": [
-        { "file": "board-encoder-deck-keys-bottom-640.fc3bc517f2.avif", "width": 640 },
-        { "file": "board-encoder-deck-keys-bottom-1280.2db8822e30.avif", "width": 1280 },
-        { "file": "board-encoder-deck-keys-bottom-1920.3d5764d36b.avif", "width": 1920 }
+        { "file": "board-encoder-deck-keys-bottom-640.45550310a9.avif", "width": 640 },
+        { "file": "board-encoder-deck-keys-bottom-1280.a7fa24bd39.avif", "width": 1280 },
+        { "file": "board-encoder-deck-keys-bottom-1920.23aff4e4e0.avif", "width": 1920 }
       ],
       "height": 1348,
       "webp": [
-        { "file": "board-encoder-deck-keys-bottom-640.45b5c9ed8c.webp", "width": 640 },
-        { "file": "board-encoder-deck-keys-bottom-1280.69ebaaf5c6.webp", "width": 1280 },
-        { "file": "board-encoder-deck-keys-bottom-1920.9ba3f893c8.webp", "width": 1920 }
+        { "file": "board-encoder-deck-keys-bottom-640.7c51a59e68.webp", "width": 640 },
+        { "file": "board-encoder-deck-keys-bottom-1280.48be6ae13d.webp", "width": 1280 },
+        { "file": "board-encoder-deck-keys-bottom-1920.54a06787be.webp", "width": 1920 }
       ],
       "width": 3840
     },
     "board-encoder-deck-keys-top": {
       "avif": [
-        { "file": "board-encoder-deck-keys-top-640.a00d71e111.avif", "width": 640 },
-        { "file": "board-encoder-deck-keys-top-1280.d2fa7c8157.avif", "width": 1280 },
-        { "file": "board-encoder-deck-keys-top-1920.1648235036.avif", "width": 1920 }
+        { "file": "board-encoder-deck-keys-top-640.a0d048ea83.avif", "width": 640 },
+        { "file": "board-encoder-deck-keys-top-1280.1af63f3a61.avif", "width": 1280 },
+        { "file": "board-encoder-deck-keys-top-1920.d29a2c559a.avif", "width": 1920 }
       ],
       "height": 1348,
       "webp": [
-        { "file": "board-encoder-deck-keys-top-640.8a7bdad76b.webp", "width": 640 },
-        { "file": "board-encoder-deck-keys-top-1280.cb1e798472.webp", "width": 1280 },
-        { "file": "board-encoder-deck-keys-top-1920.25b2bec628.webp", "width": 1920 }
+        { "file": "board-encoder-deck-keys-top-640.0cb71697b4.webp", "width": 640 },
+        { "file": "board-encoder-deck-keys-top-1280.46e26902c4.webp", "width": 1280 },
+        { "file": "board-encoder-deck-keys-top-1920.7487cb51ef.webp", "width": 1920 }
       ],
       "width": 3840
     },
@@ -1009,7 +1009,7 @@
       "width": 3840
     }
   },
-  "models": { "row-b1": { "bytes": 2523316, "file": "row-b1.9e13f1b479.glb" } },
+  "models": { "row-b1": { "bytes": 2501012, "file": "row-b1.7416eee98c.glb" } },
   "sequences": {
     "turntable": {
       "frames": 264,
