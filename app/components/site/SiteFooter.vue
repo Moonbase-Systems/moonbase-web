@@ -12,8 +12,8 @@ const linkClass =
   <footer
     class="gap-md border-line px-md py-xx-lg text-body-sm text-on-surface-dim lg:px-xx-lg flex flex-col border-t sm:flex-row sm:items-center sm:justify-between"
   >
-    <p>{{ t('site.footer.credit') }}</p>
-    <ul class="gap-xx-lg flex flex-wrap">
+    <p class="text-pretty">{{ t('site.footer.credit') }}</p>
+    <ul class="gap-xx-lg flex flex-wrap sm:shrink-0">
       <li>
         <NuxtLink
           :to="localePath('/credits')"
