@@ -215,7 +215,7 @@ const wires = computed(() => {
     <g
       v-if="props.view === 'connector'"
       class="font-mono"
-      font-size="1.15"
+      font-size="1.4"
     >
       <text
         v-for="wire in wires"
