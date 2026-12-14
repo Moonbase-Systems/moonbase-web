@@ -1,6 +1,10 @@
 <script setup lang="ts">
 const { t, locale, locales } = useI18n();
+const localePath = useLocalePath();
 const switchLocalePath = useSwitchLocalePath();
+
+/** The same page in the other language, or its front page when this address has no page. */
+const pathIn = (code: (typeof locales.value)[number]['code']) => switchLocalePath(code) || localePath('/', code);
 </script>
 
 <template>
@@ -11,10 +15,10 @@ const switchLocalePath = useSwitchLocalePath();
         :key="item.code"
       >
         <NuxtLink
-          :to="switchLocalePath(item.code)"
+          :to="pathIn(item.code)"
           :lang="item.language"
           :hreflang="item.language"
-          :aria-label="item.name"
+          :aria-label="`${item.code}, ${item.name}`"
           :aria-current="item.code === locale ? 'true' : undefined"
           :class="[
             'py-tiny focus-visible:ring-accent focus-visible:ring-offset-surface border-b focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
