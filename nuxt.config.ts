@@ -56,6 +56,21 @@ export default defineNuxtConfig({
   extends: [[CORE_LAYER_PATH, { install: true }]],
   security: {
     enabled: !IS_DEV,
+    // Loading the turntable takes hundreds of requests, and the site has no API to protect.
+    rateLimiter: false,
+    headers: {
+      contentSecurityPolicy: {
+        // The default list plus WebAssembly, which the decoder of the 3D model needs.
+        'script-src': [
+          "'self'",
+          'https:',
+          "'unsafe-inline'",
+          "'strict-dynamic'",
+          "'nonce-{{nonce}}'",
+          "'wasm-unsafe-eval'",
+        ],
+      },
+    },
   },
   i18n: {
     baseUrl: SITE_BASE_URL,
