@@ -46,6 +46,13 @@ Pages never write a file name. They use `<MediaStill>` or the functions in `app/
 `MEDIA_SYNC_TARGET=<admin>@<host> scripts/media/sync.sh` copies `.media/` to the host. Sync before deploying a version
 with a new manifest. The container reads the folder named by `MEDIA_DIR`.
 
+## Step panels
+
+Interactive panels share one step tour: `useStepTour` (`app/composables`) and `StepTour.vue`. The tour plays by itself
+until the visitor does something in the panel, and returns after 25 s without input. A panel draws itself only from
+`tour.frame`, so every moment can be captured: open the page with `?render` and call
+`window.__stepTours[id].seek(seconds)`.
+
 ## Deployment
 
 CI publishes `ghcr.io/moonbase-systems/moonbase-web` for amd64 and arm64 on every push to `main`. The deploy job runs

@@ -1,0 +1,10 @@
+{
+  "tour": {
+    "mode": "Step control",
+    "modes": {
+      "auto": "Auto",
+      "manual": "Manual"
+    },
+    "restart": "Start over"
+  }
+}
