@@ -38,6 +38,16 @@ export default defineNuxtConfig({
   imports: {
     scan: false,
   },
+  hooks: {
+    'build:manifest': (manifest) => {
+      // three.js is heavy and most visitors never reach the 3D panel, so it must not download with the page.
+      for (const [source, chunk] of Object.entries(manifest)) {
+        if (source.endsWith('takeapart/TakeApart.client.vue')) {
+          chunk.prefetch = false;
+        }
+      }
+    },
+  },
   runtimeConfig: {
     public: {
       siteBaseUrl: SITE_BASE_URL,

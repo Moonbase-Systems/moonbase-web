@@ -3,11 +3,8 @@
     "canvas": "3D model of the Commander row. Arrow keys turn it, plus and minus zoom.",
     "controls": {
       "explode": "Separation",
-      "hint": "Drag to rotate",
       "lights": "LEDs and screens",
       "module": "Module",
-      "off": "Off",
-      "on": "On",
       "reset": "Reset rotation",
       "row": "Whole row",
       "view": "View",
@@ -210,8 +207,8 @@
       },
       "row": {
         "label": "Row",
-        "text": "The modules stand locked in one row and report as one controller.",
-        "title": "One device"
+        "text": "The modules stand in one row, held by their locks. The core connects them to the computer.",
+        "title": "The locked row"
       }
     },
     "title": "Take it apart",

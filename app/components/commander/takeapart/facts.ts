@@ -1,4 +1,10 @@
-/** Numbers for the labels and the readouts. All of them come from the data model or the CAD export. */
+/**
+ * Numbers for the labels and the readouts. All of them come from the data model or the CAD export.
+ *
+ * Words in `takeapart.json` that state a fact without a number come from moonbase-commander: the print material from
+ * `cad/enclosures/README.md`, the two USB-C sockets, the buses, the lock and the deck's work outside the bay from
+ * `docs/overview.md` sections 1.1, 1.2 and 1.6.
+ */
 import {
   BAY_CONNECTOR,
   DECK_CELL,
