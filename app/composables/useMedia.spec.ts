@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import manifest from '../../media/manifest.json';
-import { getMediaImage, getMediaModelUrl, getMediaSequence } from './useMedia';
+import { getMediaImage, getMediaModelUrl, getMediaSequence, getMediaShare, type MediaShareName } from './useMedia';
 
 const HASH = '[0-9a-f]{10}';
 
@@ -52,5 +52,14 @@ describe('getMediaSequence', () => {
 describe('getMediaModelUrl', () => {
   it('points to the model', () => {
     expect(getMediaModelUrl('row-b1')).toMatch(new RegExp(`^/media/row-b1\\.${HASH}\\.glb$`));
+  });
+});
+
+describe('getMediaShare', () => {
+  it.each(Object.keys(manifest.share) as MediaShareName[])('gives the full address and the size of %s', (name) => {
+    const { url, width, height } = getMediaShare(name, 'https://example.org');
+
+    expect(url).toMatch(new RegExp(`^https://example\\.org/media/share-${name}\\.${HASH}\\.jpg$`));
+    expect([width, height]).toEqual([1200, 630]);
   });
 });

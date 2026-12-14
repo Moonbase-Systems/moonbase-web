@@ -7,6 +7,8 @@ const { t, n } = useI18n();
 usePageMeta({
   title: () => t('commander.title'),
   description: () => t('commander.description'),
+  share: 'commander',
+  shareAlt: () => t('commander.rowAlt'),
 });
 
 /** For example "2 × Channel strip · Master strip · Core". */
