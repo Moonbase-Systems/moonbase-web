@@ -81,7 +81,7 @@ const rowContents = computed(() => {
       </div>
     </PageSection>
 
-    <!-- Mount point: docking explainer (Web Panels) -->
+    <DockingExplainer />
 
     <!-- Mount point: layout configurator (Web Panels) -->
 

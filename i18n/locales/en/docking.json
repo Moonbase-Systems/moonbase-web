@@ -22,7 +22,7 @@
       },
       "bus": {
         "label": "Power and identify",
-        "text": "Power flows through the contacts. Core passes on the CHAIN signal, the new module reports its type and number, and core gives it an address."
+        "text": "Power flows through the contacts. Core passes on the CHAIN signal, the new module reports its type and number, and Core gives it an address."
       },
       "contact": {
         "label": "Lock",

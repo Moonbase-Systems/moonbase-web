@@ -22,7 +22,7 @@
       },
       "bus": {
         "label": "Zasil i przedstaw",
-        "text": "Przez styki płynie zasilanie. Core podaje sygnał CHAIN, nowy moduł zgłasza swój typ i numer, a core nadaje mu adres."
+        "text": "Przez styki płynie zasilanie. Core podaje sygnał CHAIN, nowy moduł zgłasza swój typ i numer, a Core nadaje mu adres."
       },
       "contact": {
         "label": "Zablokuj",
