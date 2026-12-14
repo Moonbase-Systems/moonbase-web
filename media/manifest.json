@@ -842,15 +842,15 @@
     },
     "exploded-channel": {
       "avif": [
-        { "file": "exploded-channel-960.8728e94ed6.avif", "width": 960 },
-        { "file": "exploded-channel-1600.8a0b269a04.avif", "width": 1600 },
-        { "file": "exploded-channel-2560.076d9179b7.avif", "width": 2560 }
+        { "file": "exploded-channel-960.bcaff71464.avif", "width": 960 },
+        { "file": "exploded-channel-1600.2277ebf57a.avif", "width": 1600 },
+        { "file": "exploded-channel-2560.6812bb7e83.avif", "width": 2560 }
       ],
       "height": 2160,
       "webp": [
-        { "file": "exploded-channel-960.39d2689e37.webp", "width": 960 },
-        { "file": "exploded-channel-1600.0dd6177306.webp", "width": 1600 },
-        { "file": "exploded-channel-2560.14a0519f6e.webp", "width": 2560 }
+        { "file": "exploded-channel-960.29c7edb313.webp", "width": 960 },
+        { "file": "exploded-channel-1600.cdac2d7820.webp", "width": 1600 },
+        { "file": "exploded-channel-2560.76c29495a8.webp", "width": 2560 }
       ],
       "width": 3840
     },
@@ -884,29 +884,29 @@
     },
     "exploded-encoder-deck": {
       "avif": [
-        { "file": "exploded-encoder-deck-960.0f8893a91f.avif", "width": 960 },
-        { "file": "exploded-encoder-deck-1600.f3b7ea1709.avif", "width": 1600 },
-        { "file": "exploded-encoder-deck-2560.2338600801.avif", "width": 2560 }
+        { "file": "exploded-encoder-deck-960.5e93441ef8.avif", "width": 960 },
+        { "file": "exploded-encoder-deck-1600.fec5ae9070.avif", "width": 1600 },
+        { "file": "exploded-encoder-deck-2560.e78866c2d6.avif", "width": 2560 }
       ],
       "height": 2160,
       "webp": [
-        { "file": "exploded-encoder-deck-960.fa952b2ae6.webp", "width": 960 },
-        { "file": "exploded-encoder-deck-1600.33f1bbed7b.webp", "width": 1600 },
-        { "file": "exploded-encoder-deck-2560.93e90fefbd.webp", "width": 2560 }
+        { "file": "exploded-encoder-deck-960.325af3919f.webp", "width": 960 },
+        { "file": "exploded-encoder-deck-1600.3ebcb0a97b.webp", "width": 1600 },
+        { "file": "exploded-encoder-deck-2560.2e06ebd2f5.webp", "width": 2560 }
       ],
       "width": 3840
     },
     "exploded-master": {
       "avif": [
-        { "file": "exploded-master-960.043b77a47c.avif", "width": 960 },
-        { "file": "exploded-master-1600.86ce4a6d9b.avif", "width": 1600 },
-        { "file": "exploded-master-2560.cc743afddb.avif", "width": 2560 }
+        { "file": "exploded-master-960.096c36b40a.avif", "width": 960 },
+        { "file": "exploded-master-1600.6cfc143fb8.avif", "width": 1600 },
+        { "file": "exploded-master-2560.939eb5b84f.avif", "width": 2560 }
       ],
       "height": 2160,
       "webp": [
-        { "file": "exploded-master-960.9868d0ae81.webp", "width": 960 },
-        { "file": "exploded-master-1600.65f581ce77.webp", "width": 1600 },
-        { "file": "exploded-master-2560.7ebac75046.webp", "width": 2560 }
+        { "file": "exploded-master-960.79cc64d21c.webp", "width": 960 },
+        { "file": "exploded-master-1600.6745510f9f.webp", "width": 1600 },
+        { "file": "exploded-master-2560.2f6a158df7.webp", "width": 2560 }
       ],
       "width": 3840
     },
