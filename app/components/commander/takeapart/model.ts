@@ -2,7 +2,7 @@
  * Geometry facts of the take-apart view, read from the CAD export (`app/data/scene.json`).
  *
  * Source: `cad/web/export/scene.json` of moonbase-commander, PR #253. It belongs to the exported `row-b1.glb` whose
- * sha256 starts with 2963c8191e1ab2c4: take both from the same export.
+ * sha256 starts with 4c24e4047749de9c: take both from the same export.
  *
  * Everything here is in millimetres and in the model frame: x along the row, y away from the operator, z up.
  */
