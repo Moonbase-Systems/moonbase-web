@@ -61,6 +61,8 @@ watch(
 <template>
   <div
     ref="root"
+    role="group"
+    :aria-label="title"
     class="gap-md flex flex-col"
   >
     <BaseOptionGroup :title="title">
