@@ -13,9 +13,9 @@
     },
     "fallback": {
       "alt": {
-        "core": "Moduł core z góry pod kątem",
+        "core": "Core z góry pod kątem",
         "joint": "Krawędzie dwóch modułów ze stykami i zamkiem",
-        "ports": "Tylna ścianka core z dwoma gniazdami USB-C"
+        "ports": "Tylna ścianka Core z dwoma gniazdami USB-C"
       },
       "note": "Ta przeglądarka nie pokaże modelu 3D płynnie, więc oto te same widoki na obrazach.",
       "video": "Nagranie: rząd Commandera rozbierany na części"
@@ -45,7 +45,7 @@
         "note": "{count} pinów"
       },
       "carrier": {
-        "name": "Płytka nośna",
+        "name": "Nośnik stripu",
         "note": "{controller}"
       },
       "channel": {
@@ -65,7 +65,7 @@
         "note": "{width} mm"
       },
       "coreBoard": {
-        "name": "Płytka core",
+        "name": "Płytka główna",
         "note": "zasilanie i magistrale"
       },
       "deck": {
@@ -73,7 +73,7 @@
         "note": "wkład"
       },
       "deckBoard": {
-        "name": "Płytka decka",
+        "name": "Płytka główna",
         "note": "{controller}"
       },
       "encoder-deck": {
@@ -192,7 +192,7 @@
       },
       "layers": {
         "label": "Warstwy",
-        "text": "Dna, płytki, pokrywy i gałki rozsuwają się na wspólnych wysokościach. Wkłady wychodzą z bay jako całość.",
+        "text": "Dna, płytki, pokrywy i gałki rozsuwają się na wspólnych wysokościach. Wkłady wychodzą z Bay jako całość.",
         "title": "Cały rząd, warstwa po warstwie"
       },
       "master": {
@@ -202,12 +202,12 @@
       },
       "ports": {
         "label": "Porty",
-        "text": "Dwa gniazda USB-C w core: jedno na dane, drugie na zasilanie.",
+        "text": "Dwa gniazda USB-C w Core: jedno na dane, drugie na zasilanie.",
         "title": "Tylna ścianka"
       },
       "row": {
         "label": "Rząd",
-        "text": "Moduły stoją w jednym rzędzie, spięte zamkami. Z komputerem łączy je core.",
+        "text": "Moduły stoją w jednym rzędzie, spięte zamkami. Z komputerem łączy je Core.",
         "title": "Zamknięty rząd"
       }
     },
