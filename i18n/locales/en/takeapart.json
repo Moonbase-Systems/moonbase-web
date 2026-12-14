@@ -13,9 +13,9 @@
     },
     "fallback": {
       "alt": {
-        "core": "The core module from above at an angle",
+        "core": "Core from above at an angle",
         "joint": "Edges of two modules with the contacts and the lock",
-        "ports": "Rear wall of the core with two USB-C sockets"
+        "ports": "Rear wall of Core with two USB-C ports"
       },
       "note": "This browser cannot show the 3D model smoothly, so here are the same views as pictures.",
       "video": "Recording: the Commander row being taken apart"
@@ -45,7 +45,7 @@
         "note": "{count} pins"
       },
       "carrier": {
-        "name": "Carrier board",
+        "name": "Strip carrier",
         "note": "{controller}"
       },
       "channel": {
@@ -65,7 +65,7 @@
         "note": "{width} mm"
       },
       "coreBoard": {
-        "name": "Core board",
+        "name": "Main board",
         "note": "power and buses"
       },
       "deck": {
@@ -73,7 +73,7 @@
         "note": "insert"
       },
       "deckBoard": {
-        "name": "Deck board",
+        "name": "Main board",
         "note": "{controller}"
       },
       "encoder-deck": {
@@ -137,7 +137,7 @@
         "note": "{count} LEDs"
       },
       "screen": {
-        "name": "Touch screen",
+        "name": "Touchscreen",
         "note": "{inches}″, {width} × {height} px"
       },
       "screenKeys": {
@@ -172,7 +172,7 @@
       },
       "core": {
         "label": "Core",
-        "text": "Touch screen, speaker and keys above one board that distributes power and the buses.",
+        "text": "Touchscreen, speaker and keys above one board that distributes power and the buses.",
         "title": "Core"
       },
       "deck": {
@@ -182,7 +182,7 @@
       },
       "encoder-deck": {
         "label": "Encoder deck",
-        "text": "Four encoders with LED rings and a line of Choc keys in the enclosure of an insert.",
+        "text": "Four encoders with LED rings and a row of Choc keys in the housing of an insert.",
         "title": "Encoder deck"
       },
       "joint": {
@@ -192,22 +192,22 @@
       },
       "layers": {
         "label": "Layers",
-        "text": "Floors, boards, lids and knobs separate at shared heights. The inserts leave the bay in one piece.",
+        "text": "Floors, boards, lids and knobs separate at shared heights. The inserts leave the Bay in one piece.",
         "title": "The whole row, layer by layer"
       },
       "master": {
         "label": "Master",
-        "text": "Built like the channel strip, in a wider enclosure and with larger knobs.",
+        "text": "Built like the channel strip, in a wider housing and with larger knobs.",
         "title": "Master strip"
       },
       "ports": {
         "label": "Ports",
-        "text": "Two USB-C sockets in the core: one for data, one for power.",
+        "text": "Two USB-C ports in Core: one for data, one for power.",
         "title": "Rear wall"
       },
       "row": {
         "label": "Row",
-        "text": "The modules stand in one row, held by their locks. The core connects them to the computer.",
+        "text": "The modules stand in one row, held by their locks. Core connects them to the computer.",
         "title": "The locked row"
       }
     },
