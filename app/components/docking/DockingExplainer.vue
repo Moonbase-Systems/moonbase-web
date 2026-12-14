@@ -48,7 +48,13 @@ const focus = computed(() => FOCUS[step.value]);
       ref="root"
       class="gap-xx-lg flex flex-col"
     >
-      <p class="text-body-md min-h-[9.6rem] md:min-h-[4.8rem] xl:min-h-[2.4rem]">{{ text }}</p>
+      <!-- A screen reader hears the steps that the visitor starts, not the ones that play by themselves -->
+      <p
+        class="text-body-md min-h-[9.6rem] md:min-h-[4.8rem] xl:min-h-[2.4rem]"
+        :aria-live="tour.autoplaying.value ? 'off' : 'polite'"
+      >
+        {{ text }}
+      </p>
 
       <div class="gap-x-xx-lg gap-y-md grid lg:grid-cols-[minmax(0,1fr)_32rem]">
         <div
