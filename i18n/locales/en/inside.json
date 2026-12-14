@@ -4,6 +4,7 @@
       "alt": "{name}, section through the connectors on both edges.",
       "text": "Section through the connectors that touch the neighbouring modules."
     },
+    "cutFaces": "The cut faces are coloured for clarity: the enclosure is orange and the boards are green.",
     "exploded": {
       "alt": "{name}, exploded view: parts of the enclosure and boards moved apart vertically.",
       "text": "The parts of the module moved apart in the order in which they sit in the enclosure."

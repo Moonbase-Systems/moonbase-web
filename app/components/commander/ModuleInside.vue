@@ -53,5 +53,11 @@ const sections = computed(() => SECTIONS[props.id] ?? []);
         {{ t(`inside.${cut}.text`) }}
       </PictureText>
     </div>
+    <p
+      v-if="sections.length"
+      class="text-body-sm text-on-surface-dim"
+    >
+      {{ t('inside.cutFaces') }}
+    </p>
   </PageSection>
 </template>
