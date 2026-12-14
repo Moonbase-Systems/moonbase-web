@@ -3,12 +3,16 @@ import { describe, expect, it } from 'vitest';
 import {
   BAY_CONNECTOR,
   BAYS_PER_MODULE,
+  BOARD_IDS,
+  BOARDS,
   isModuleId,
   LAYOUT_IDS,
   LAYOUTS,
   MODULE_IDS,
   MODULES,
   ROW_CONNECTOR,
+  rowControls,
+  rowModules,
   rowWidth,
 } from './commander';
 
@@ -49,5 +53,27 @@ describe('commander model', () => {
     expect(isModuleId('encoder-deck')).toBe(true);
     expect(isModuleId('toString')).toBe(false);
     expect(isModuleId(undefined)).toBe(false);
+  });
+
+  it('lists the inserts of a bay after it and skips the blank', () => {
+    expect(rowModules(LAYOUTS.B1)).toEqual(['channel', 'channel', 'master', 'core', 'bay', 'deck', 'encoder-deck']);
+    expect(rowModules(LAYOUTS.B8)).toEqual(['channel', 'channel', 'master', 'core', 'bay', 'encoder-deck']);
+  });
+
+  it('counts the controls of the rendered row', () => {
+    expect(rowControls(LAYOUTS.B1)).toEqual({ faders: 3, encoders: 10, chocKeys: 11, screenKeys: 9 });
+  });
+
+  it('puts every board into a module and no board larger than its module', () => {
+    const used = MODULE_IDS.flatMap((id) => MODULES[id].boards.map((board) => board.id));
+
+    expect([...new Set(used)].sort()).toEqual([...BOARD_IDS].sort());
+
+    for (const { size, boards } of MODULE_IDS.map((id) => MODULES[id])) {
+      for (const { id } of boards) {
+        expect(BOARDS[id].width).toBeLessThan(size.width);
+        expect(BOARDS[id].depth).toBeLessThan(size.depth);
+      }
+    }
   });
 });

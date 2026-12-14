@@ -7,6 +7,7 @@
     },
     "footer": {
       "credit": "[DO UZUPEŁNIENIA: autor, uczelnia, praca inżynierska]",
+      "credits": "Licencje i autorzy",
       "github": "Kod na GitHubie"
     },
     "language": "Język",
@@ -19,7 +20,7 @@
     "skipToContent": "Przejdź do treści",
     "status": {
       "label": "Stan projektu",
-      "text": "Prototyp w budowie. Obrazy na stronie to rendery."
+      "text": "Prototyp w budowie. Obrazy na stronie to rendery."
     }
   }
 }

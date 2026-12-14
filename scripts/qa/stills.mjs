@@ -14,7 +14,7 @@ const VIEWPORTS = [
   { width: 390, height: 844 },
 ];
 const MODULES = ['core', 'master', 'channel', 'bay', 'deck', 'encoder-deck'];
-const ALL_ROUTES = ['/', '/commander', ...MODULES.map((id) => `/commander/${id}`)];
+const ALL_ROUTES = ['/', '/credits', '/commander', ...MODULES.map((id) => `/commander/${id}`)];
 
 const { values } = parseArgs({
   options: {
@@ -50,6 +50,14 @@ for (const viewport of VIEWPORTS) {
 
       const response = await page.goto(new URL(path, values.base).href, { waitUntil: 'networkidle' });
       await page.evaluate(() => document.fonts.ready);
+
+      // Pictures further down load only when they come near the viewport
+      await page.evaluate(async () => {
+        for (const image of document.images) {
+          image.loading = 'eager';
+          await image.decode().catch(() => undefined);
+        }
+      });
 
       if (!response?.ok()) {
         problems.push(`${path} answered ${response?.status()}`);

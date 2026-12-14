@@ -65,6 +65,16 @@ export function getMediaSequence(name: MediaSequenceName, displayWidth: number):
   };
 }
 
+/** One frame of a sequence as an ordinary image, in every size there is. */
+export function getMediaSequenceStill(name: MediaSequenceName, index: number) {
+  const urls = manifest.sequences[name].sizes.map(({ width }) => ({
+    width,
+    url: getMediaSequence(name, width).frameUrl(index),
+  }));
+
+  return { src: urls[0]?.url, srcset: urls.map(({ url, width }) => `${url} ${width}w`).join(', ') };
+}
+
 export function getMediaModelUrl(name: MediaModelName): string {
   return mediaUrl(manifest.models[name].file);
 }

@@ -1,0 +1,17 @@
+{
+  "credits": {
+    "author": "Author",
+    "changes": "Changes",
+    "description": "Work by other authors used on the Moonbase site.",
+    "items": {
+      "fader-cap": {
+        "changes": "The cap is a modified version. The saddle, the side ribs and the hollow underside remain; the socket and the white line are new.",
+        "part": "Fader cap"
+      }
+    },
+    "lead": "Work by other authors, visible in the renders and the model of the Commander.",
+    "licence": "Licence",
+    "source": "Source",
+    "title": "Licences and credits"
+  }
+}

@@ -1,13 +1,181 @@
 {
   "commander": {
-    "description": "A modular hardware controller for Moonbase Studio: the core, fader strips, bays and inserts.",
+    "boards": {
+      "alt": "Board: {name}",
+      "body": "Renders of the rev1 boards. Sizes are width and depth.",
+      "layers": "{count} layers",
+      "names": {
+        "bay": "Floor board",
+        "bay-pogo": "Side connector",
+        "core": "Main board",
+        "core-keys": "Key row",
+        "core-lightbar": "Light bar",
+        "core-side-key": "Side key",
+        "encoder-deck": "Main board",
+        "encoder-deck-encoders": "Encoder board",
+        "encoder-deck-keys": "Key row",
+        "nfc-antenna": "NFC antenna",
+        "ring-channel": "LED ring",
+        "ring-master": "LED ring",
+        "screenkey-deck": "Main board",
+        "strip-channel": "Strip carrier",
+        "strip-encoders-channel": "Encoder board",
+        "strip-encoders-master": "Encoder board",
+        "strip-master": "Strip carrier"
+      },
+      "title": "Boards"
+    },
+    "closing": {
+      "body": "Studio is a browser application for preparing and running live streams.",
+      "github": "Moonbase on GitHub",
+      "title": "It controls Moonbase Studio"
+    },
+    "connection": {
+      "joint": "A module goes in from above, and the lock slider pulls it against its neighbour. The connectors then meet: {pins} pins, {pitch} mm apart. They carry power, an I²C bus and the line Core uses to tell the order of the modules.",
+      "jointAlt": "The master strip moved away from Core, with the connector visible on its side.",
+      "latch": "An insert clicks into the Bay from above. A pair of buttons on the front or rear of the Bay releases it. Power and data pass through {pins} spring contacts in the floor of the slot.",
+      "latchAlt": "The ScreenKey deck lifted above its slot in the Bay.",
+      "title": "Lock and connector"
+    },
+    "description": "A modular hardware controller for Moonbase Studio: a screen, motorised faders, encoders and keys with displays in one row.",
+    "details": {
+      "choc": {
+        "alt": "Clear keys of Core behind the screen, with LEDs lit under them.",
+        "body": "Low-profile switches with clear caps and an RGB LED under each. They carry no print, because the screen shows what they do.",
+        "title": "Mechanical keys"
+      },
+      "fader": {
+        "alt": "Two faders with black caps and a white line.",
+        "body": "A motor moves the slider to the set position, and a sensor detects the touch of a finger.",
+        "title": "Motorised fader"
+      },
+      "knob-ring": {
+        "alt": "The gold and silver knobs of the master strip with lit rings.",
+        "body": "{leds} RGB LEDs around the encoder show the value as a bar. The Core screen gives the exact number.",
+        "title": "LED ring"
+      },
+      "ports": {
+        "alt": "The rear wall of Core with two USB⁠-⁠C ports.",
+        "body": "Both are at the back of Core: one for data, the other for a USB Power Delivery charger.",
+        "title": "USB⁠-⁠C ports"
+      },
+      "screenkey": {
+        "alt": "Keys of the ScreenKey deck with captions on their displays.",
+        "body": "Every key of the ScreenKey deck has its own {diagonal}″ display. The caption changes with the function of the key.",
+        "title": "Keys with a display"
+      },
+      "title": "Up close"
+    },
+    "kind": {
+      "insert": "Bay insert",
+      "row": "Row module"
+    },
+    "lead": "A modular hardware controller for Moonbase Studio. A screen, motorised faders, encoders and keys with displays stand in one row.",
     "modules": {
-      "bay": { "name": "Bay" },
-      "channel": { "name": "Channel strip" },
-      "core": { "name": "Core" },
-      "deck": { "name": "ScreenKey deck" },
-      "encoder-deck": { "name": "Encoder deck" },
-      "master": { "name": "Master strip" }
+      "bay": {
+        "alt": "The Bay with the ScreenKey deck in front and the Encoder deck behind it.",
+        "body": [
+          "The Bay has a front slot and a rear slot. Each takes a ScreenKey deck, an Encoder deck or a blank, in any arrangement.",
+          "A slot gets power only after an insert is detected, and each slot has its own fuse."
+        ],
+        "name": "Bay",
+        "summary": "Slots for swappable inserts."
+      },
+      "channel": {
+        "alt": "Channel strip: a black and a silver knob, a fader below them.",
+        "body": [
+          "The channel strip handles one channel. It has the same fader and encoders as the master strip, in a narrower housing with smaller knobs.",
+          "A FaderBuddy board drives the fader motor. It moves the slider to the set position and detects touch."
+        ],
+        "name": "Channel strip",
+        "summary": "A fader and encoders in a narrow housing, for one channel."
+      },
+      "core": {
+        "alt": "Core: the screen in front, behind it a row of keys, the speaker and the light bar.",
+        "body": [
+          "Core runs the whole row: it distributes power, gives the modules their addresses and draws the interface on the screen.",
+          "Behind the screen are the keys, the speaker and a light bar on both sides of the NFC mark. The keys have no captions, because the screen shows what they do."
+        ],
+        "name": "Core",
+        "summary": "The screen, the keys, the speaker and the link to the computer."
+      },
+      "deck": {
+        "alt": "ScreenKey deck: three rows of keys with captions, one key lit green.",
+        "body": [
+          "In the Bay the deck takes power and data from the row, and its cell charges.",
+          "It is designed to work away from the row as well. It has its own cell, radio and USB⁠-⁠C port."
+        ],
+        "name": "ScreenKey deck",
+        "summary": "Keys with their own displays and a cell for use away from the row."
+      },
+      "encoder-deck": {
+        "alt": "Encoder deck: four knobs with lit rings and a row of keys.",
+        "body": [
+          "The Encoder deck adds encoders like those of the channel strip and a row of mechanical keys.",
+          "It takes power and data from the Bay. It has no cell and no USB port, so it does not work outside the slot."
+        ],
+        "name": "Encoder deck",
+        "summary": "Encoders with LED rings and mechanical keys."
+      },
+      "master": {
+        "alt": "Master strip: a gold and a silver knob, a fader below them.",
+        "body": [
+          "The master strip handles the main audio level or another parameter that matters most. Its housing is wider and its knobs are larger than on the channel strip: one gold, one silver.",
+          "The LED ring around a knob shows the value as a bar. The Core screen gives the exact number."
+        ],
+        "name": "Master strip",
+        "summary": "A fader and encoders with large knobs, for the main audio level."
+      }
+    },
+    "modulesTitle": "Modules",
+    "numbers": {
+      "chocKeys": "Mechanical keys",
+      "chocKeysNote": "Kailh Choc V1",
+      "display": "Touchscreen",
+      "displayNote": "{width} × {height} px",
+      "encoders": "Encoders",
+      "encodersNote": "{detents} steps per turn",
+      "faders": "Motorised faders",
+      "fadersNote": "{travel} mm travel",
+      "screenKeys": "Keys with a display",
+      "screenKeysNote": "{width} × {height} px",
+      "width": "Row width",
+      "widthNote": "{depth} mm deep"
+    },
+    "overview": {
+      "body": "Core has a {diagonal}″ touchscreen and connects to the computer over USB⁠-⁠C. Strips with faders and a Bay with swappable inserts stand next to it, in any order.",
+      "link": "Neighbouring modules are held by a lock and a connector that carries power and data. There are no cables between modules.",
+      "row": "The row in the renders",
+      "title": "A controller made of modules"
+    },
+    "pager": {
+      "label": "Other modules",
+      "next": "Next module",
+      "previous": "Previous module"
+    },
+    "rowAlt": "Commander arranged as two channel strips, a master strip, Core with its screen, and a Bay with two inserts.",
+    "specs": {
+      "bayConnector": "{pins} contacts in the floor",
+      "cell": "Li-Po cell",
+      "chocKeys": "Mechanical keys",
+      "connector": "Connector",
+      "controllers": "Microcontrollers",
+      "display": "Touchscreen",
+      "encoders": "Encoders",
+      "faders": "Motorised faders",
+      "kind": "Placement",
+      "knob": "Knob diameter",
+      "leds": "RGB LEDs",
+      "nfc": "NFC",
+      "nfcValue": "tag read by a phone",
+      "radios": "Radio",
+      "rowConnector": "{pins} pins on the left and right",
+      "screenKeys": "Keys with a display",
+      "size": "Dimensions",
+      "sizeHint": "W × D × H",
+      "slots": "Slots for inserts",
+      "title": "Specifications",
+      "usb": "USB⁠-⁠C ports"
     },
     "title": "Moonbase Commander"
   }

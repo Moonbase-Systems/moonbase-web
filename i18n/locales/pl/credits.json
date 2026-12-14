@@ -1,0 +1,17 @@
+{
+  "credits": {
+    "author": "Autor",
+    "changes": "Zmiany",
+    "description": "Prace innych autorów wykorzystane na stronie Moonbase.",
+    "items": {
+      "fader-cap": {
+        "changes": "Nasadka jest przeróbką. Zostały siodło, boczne żebra i puste wnętrze, a gniazdo i biała kreska są nowe.",
+        "part": "Nasadka fadera"
+      }
+    },
+    "lead": "Prace innych autorów widoczne na renderach i w modelu Commandera.",
+    "licence": "Licencja",
+    "source": "Źródło",
+    "title": "Licencje i autorzy"
+  }
+}
