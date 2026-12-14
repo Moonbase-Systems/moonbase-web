@@ -1,6 +1,17 @@
 {
   "home": {
-    "description": "Moonbase Commander to modułowy kontroler sprzętowy dla Moonbase Studio.",
-    "title": "Moonbase Commander"
+    "commander": {
+      "body": "Rząd modułów z ekranem, faderami, enkoderami i klawiszami. Moduły łączą się bez kabli i można je ustawić w dowolnej kolejności.",
+      "link": "Zobacz Commandera",
+      "title": "Commander"
+    },
+    "description": "Moonbase to aplikacja do transmisji na żywo i sprzętowy kontroler, który nią steruje.",
+    "lead": "Aplikacja do transmisji na żywo i kontroler sprzętowy, który nią steruje.",
+    "studio": {
+      "body": "Aplikacja w przeglądarce do przygotowywania i prowadzenia transmisji na żywo.",
+      "link": "Otwórz Studio",
+      "title": "Studio"
+    },
+    "title": "Moonbase"
   }
 }
