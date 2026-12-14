@@ -1,9 +1,10 @@
 <script setup lang="ts">
+import { usePageMeta } from '~/composables/usePageMeta';
 import { CREDITS } from '~/data/credits';
 
 const { t } = useI18n();
 
-useSeoMeta({
+usePageMeta({
   title: () => t('credits.title'),
   description: () => t('credits.description'),
 });

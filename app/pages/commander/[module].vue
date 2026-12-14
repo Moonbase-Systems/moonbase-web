@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { usePageMeta } from '~/composables/usePageMeta';
 import { MODULE_IMAGES } from '~/constants/moduleImages';
 import { isModuleId, type ModuleId, MODULES } from '~/data/commander';
 
@@ -14,7 +15,7 @@ const localePath = useLocalePath();
 const id = route.params.module as ModuleId;
 const name = computed(() => t(`commander.modules.${id}.name`));
 
-useSeoMeta({
+usePageMeta({
   title: () => `${name.value} · ${t('commander.title')}`,
   description: () => t(`commander.modules.${id}.summary`),
 });
