@@ -1,8 +1,5 @@
-import { MODULE_IDS } from './app/data/commander';
 import { CORE_LAYER_PATH, getFilesForLocale, IS_DEV, SITE_BASE_URL } from './config';
-
-const CONTENT_ROUTES = ['/', '/credits', '/commander', ...MODULE_IDS.map((id) => `/commander/${id}`)];
-const EN_CONTENT_ROUTES = CONTENT_ROUTES.map((route) => (route === '/' ? '/en' : `/en${route}`));
+import { CONTENT_ROUTES, localizedRoutes } from './config/routes';
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -32,7 +29,11 @@ export default defineNuxtConfig({
     preset: 'node-server',
     prerender: {
       failOnError: true,
-      routes: [...CONTENT_ROUTES, ...EN_CONTENT_ROUTES],
+      routes: [
+        ...CONTENT_ROUTES.flatMap((route) => Object.values(localizedRoutes(route))),
+        '/sitemap.xml',
+        '/robots.txt',
+      ],
     },
   },
   imports: {

@@ -1,9 +1,10 @@
 <script setup lang="ts">
+import { usePageMeta } from '~/composables/usePageMeta';
 import { BAY_CONNECTOR, DISPLAY, LAYOUTS, MODULE_IDS, ROW_CONNECTOR, rowModules } from '~/data/commander';
 
 const { t, n } = useI18n();
 
-useSeoMeta({
+usePageMeta({
   title: () => t('commander.title'),
   description: () => t('commander.description'),
 });

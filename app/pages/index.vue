@@ -1,10 +1,11 @@
 <script setup lang="ts">
+import { usePageMeta } from '~/composables/usePageMeta';
 import { STUDIO_URL } from '~/constants/links';
 
 const { t } = useI18n();
 const localePath = useLocalePath();
 
-useSeoMeta({
+usePageMeta({
   description: () => t('home.description'),
 });
 </script>
