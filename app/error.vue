@@ -6,6 +6,7 @@ const props = defineProps<{ error: NuxtError }>();
 
 const { t } = useI18n();
 const localePath = useLocalePath();
+const head = useLocaleHead({ seo: false });
 
 const isNotFound = computed(() => props.error.statusCode === 404);
 const title = computed(() => t(isNotFound.value ? 'site.error.notFound' : 'site.error.generic'));
@@ -13,10 +14,15 @@ const title = computed(() => t(isNotFound.value ? 'site.error.notFound' : 'site.
 // Called from the script: the dev server's type check does not know `clearError` inside a template
 const goHome = () => clearError({ redirect: localePath('/') });
 
-useHead({
-  htmlAttrs: { class: 'theme-dark' },
-  title: () => `${title.value} · Moonbase`,
-});
+// The error page replaces app.vue, so it sets the language of the document itself
+useHead(() => ({
+  htmlAttrs: {
+    lang: head.value.htmlAttrs.lang,
+    dir: head.value.htmlAttrs.dir,
+    class: 'theme-dark',
+  },
+  title: `${title.value} · Moonbase`,
+}));
 </script>
 
 <template>
