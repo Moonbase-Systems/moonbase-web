@@ -7,6 +7,8 @@ const localePath = useLocalePath();
 
 usePageMeta({
   description: () => t('home.description'),
+  share: 'home',
+  shareAlt: () => t('commander.rowAlt'),
 });
 </script>
 

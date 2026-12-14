@@ -1285,6 +1285,16 @@
       ]
     }
   },
+  "share": {
+    "bay": { "file": "share-bay.3ef0f43b08.jpg", "height": 630, "width": 1200 },
+    "channel": { "file": "share-channel.079f9878cf.jpg", "height": 630, "width": 1200 },
+    "commander": { "file": "share-commander.7c05334f85.jpg", "height": 630, "width": 1200 },
+    "core": { "file": "share-core.db825a0ed8.jpg", "height": 630, "width": 1200 },
+    "deck": { "file": "share-deck.0aae27cb05.jpg", "height": 630, "width": 1200 },
+    "encoder-deck": { "file": "share-encoder-deck.144f8dd14f.jpg", "height": 630, "width": 1200 },
+    "home": { "file": "share-home.f6d6bc5cff.jpg", "height": 630, "width": 1200 },
+    "master": { "file": "share-master.5b6187ff93.jpg", "height": 630, "width": 1200 }
+  },
   "videos": {
     "takeapart-tour": { "bytes": 6876850, "file": "takeapart-tour.782162ab8b.mp4", "height": 894, "width": 1600 }
   }

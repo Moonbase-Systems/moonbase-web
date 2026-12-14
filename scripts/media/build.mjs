@@ -5,7 +5,8 @@
  *
  * Sources, all outside git:
  * - $MOONBASE_COMMANDER_REF, folders renders/rev1 and web: renders and the 3D model
- * - $MOONBASE_WEB_CAPTURES: videos (*.mp4) and their posters (*.png), captured from the site itself
+ * - $MOONBASE_WEB_CAPTURES: videos (*.mp4), their posters (*.png) and pictures for shared links (share/*.png), all
+ *   captured from the site itself
  * Output: .media/, served at /media and copied to the host by sync.sh. File names carry a content hash, so a file
  * never changes once it is published. The folder ends up holding exactly the files the manifest names.
  */
@@ -14,7 +15,7 @@ import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { availableParallelism } from 'node:os';
-import { basename, dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 
@@ -41,6 +42,9 @@ const ENCODERS = {
 /** Long edge of the encoded stills. */
 const STILL_SIZES = [960, 1600, 2560];
 const BOARD_SIZES = [640, 1280, 1920];
+
+/** Not every messenger shows WebP or AVIF, so the pictures for shared links are JPEG. */
+const SHARE_JPEG = { quality: 88, mozjpeg: true };
 
 const TURNTABLE = { name: 'turntable', folder: 'presentation/full/film-dark', widths: [960, 1600], format: 'webp' };
 
@@ -162,13 +166,22 @@ async function buildVideo(file) {
   return { name, entry: { file: path, width, height, bytes: data.length }, outputs: [{ path, data }] };
 }
 
+async function buildShare(file) {
+  const name = basename(file, '.png');
+  const data = await sharp(file).jpeg(SHARE_JPEG).toBuffer();
+  const { width, height } = await sharp(data).metadata();
+  const path = `share-${name}.${hashOf(data)}.jpg`;
+
+  return { name, entry: { file: path, width, height }, outputs: [{ path, data }] };
+}
+
 const list = async (folder, pattern) =>
   (await readdir(folder))
     .filter((file) => pattern.test(file))
     .sort()
     .map((file) => join(folder, file));
 
-const listCaptures = (pattern) => (existsSync(CAPTURES) ? list(CAPTURES, pattern) : []);
+const listCaptures = (pattern, folder = CAPTURES) => (existsSync(folder) ? list(folder, pattern) : []);
 
 async function findImages() {
   const presentation = join(RENDERS, 'presentation/full');
@@ -199,12 +212,17 @@ if (!existsSync(RENDERS)) {
 }
 
 const videoFiles = await listCaptures(/\.mp4$/);
-const known = JSON.parse(await readFile(MANIFEST, 'utf8').catch(() => '{}')).videos ?? {};
-const missing = Object.keys(known).filter((name) => !videoFiles.some((file) => basename(file, '.mp4') === name));
+const shareFiles = await listCaptures(/\.png$/, join(CAPTURES, 'share'));
+const known = JSON.parse(await readFile(MANIFEST, 'utf8').catch(() => '{}'));
+const captured = [...videoFiles, ...shareFiles].map((file) => relative(CAPTURES, file));
+const missing = [
+  ...Object.keys(known.videos ?? {}).map((name) => `${name}.mp4`),
+  ...Object.keys(known.share ?? {}).map((name) => join('share', `${name}.png`)),
+].filter((file) => !captured.includes(file));
 
-// Without this check the build would quietly drop a video that a page uses
+// Without this check the build would quietly drop a file that a page uses
 if (missing.length > 0) {
-  throw new Error(`No ${missing.map((name) => `${name}.mp4`).join(', ')} in ${CAPTURES}. Set MOONBASE_WEB_CAPTURES.`);
+  throw new Error(`No ${missing.join(', ')} in ${CAPTURES}. Set MOONBASE_WEB_CAPTURES.`);
 }
 
 await mkdir(CACHE, { recursive: true });
@@ -213,9 +231,12 @@ const images = await mapLimit(await findImages(), buildImage);
 const sequences = [await buildSequence(TURNTABLE)];
 const models = await mapLimit(MODELS, buildModel);
 const videos = await mapLimit(videoFiles, buildVideo);
+const share = await mapLimit(shareFiles, buildShare);
 
 await rm(OUT, { recursive: true, force: true });
-for (const { path, data } of [...images, ...sequences, ...models, ...videos].flatMap(({ outputs }) => outputs)) {
+for (const { path, data } of [...images, ...sequences, ...models, ...videos, ...share].flatMap(
+  ({ outputs }) => outputs,
+)) {
   await mkdir(dirname(join(OUT, path)), { recursive: true });
   await writeFile(join(OUT, path), data);
 }
@@ -225,6 +246,7 @@ const manifest = {
   images: entries(images),
   models: entries(models),
   sequences: entries(sequences),
+  share: entries(share),
   videos: entries(videos),
 };
 await mkdir(dirname(MANIFEST), { recursive: true });
@@ -254,3 +276,4 @@ for (const { name, entry } of models) {
 for (const { name, entry } of videos) {
   console.log(`${name}.mp4  ${megabytes(entry.bytes)}`);
 }
+console.log(`share  ${share.length} pictures, ${megabytes(imageBytes(share))}`);

@@ -4,6 +4,7 @@ export type MediaImageName = keyof typeof manifest.images;
 export type MediaModelName = keyof typeof manifest.models;
 export type MediaSequenceName = keyof typeof manifest.sequences;
 export type MediaVideoName = keyof typeof manifest.videos;
+export type MediaShareName = keyof typeof manifest.share;
 
 interface EncodedImage {
   file: string;
@@ -85,4 +86,11 @@ export function getMediaVideo(name: MediaVideoName): MediaVideo {
   const { file, width, height } = videos[name] as (typeof videos)[string];
 
   return { src: mediaUrl(file), width, height };
+}
+
+/** Picture for a shared link. Messengers fetch it from outside the page, so they need the address with the domain. */
+export function getMediaShare(name: MediaShareName, baseUrl: string) {
+  const { file, width, height } = manifest.share[name];
+
+  return { url: `${baseUrl}${mediaUrl(file)}`, width, height };
 }

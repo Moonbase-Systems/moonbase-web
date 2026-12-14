@@ -20,6 +20,7 @@ describe('resolveMediaPath', () => {
 describe('mediaContentType', () => {
   it('knows only web media', () => {
     expect(mediaContentType('a.avif')).toBe('image/avif');
+    expect(mediaContentType('a.jpg')).toBe('image/jpeg');
     expect(mediaContentType('a.json')).toBeUndefined();
   });
 });

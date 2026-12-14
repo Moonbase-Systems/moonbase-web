@@ -18,6 +18,8 @@ const name = computed(() => t(`commander.modules.${id}.name`));
 usePageMeta({
   title: () => `${name.value} · ${t('commander.title')}`,
   description: () => t(`commander.modules.${id}.summary`),
+  share: id,
+  shareAlt: () => t(`commander.modules.${id}.alt`),
 });
 </script>
 

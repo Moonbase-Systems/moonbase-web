@@ -7,6 +7,8 @@ const { t } = useI18n();
 usePageMeta({
   title: () => t('credits.title'),
   description: () => t('credits.description'),
+  share: 'home',
+  shareAlt: () => t('commander.rowAlt'),
 });
 
 const linkClass =
