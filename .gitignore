@@ -30,3 +30,6 @@ logs
 
 # Built site media (source: moonbase-commander-ref, see scripts/media)
 .media/
+
+# QA output
+stills/
