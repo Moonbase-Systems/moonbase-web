@@ -172,8 +172,8 @@ const listCaptures = (pattern) => (existsSync(CAPTURES) ? list(CAPTURES, pattern
 
 async function findImages() {
   const presentation = join(RENDERS, 'presentation/full');
-  // Some boards have a second set in web/boards, without the switch model of unclear licence. The site uses that one.
-  const boards = join(RENDERS, 'boards');
+  // Not renders/rev1/boards: those pictures show part models with third-party marks
+  const boards = join(REF, 'web/boards');
 
   return [
     // The sheet with all variants is for print; the site shows the variants one by one.
@@ -182,15 +182,11 @@ async function findImages() {
       file,
       sizes: STILL_SIZES,
     })),
-    ...(await list(boards, /-(top|bottom|3d)\.png$/)).map((file) => {
-      const replacement = join(REF, 'web/boards', basename(file));
-
-      return {
-        name: `board-${basename(file, '.png')}`,
-        file: existsSync(replacement) ? replacement : file,
-        sizes: BOARD_SIZES,
-      };
-    }),
+    ...(await list(boards, /-(top|bottom|3d)\.png$/)).map((file) => ({
+      name: `board-${basename(file, '.png')}`,
+      file,
+      sizes: BOARD_SIZES,
+    })),
     ...(await listCaptures(/\.png$/)).map((file) => ({ name: basename(file, '.png'), file, sizes: STILL_SIZES })),
   ];
 }
