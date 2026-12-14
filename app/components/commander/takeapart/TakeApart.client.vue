@@ -35,6 +35,8 @@ const callouts = useTemplateRef<InstanceType<typeof TakeApartCallouts>>('callout
 const ready = ref(false);
 const size = reactive({ width: 1, height: 1 });
 const compact = computed(() => size.width < COMPACT_WIDTH);
+/** Tailwind's `lg`, where the steps stand left of the picture. They move in the DOM too, so Tab follows what is seen. */
+const stepsFirst = useMediaQuery('(min-width: 1024px)');
 const qualityIndex = ref(0);
 
 const tour = useStepTour({ id: 'takeapart', steps: STEPS, root: panel, ready });
@@ -570,7 +572,13 @@ declare global {
     :data-ready="ready || undefined"
     :data-quality="QUALITY_STEPS[qualityIndex]!.id"
   >
-    <div class="gap-x-sm flex min-w-0 flex-col lg:order-2">
+    <StepTour
+      v-if="stepsFirst"
+      :tour="tour"
+      :title="t('takeapart.tour')"
+      :labels="stepLabels"
+    />
+    <div class="gap-x-sm flex min-w-0 flex-col">
       <div class="gap-x-xxxx-lg gap-y-x-sm flex flex-wrap items-start justify-between">
         <div class="grid min-w-0 max-w-[56rem]">
           <div class="gap-tiny flex flex-col [grid-area:1/1]">
@@ -731,6 +739,7 @@ declare global {
             max="1"
             step="0.01"
             :value="shownState.explode"
+            :aria-valuetext="`${Math.round(shownState.explode * 100)}%`"
             :disabled="shownState.view === 'joint'"
             class="h-control accent-accent focus-visible:ring-accent w-full focus-visible:outline-none focus-visible:ring-2"
             @input="choose({ explode: Number(($event.target as HTMLInputElement).value) })"
@@ -746,10 +755,10 @@ declare global {
     </div>
 
     <StepTour
+      v-if="!stepsFirst"
       :tour="tour"
       :title="t('takeapart.tour')"
       :labels="stepLabels"
-      class="lg:order-1"
     />
   </div>
 </template>
