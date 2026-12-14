@@ -1,0 +1,25 @@
+{
+  "site": {
+    "error": {
+      "back": "Back to the front page",
+      "generic": "Something went wrong",
+      "notFound": "This page does not exist"
+    },
+    "footer": {
+      "credit": "[TO BE SUPPLIED: author, university, engineering thesis]",
+      "github": "Code on GitHub"
+    },
+    "language": "Language",
+    "nav": {
+      "commander": "Commander",
+      "home": "Moonbase, front page",
+      "label": "Main navigation",
+      "openStudio": "Open Studio"
+    },
+    "skipToContent": "Skip to content",
+    "status": {
+      "label": "Project status",
+      "text": "Prototype in development. Images on this site are renders."
+    }
+  }
+}

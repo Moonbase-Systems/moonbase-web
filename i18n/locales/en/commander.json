@@ -1,0 +1,14 @@
+{
+  "commander": {
+    "description": "A modular hardware controller for Moonbase Studio: the core, fader strips, bays and inserts.",
+    "modules": {
+      "bay": { "name": "Bay" },
+      "channel": { "name": "Channel strip" },
+      "core": { "name": "Core" },
+      "deck": { "name": "ScreenKey deck" },
+      "encoder-deck": { "name": "Encoder deck" },
+      "master": { "name": "Master strip" }
+    },
+    "title": "Moonbase Commander"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "site": {
+    "error": {
+      "back": "Wróć na stronę główną",
+      "generic": "Coś poszło nie tak",
+      "notFound": "Nie ma takiej strony"
+    },
+    "footer": {
+      "credit": "[DO UZUPEŁNIENIA: autor, uczelnia, praca inżynierska]",
+      "github": "Kod na GitHubie"
+    },
+    "language": "Język",
+    "nav": {
+      "commander": "Commander",
+      "home": "Moonbase, strona główna",
+      "label": "Główna nawigacja",
+      "openStudio": "Otwórz Studio"
+    },
+    "skipToContent": "Przejdź do treści",
+    "status": {
+      "label": "Stan projektu",
+      "text": "Prototyp w budowie. Obrazy na stronie to rendery."
+    }
+  }
+}

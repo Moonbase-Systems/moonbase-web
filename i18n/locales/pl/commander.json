@@ -1,0 +1,14 @@
+{
+  "commander": {
+    "description": "Modułowy kontroler sprzętowy dla Moonbase Studio: moduł główny, stripy z faderami, wnęki i wkłady.",
+    "modules": {
+      "bay": { "name": "Bay" },
+      "channel": { "name": "Channel strip" },
+      "core": { "name": "Core" },
+      "deck": { "name": "ScreenKey deck" },
+      "encoder-deck": { "name": "Encoder deck" },
+      "master": { "name": "Master strip" }
+    },
+    "title": "Moonbase Commander"
+  }
+}
