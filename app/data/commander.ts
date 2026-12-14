@@ -280,6 +280,8 @@ export const MODULES: Readonly<Record<ModuleId, CommanderModule>> = {
 
 /** Closes the right edge of the last module. */
 export const END_CAP_WIDTH = 8;
+/** Tilt of a row on printed wedges, in degrees. Source: `TILT_DEG` in `cad/model/build.py`. */
+export const TILT_ANGLE = 8;
 /** Gap between neighbours in a locked row. */
 export const ROW_GAP = 0.6;
 

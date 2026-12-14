@@ -1,0 +1,34 @@
+{
+  "configurator": {
+    "alt": "Render rzędu. Bay: {place}. Wkłady: {contents}. Ustawienie: {stand}.",
+    "contents": {
+      "deck-deck": "Dwa ScreenKey decki",
+      "deck-encoders": "ScreenKey deck i Encoder deck",
+      "encoders-blank": "Encoder deck i zaślepka",
+      "encoders-deck": "Encoder deck i ScreenKey deck",
+      "encoders-encoders": "Dwa Encoder decki",
+      "title": "Wkłady, przód i tył"
+    },
+    "note": "Pokazujemy układy, które mają render. Gdy wybrane połączenie go nie ma, pozostałe wybory wracają do podstawowych.",
+    "place": {
+      "double": "Dwa moduły Bay",
+      "left": "Na początku rzędu",
+      "middle": "Między stripami a Core",
+      "right": "Po prawej stronie Core",
+      "title": "Miejsce Bay"
+    },
+    "stand": {
+      "flat": "Płasko na biurku",
+      "tilted": "Na klinach, {angle}°",
+      "title": "Ustawienie"
+    },
+    "title": "Ułóż własny rząd",
+    "values": {
+      "encoders": "Enkodery",
+      "faders": "Fadery",
+      "keys": "Klawisze",
+      "screenKeys": "ScreenKey",
+      "width": "Szerokość"
+    }
+  }
+}

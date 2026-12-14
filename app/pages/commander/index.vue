@@ -83,7 +83,7 @@ const rowContents = computed(() => {
 
     <DockingExplainer />
 
-    <!-- Mount point: layout configurator (Web Panels) -->
+    <LayoutConfigurator />
 
     <PageSection :title="t('commander.details.title')">
       <DetailStrip />
