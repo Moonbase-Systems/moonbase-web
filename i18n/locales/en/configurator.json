@@ -1,0 +1,34 @@
+{
+  "configurator": {
+    "alt": "Render of the row. Bay: {place}. Inserts: {contents}. Position: {stand}.",
+    "contents": {
+      "deck-deck": "Two ScreenKey decks",
+      "deck-encoders": "ScreenKey deck and Encoder deck",
+      "encoders-blank": "Encoder deck and blank cover",
+      "encoders-deck": "Encoder deck and ScreenKey deck",
+      "encoders-encoders": "Two Encoder decks",
+      "title": "Inserts, front and rear"
+    },
+    "note": "We show the layouts that have a render. When a combination has none, the other choices go back to the basic ones.",
+    "place": {
+      "double": "Two Bay modules",
+      "left": "First in the row",
+      "middle": "Between the strips and Core",
+      "right": "To the right of Core",
+      "title": "Place of the Bay"
+    },
+    "stand": {
+      "flat": "Flat on the desk",
+      "tilted": "On wedges, {angle}°",
+      "title": "Position"
+    },
+    "title": "Arrange your own row",
+    "values": {
+      "encoders": "Encoders",
+      "faders": "Faders",
+      "keys": "Keys",
+      "screenKeys": "ScreenKeys",
+      "width": "Width"
+    }
+  }
+}
