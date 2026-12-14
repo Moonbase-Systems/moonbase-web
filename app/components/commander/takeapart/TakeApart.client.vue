@@ -2,6 +2,7 @@
 import { getMediaModelUrl } from '~/composables/useMedia';
 import { useStepTour } from '~/composables/useStepTour';
 import { MODULE_IDS, type ModuleId } from '~/data/commander';
+import { isRenderMode } from '~/utils/render-mode';
 
 import { type Callout, calloutsOf, type Shot, START_STATE, STEPS, tourShot, transitionShot } from './director';
 import { factsOf, NOTED_IN_LEGEND } from './facts';
@@ -77,7 +78,7 @@ const topic = computed(() => {
 });
 const facts = computed(() => factsOf(shownState.value.view === 'joint' ? null : shownState.value.module));
 
-const renderMode = new URLSearchParams(window.location.search).has('render');
+const renderMode = isRenderMode();
 
 let scene: TakeApartScene | null = null;
 let orbit: Orbit = { azimuth: 0, elevation: 0, zoom: 1 };
