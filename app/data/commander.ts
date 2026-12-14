@@ -6,6 +6,7 @@
  * - contents of the modules: `docs/overview.md` section 1
  * - connectors and buses: `docs/connections.md`, `docs/overview.md` section 2.2
  * - display, LED counts: `docs/components.md`
+ * - joint between modules in the row: `cad/model/build.py`
  */
 
 /** Order in which the site presents the modules. */
@@ -44,10 +45,48 @@ export const DISPLAY = { diagonalInches: 7, width: 1024, height: 600, touchPoint
 export const SCREEN_KEY = { diagonalInches: 0.85, width: 128, height: 128 } as const;
 export const DECK_CELL = { capacity: 2200 } as const;
 
-/** Connector between modules that stand in the row. */
+/** Connector between modules that stand in the row, in millimetres. Source of the sizes: `cad/model/build.py` (`POGO_*`). */
 export const ROW_CONNECTOR = {
   pitch: 2.54,
+  /** Pin 1 is at the rear. */
   pins: ['GND', 'VBUS', 'VBUS', 'GND', 'SDA', 'CHAIN', 'SCL', 'GND', 'VBUS'],
+  /** Middle of the row of pins, from the front of the module. */
+  position: 205,
+  body: { length: 31, depth: 4, height: 4.5 },
+  /** The face stands this far in front of the wall, on both modules. */
+  protrusion: 0.3,
+  /** Spring pins on the right edge of a module stand this far in front of the face. */
+  pinReach: 0.8,
+} as const;
+
+/**
+ * Lock between modules that stand in the row, in millimetres and degrees. It is built into the right wall of a module
+ * and pulls in the neighbour on the right. Source: `cad/model/build.py` (`DT_*`, `LOCK_*`, `BAR`).
+ */
+export const ROW_LOCK = {
+  /** The neighbour is lowered this far from its final place. The lock pulls it in. */
+  draw: 1.5,
+  /** Travel of the tongues into the wall. */
+  pull: 2.8,
+  /** Travel of the slider at the front corner, from open to locked. */
+  stroke: 9,
+  /** The last part of the stroke: the tongues stand still and the lock holds without friction. */
+  dwell: 1.2,
+  /** Slope of the slot that turns the slider movement into tongue movement. */
+  rampAngle: 21.3,
+  /** From the front. The widths differ, so a module turned around does not fit. */
+  tongues: [
+    { position: 20, width: 8 },
+    { position: 75, width: 6 },
+    { position: 130, width: 8 },
+    { position: 145, width: 7 },
+  ],
+  /** Height range of the tongues above the desk. */
+  tongueZ: { bottom: 3.8, top: 15 },
+  /** Part of the tongue inside the neighbour: it widens by `flare` on each side over `depth`. */
+  head: { depth: 1.35, flare: 0.779, shoulder: 0.3 },
+  /** The groove is deeper than the head by `slack`. */
+  groove: { slack: 1.6, sideClearance: 0.45, backWall: 1.5 },
 } as const;
 
 /** Spring contact between a bay and its insert. */

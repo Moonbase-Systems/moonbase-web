@@ -1,0 +1,59 @@
+{
+  "docking": {
+    "bus": {
+      "power": "Zasilanie",
+      "ready": "Gotowe",
+      "reply": "SDA, SCL",
+      "token": "CHAIN"
+    },
+    "figure": "Przekrój przez krawędzie dwóch modułów: zamek i styki w kolejnych krokach dokowania.",
+    "idea": "Jeden suwak dociąga moduł, trzyma go w rzędzie i zamyka wszystkie styki.",
+    "parts": {
+      "bar": "Listwa",
+      "core": "Core",
+      "module": "Nowy moduł",
+      "slider": "Suwak",
+      "tongue": "Pióro"
+    },
+    "steps": {
+      "align": {
+        "label": "Ustaw",
+        "text": "Nowy moduł trzymasz nad blatem, {draw} mm obok jego miejsca w rzędzie. Cztery pióra mają różne szerokości, więc odwrócony moduł nie wejdzie."
+      },
+      "bus": {
+        "label": "Zasil i przedstaw",
+        "text": "Przez styki płynie zasilanie. Core podaje sygnał CHAIN, nowy moduł zgłasza swój typ i numer, a core nadaje mu adres."
+      },
+      "contact": {
+        "label": "Zablokuj",
+        "text": "Piny sprężynowe dotykają styków czołowo, bez tarcia. Na ostatnich {dwell} mm suwaka pióra już stoją i to trzyma zamek."
+      },
+      "draw": {
+        "label": "Dociągnij",
+        "text": "Przesuwasz suwak do tyłu. Skośny rowek w listwie cofa pióra, a one ciągną moduł w bok."
+      },
+      "lower": {
+        "label": "Opuść",
+        "text": "Moduł zjeżdża pionowo na blat, a pióra sąsiada wchodzą w jego wpusty. Styki jeszcze się nie dotykają."
+      },
+      "undock": {
+        "label": "Wyjmij",
+        "text": "Suwak wraca do przodu i moduł wychodzi w górę. Moduł ze środka rzędu wymaga otwarcia dwóch suwaków: jego i sąsiada z lewej."
+      }
+    },
+    "title": "Jak łączą się moduły",
+    "tour": "Dokowanie krok po kroku",
+    "values": {
+      "bus": "Połączenie",
+      "contacts": "Styki",
+      "gap": "Szczelina",
+      "slider": "Suwak"
+    },
+    "views": {
+      "connector": "Styki, z góry",
+      "front": "Od przodu",
+      "lock": "Pierwsze pióro, z góry",
+      "whole": "Krawędzie modułów z góry, przód po lewej"
+    }
+  }
+}

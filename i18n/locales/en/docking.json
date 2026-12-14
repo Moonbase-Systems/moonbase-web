@@ -1,0 +1,59 @@
+{
+  "docking": {
+    "bus": {
+      "power": "Power",
+      "ready": "Ready",
+      "reply": "SDA, SCL",
+      "token": "CHAIN"
+    },
+    "figure": "Section through the edges of two modules: the lock and the contacts in each step of docking.",
+    "idea": "One slider pulls the module in, holds it in the row and closes every contact.",
+    "parts": {
+      "bar": "Bar",
+      "core": "Core",
+      "module": "New module",
+      "slider": "Slider",
+      "tongue": "Tongue"
+    },
+    "steps": {
+      "align": {
+        "label": "Align",
+        "text": "Hold the new module above the desk, {draw} mm beside its place in the row. The four tongues have different widths, so a module turned around does not fit."
+      },
+      "bus": {
+        "label": "Power and identify",
+        "text": "Power flows through the contacts. Core passes on the CHAIN signal, the new module reports its type and number, and core gives it an address."
+      },
+      "contact": {
+        "label": "Lock",
+        "text": "The spring pins meet the contacts head-on, without rubbing. Over the last {dwell} mm of the slider the tongues stand still, and this holds the lock."
+      },
+      "draw": {
+        "label": "Pull in",
+        "text": "Push the slider back. A slanted slot in the bar retracts the tongues, and they pull the module sideways."
+      },
+      "lower": {
+        "label": "Lower",
+        "text": "The module goes straight down to the desk and the tongues of its neighbour enter its grooves. The contacts do not touch yet."
+      },
+      "undock": {
+        "label": "Remove",
+        "text": "Pull the slider forward and lift the module out. A module in the middle of the row needs two open sliders: its own and the one of its left neighbour."
+      }
+    },
+    "title": "How the modules join",
+    "tour": "Docking step by step",
+    "values": {
+      "bus": "Connection",
+      "contacts": "Contacts",
+      "gap": "Gap",
+      "slider": "Slider"
+    },
+    "views": {
+      "connector": "Contacts, from above",
+      "front": "From the front",
+      "lock": "First tongue, from above",
+      "whole": "Edges of the modules from above, front on the left"
+    }
+  }
+}
