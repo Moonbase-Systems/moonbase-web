@@ -1,0 +1,16 @@
+/* Orbit base for the public site. Values mirror the core tokens (as in the Studio main.css).
+   Scoped to the front page layout: the stylesheet stays loaded after a visitor moves to another page. */
+:root:has([data-landing-page]) {
+  color-scheme: dark;
+}
+
+[data-landing-page] a:focus-visible,
+[data-landing-page] button:focus-visible {
+  outline: 2px solid rgb(var(--color-accent));
+  outline-offset: 2px;
+}
+
+/* A live 3D scene replaces the static drawing of its anchor. */
+[data-landing-scene][data-scene-live] [data-scene-static] {
+  visibility: hidden;
+}

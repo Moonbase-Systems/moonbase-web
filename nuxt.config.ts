@@ -47,6 +47,22 @@ export default defineNuxtConfig({
           chunk.prefetch = false;
         }
       }
+
+      // GSAP of the front page loads only when the screen and the motion settings call for an animation. The hint is
+      // read per file, so it has to be off on every file that the lazy module pulls in.
+      const lazy = new Set<string>();
+      const skipPrefetch = (source: string) => {
+        const chunk = manifest[source];
+        if (!chunk || chunk.isEntry || lazy.has(source)) {
+          return;
+        }
+        lazy.add(source);
+        chunk.prefetch = false;
+        chunk.imports?.forEach(skipPrefetch);
+      };
+      Object.keys(manifest)
+        .filter((source) => source.endsWith('landing/motion/gsap.ts'))
+        .forEach(skipPrefetch);
     },
   },
   runtimeConfig: {

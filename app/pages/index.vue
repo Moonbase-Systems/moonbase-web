@@ -1,50 +1,54 @@
 <script setup lang="ts">
 import { usePageMeta } from '~/composables/usePageMeta';
-import { STUDIO_URL } from '~/constants/links';
+
+import LandingBridge from '../landing/components/landing-sections/LandingBridge.vue';
+import LandingCommander from '../landing/components/landing-sections/LandingCommander.vue';
+import LandingFinale from '../landing/components/landing-sections/LandingFinale.vue';
+import LandingHero from '../landing/components/landing-sections/LandingHero.vue';
+import LandingLaunch from '../landing/components/landing-sections/LandingLaunch.vue';
+import LandingStudio from '../landing/components/landing-sections/LandingStudio.vue';
+import LandingSystem from '../landing/components/landing-sections/LandingSystem.vue';
+import LandingTransition from '../landing/components/landing-sections/LandingTransition.vue';
 
 const { t } = useI18n();
-const localePath = useLocalePath();
+
+definePageMeta({ layout: 'landing' });
+
+// The template keeps one root node, without even a comment beside it: the page transition of the core needs it.
 
 usePageMeta({
-  description: () => t('home.description'),
+  title: () => t('landing.meta.title'),
+  description: () => t('landing.meta.description'),
   share: 'home',
   shareAlt: () => t('commander.rowAlt'),
 });
+
+// The title already names the site, so the template of app.vue must not add the name again.
+useHead({ titleTemplate: (title) => title ?? 'Moonbase' });
 </script>
 
 <template>
   <div>
-    <header class="gap-md px-md py-xxx-huge lg:px-xx-lg grid grid-cols-1 items-end lg:grid-cols-[3fr_2fr]">
-      <h1 class="text-numeric-lg lg:text-display text-balance font-light">{{ t('home.title') }}</h1>
-      <p class="text-body-lg max-w-prose">{{ t('home.lead') }}</p>
-    </header>
-    <MediaStill
-      name="row-tilt34"
-      :alt="t('commander.rowAlt')"
-      class="aspect-video max-h-svh w-full object-cover"
-      priority
+    <LandingHero />
+    <LandingLaunch />
+    <LandingSystem />
+    <LandingStudio />
+    <LandingTransition
+      media="separation"
+      scene="separation"
+      :label="t('landing.separation.label')"
+      :line="t('landing.separation.line')"
+      :alt="t('landing.separation.alt')"
     />
-    <div class="grid grid-cols-1 lg:grid-cols-2">
-      <PageSection :title="t('home.commander.title')">
-        <p class="text-body-lg max-w-prose flex-1">{{ t('home.commander.body') }}</p>
-        <div>
-          <SiteLink
-            :to="localePath('/commander')"
-            primary
-          >
-            {{ t('home.commander.link') }}
-          </SiteLink>
-        </div>
-      </PageSection>
-      <PageSection
-        :title="t('home.studio.title')"
-        class="border-line border-t lg:border-l lg:border-t-0"
-      >
-        <p class="text-body-lg max-w-prose flex-1">{{ t('home.studio.body') }}</p>
-        <div>
-          <SiteLink :href="STUDIO_URL">{{ t('home.studio.link') }}</SiteLink>
-        </div>
-      </PageSection>
-    </div>
+    <LandingBridge />
+    <LandingTransition
+      media="translunar"
+      scene="translunar"
+      :label="t('landing.translunar.label')"
+      :line="t('landing.translunar.line')"
+      :alt="t('landing.translunar.alt')"
+    />
+    <LandingCommander />
+    <LandingFinale />
   </div>
 </template>
