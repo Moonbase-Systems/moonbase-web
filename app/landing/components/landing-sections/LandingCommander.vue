@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { useScrollScene } from '../../composables/useScrollScene';
+import type { ScrollSceneSetup } from '../../models/motion.domain';
+import { revealOnScroll } from '../../motion/reveal';
 import { landingButtonVariants } from '../landing-button';
 import LandingContainer from '../landing-container/LandingContainer.vue';
 import LandingLabel from '../landing-label/LandingLabel.vue';
@@ -9,6 +12,12 @@ const { t } = useI18n();
 const localePath = useLocalePath();
 
 const MODULES = ['core', 'deck', 'strip'] as const;
+
+const modules = useTemplateRef<HTMLElement>('modules');
+const reveal: ScrollSceneSetup = (context) =>
+  revealOnScroll(context, Array.from(context.root.children) as HTMLElement[]);
+
+useScrollScene(modules, { desktop: reveal, mobile: reveal });
 </script>
 
 <template>
@@ -49,7 +58,10 @@ const MODULES = ['core', 'deck', 'strip'] as const;
         </NuxtLink>
         <LandingLabel as="p">{{ t('landing.commander.render') }}</LandingLabel>
       </div>
-      <ul class="border-line lg:gap-xx-lg border-b lg:flex lg:flex-wrap lg:border-b-0">
+      <ul
+        ref="modules"
+        class="border-line lg:gap-xx-lg border-b lg:flex lg:flex-wrap lg:border-b-0"
+      >
         <li
           v-for="module in MODULES"
           :key="module"

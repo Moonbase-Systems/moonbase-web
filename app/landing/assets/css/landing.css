@@ -14,3 +14,29 @@
 [data-landing-scene][data-scene-live] [data-scene-static] {
   visibility: hidden;
 }
+
+/*
+ * The letters of the title rise from behind the line, one after another. A clip-path hides them:
+ * `overflow: hidden` would move the baseline and cut the descenders. Without motion the spans stay
+ * inline, so the title keeps its kerning.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .landing-word {
+    display: inline-block;
+    white-space: nowrap;
+    clip-path: inset(-0.1em -0.1em -0.22em);
+  }
+
+  .landing-letter {
+    display: inline-block;
+    margin-right: -0.003em; /* about what the lost kerning took, so the lines break where they did */
+    animation: landing-letter-in 800ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--letter) * 18ms);
+  }
+}
+
+@keyframes landing-letter-in {
+  from {
+    transform: translateY(130%);
+  }
+}

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useScrollScene } from '../../composables/useScrollScene';
 import { STUDIO_APP_URL } from '../../constants/links';
 import LandingButton from '../landing-button/LandingButton.vue';
 import LandingContainer from '../landing-container/LandingContainer.vue';
@@ -15,13 +16,29 @@ const ROWS = ['scenes', 'mixer', 'preview', 'standalone'] as const;
 const rows = computed(() =>
   ROWS.map((key) => ({ title: t(`landing.studio.rows.${key}.title`), text: t(`landing.studio.rows.${key}.text`) })),
 );
+
+/* The section leaves like a dropped stage: it falls behind the scroll and sinks under the edge of the next one. */
+const DROP = 160;
+const section = useTemplateRef<HTMLElement>('section');
+
+useScrollScene(section, {
+  desktop: ({ gsap, root }) => {
+    gsap.to(root.firstElementChild, {
+      y: DROP,
+      ease: 'power1.in',
+      snap: { y: 1 }, // whole pixels keep the thin frames sharp
+      scrollTrigger: { trigger: root, start: 'bottom 60%', end: 'bottom top', scrub: true },
+    });
+  },
+});
 </script>
 
 <template>
   <section
     id="studio"
+    ref="section"
     aria-labelledby="studio-title"
-    class="border-line border-t"
+    class="border-line overflow-clip border-t"
   >
     <LandingContainer
       class="gap-xx-lg flex flex-col py-[5.6rem] lg:flex-row lg:flex-wrap lg:items-center lg:gap-[6.4rem] lg:py-[9.6rem]"

@@ -1,12 +1,24 @@
 <script setup lang="ts">
+import { useScrollScene } from '../../composables/useScrollScene';
+import type { ScrollSceneSetup } from '../../models/motion.domain';
+import { revealOnScroll } from '../../motion/reveal';
 import LandingLabel from '../landing-label/LandingLabel.vue';
 import type { LandingSectionIntroProps } from '.';
 
 const props = withDefaults(defineProps<LandingSectionIntroProps>(), { state: undefined, textWidth: 'default' });
+
+const root = useTemplateRef<HTMLElement>('root');
+const reveal: ScrollSceneSetup = (context) =>
+  revealOnScroll(context, Array.from(context.root.children) as HTMLElement[]);
+
+useScrollScene(root, { desktop: reveal, mobile: reveal });
 </script>
 
 <template>
-  <div class="gap-xx-lg flex flex-col">
+  <div
+    ref="root"
+    class="gap-xx-lg flex flex-col"
+  >
     <div class="gap-x-xx-lg gap-y-xxx-sm flex flex-wrap">
       <LandingLabel>{{ props.label }}</LandingLabel>
       <LandingLabel
