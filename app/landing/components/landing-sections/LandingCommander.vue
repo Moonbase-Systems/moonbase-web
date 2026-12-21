@@ -52,7 +52,7 @@ useScrollScene(modules, { desktop: reveal, mobile: reveal });
         <NuxtLink
           :to="localePath('/commander')"
           prefetch-on="interaction"
-          :class="landingButtonVariants({ fullWidthOnMobile: true })"
+          :class="landingButtonVariants({ variant: 'secondary', visibility: 'always', fullWidthOnMobile: true })"
         >
           {{ t('landing.commander.link') }}
         </NuxtLink>
