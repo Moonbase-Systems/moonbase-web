@@ -174,11 +174,14 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <!-- Size and position come from the caller, so the inner box holds the poster and the film. -->
   <div
     ref="root"
     class="overflow-hidden"
   >
+    <!--
+      Size and position come from the caller, so the inner box holds the poster and the film. The template keeps one
+      root node, without even a comment beside it: the finale scales that element.
+    -->
     <div class="relative size-full">
       <picture class="block size-full">
         <source

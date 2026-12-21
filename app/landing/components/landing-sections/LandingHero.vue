@@ -5,6 +5,7 @@ import LandingButton from '../landing-button/LandingButton.vue';
 import LandingContainer from '../landing-container/LandingContainer.vue';
 import LandingHologramHero from '../landing-drawings/LandingHologramHero.vue';
 import LandingLabel from '../landing-label/LandingLabel.vue';
+import LandingLetters from '../landing-letters/LandingLetters.vue';
 import LandingSceneAnchor from '../landing-scene-anchor/LandingSceneAnchor.vue';
 
 const { t } = useI18n();
@@ -42,7 +43,7 @@ const MODULES = [
               id="hero-title"
               class="text-on-surface text-landing-hero lg:text-landing-hero-lg"
             >
-              {{ t('landing.hero.title') }}
+              <LandingLetters :text="t('landing.hero.title')" />
             </h1>
             <p class="text-body-lg text-on-surface-dim lg:max-w-[62rem] lg:text-landing-lead">
               {{ t('landing.hero.lead') }}

@@ -1,5 +1,9 @@
 <script setup lang="ts">
 import { useBridgeRelease } from '../../composables/useBridgeRelease';
+import { useScrollScene } from '../../composables/useScrollScene';
+import type { ScrollSceneSetup } from '../../models/motion.domain';
+import { isPastRevealLine } from '../../motion/reveal';
+import { formatMetric, metricProgress } from '../../utils/metric.utils';
 import LandingContainer from '../landing-container/LandingContainer.vue';
 import LandingLabel from '../landing-label/LandingLabel.vue';
 import LandingMedia from '../landing-media/LandingMedia.vue';
@@ -16,6 +20,30 @@ const METRICS = ['frames', 'bitrate', 'latency', 'cpu'] as const;
 const rows = computed(() =>
   ROWS.map((key) => ({ title: t(`landing.bridge.rows.${key}.title`), text: t(`landing.bridge.rows.${key}.text`) })),
 );
+
+/* 1 shows the values of the translations, as in the static page. */
+const readout = ref(1);
+const metrics = useTemplateRef<HTMLElement>('metrics');
+
+const runUp: ScrollSceneSetup = ({ gsap, root }) => {
+  if (isPastRevealLine(root)) return undefined;
+
+  const state = { value: 0 };
+  readout.value = 0;
+  gsap.to(state, {
+    value: 1,
+    ease: 'none',
+    onUpdate: () => {
+      readout.value = state.value;
+    },
+    scrollTrigger: { trigger: root, start: 'top 85%', end: 'top 45%', scrub: 0.3 },
+  });
+  return () => {
+    readout.value = 1;
+  };
+};
+
+useScrollScene(metrics, { desktop: runUp, mobile: runUp });
 </script>
 
 <template>
@@ -49,15 +77,32 @@ const rows = computed(() =>
           <div class="border-line px-md py-x-sm border-t">
             <LandingLabel>{{ t('landing.bridge.sample') }}</LandingLabel>
           </div>
-          <dl class="-ml-px grid grid-cols-2 lg:grid-cols-4">
+          <dl
+            ref="metrics"
+            class="-ml-px grid grid-cols-2 lg:grid-cols-4"
+          >
             <div
-              v-for="metric in METRICS"
+              v-for="(metric, index) in METRICS"
               :key="metric"
               class="border-line p-md border-l border-t"
             >
               <LandingLabel as="dt">{{ t(`landing.bridge.metrics.${metric}.label`) }}</LandingLabel>
               <dd class="mt-xxx-sm text-on-surface text-landing-metric tabular-nums lg:text-landing-metric-lg">
-                {{ t(`landing.bridge.metrics.${metric}.value`) }}
+                <span class="sr-only">{{ t(`landing.bridge.metrics.${metric}.value`) }}</span>
+                <!-- The final value holds the place, so the unit stands still while the digits run. -->
+                <span
+                  class="relative inline-block"
+                  aria-hidden="true"
+                >
+                  <span class="invisible">{{ t(`landing.bridge.metrics.${metric}.value`) }}</span>
+                  <span class="absolute left-0 top-0 whitespace-pre">{{
+                    formatMetric(
+                      t(`landing.bridge.metrics.${metric}.value`),
+                      metricProgress(readout, index, METRICS.length),
+                    )
+                  }}</span>
+                </span>
+                {{ ' ' }}
                 <span class="text-body-sm text-on-surface-dim lg:text-body-md">
                   {{ t(`landing.bridge.metrics.${metric}.unit`) }}
                 </span>

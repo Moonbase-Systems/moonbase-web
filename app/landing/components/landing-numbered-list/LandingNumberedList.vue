@@ -1,12 +1,24 @@
 <script setup lang="ts">
+import { useScrollScene } from '../../composables/useScrollScene';
+import type { ScrollSceneSetup } from '../../models/motion.domain';
+import { revealOnScroll } from '../../motion/reveal';
 import LandingLabel from '../landing-label/LandingLabel.vue';
 import type { LandingNumberedListProps } from '.';
 
 const props = defineProps<LandingNumberedListProps>();
+
+const root = useTemplateRef<HTMLElement>('root');
+const reveal: ScrollSceneSetup = (context) =>
+  revealOnScroll(context, Array.from(context.root.children) as HTMLElement[]);
+
+useScrollScene(root, { desktop: reveal, mobile: reveal });
 </script>
 
 <template>
-  <ol class="border-line border-b">
+  <ol
+    ref="root"
+    class="border-line border-b"
+  >
     <li
       v-for="(item, index) in props.items"
       :key="item.title"
