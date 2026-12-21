@@ -24,6 +24,7 @@
     "lint:fix": "pnpm lint:eslint:fix && pnpm lint:stylelint:fix && pnpm lint:prettier:fix",
     "fix": "pnpm lint:fix",
     "media:build": "node scripts/media/build.mjs",
+    "media:landing": "node scripts/media/landing.mjs",
     "qa:stills": "node scripts/qa/stills.mjs",
     "test": "vitest run",
     "test:watch": "vitest"

@@ -26,6 +26,7 @@ needs no token.
 | `pnpm test`                     | Unit tests                                               |
 | `pnpm build`                    | Production build with prerendered pages                  |
 | `pnpm media:build`              | Web media from the renders, see below                    |
+| `pnpm media:landing`            | Films of the front page, see below                       |
 | `pnpm qa:stills --out <folder>` | Stills of every page, in both languages and at two sizes |
 
 ## Content
@@ -49,6 +50,9 @@ Pages never write a file name. They use `<MediaStill>` or the functions in `app/
 
 `MEDIA_SYNC_TARGET=<admin>@<host> scripts/media/sync.sh` copies `.media/` to the host. Sync before deploying a version
 with a new manifest. The container reads the folder named by `MEDIA_DIR`.
+
+`media:build` empties `.media/`, so run `pnpm media:landing` after it (films of the front page, from
+`$MOONBASE_LANDING_FILMS`) and only then sync.
 
 ## Step panels
 
