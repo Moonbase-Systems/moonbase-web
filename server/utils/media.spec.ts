@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { mediaContentType, parseRange, resolveMediaPath } from './media';
+import { mediaContentType, mediaDirectory, parseRange, resolveMediaPath } from './media';
 
 describe('resolveMediaPath', () => {
   it('resolves files inside the directory', () => {
@@ -15,6 +15,15 @@ describe('resolveMediaPath', () => {
       expect(resolveMediaPath('/srv/media', path)).toBeUndefined();
     },
   );
+});
+
+describe('mediaDirectory', () => {
+  it('takes the front page from the site itself and everything else from the host', () => {
+    expect(mediaDirectory('landing/a.avif', { MEDIA_DIR: '/srv/media' })).toBe('media');
+    expect(mediaDirectory('landing/a.avif', { LANDING_MEDIA_DIR: '/x' })).toBe('/x');
+    expect(mediaDirectory('a.avif', { MEDIA_DIR: '/srv/media' })).toBe('/srv/media');
+    expect(mediaDirectory('a.avif', {})).toBe('.media');
+  });
 });
 
 describe('mediaContentType', () => {

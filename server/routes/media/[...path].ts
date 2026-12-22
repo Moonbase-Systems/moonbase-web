@@ -1,7 +1,7 @@
 import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
 
-import { mediaContentType, parseRange, resolveMediaPath } from '../../utils/media';
+import { mediaContentType, mediaDirectory, parseRange, resolveMediaPath } from '../../utils/media';
 
 /** File names carry a content hash, so a file never changes under its address. */
 const CACHE_CONTROL = 'public, max-age=31536000, immutable';
@@ -10,7 +10,7 @@ export default defineEventHandler(async (event) => {
   assertMethod(event, ['GET', 'HEAD']);
 
   const requested = getRouterParam(event, 'path', { decode: true }) ?? '';
-  const file = resolveMediaPath(process.env.MEDIA_DIR || '.media', requested);
+  const file = resolveMediaPath(mediaDirectory(requested, process.env), requested);
   const type = mediaContentType(requested);
   const info = file && type ? await stat(file).catch(() => undefined) : undefined;
 

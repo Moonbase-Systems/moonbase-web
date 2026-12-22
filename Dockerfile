@@ -57,6 +57,8 @@ ENV HOST=0.0.0.0
 
 # Copy built files from build stage
 COPY --from=build /app/.output/ ./
+# The films and models of the front page. All other media come from the host (MEDIA_DIR).
+COPY --from=build /app/media/landing/ ./media/landing/
 
 USER node
 EXPOSE 3000
