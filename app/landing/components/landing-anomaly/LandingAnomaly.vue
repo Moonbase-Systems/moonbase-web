@@ -211,11 +211,11 @@ useScrollScene(root, {
 
 /* The same condition as MOTION_QUERY. */
 @media (width >= 1024px) and (height >= 600px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  /* Its first and its last 90% of a window lie over the sections next to it: they scroll while the film stands */
+  /* The film reaches a little over the sections next to it */
   .anomaly {
     z-index: 20;
-    height: 295svh;
-    margin-block: -90svh;
+    height: 160svh;
+    margin-block: -30svh -18svh;
     border-top: 0;
     pointer-events: none;
   }
@@ -234,6 +234,11 @@ useScrollScene(root, {
 
   .anomaly-over .anomaly-stage {
     pointer-events: none;
+  }
+
+  /* No straight edge where the film ends in the middle of the window */
+  .anomaly-over .anomaly-picture {
+    mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
   }
 
   /* Until the film can move, and before and after it, the page is as if it were not there */

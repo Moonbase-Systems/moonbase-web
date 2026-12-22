@@ -77,8 +77,8 @@ describe('advanceAnomaly', () => {
   });
 
   it('is over when the section moves away, however fast the wheel', () => {
-    const first = advanceAnomaly(front, down(ANOMALY.unpinned), TICK);
-    expect(advanceAnomaly(first, down(ANOMALY.unpinned), TICK)).toBe(after);
+    const first = advanceAnomaly(front, down(ANOMALY.over), TICK);
+    expect(advanceAnomaly(first, down(ANOMALY.over), TICK)).toBe(after);
   });
 
   it('comes back the same way', () => {
