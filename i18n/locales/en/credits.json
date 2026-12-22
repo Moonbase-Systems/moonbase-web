@@ -11,6 +11,34 @@
     },
     "lead": "Work by other authors, visible in the renders and the model of the Commander.",
     "licence": "Licence",
+    "nasa": {
+      "disclaimer": "NASA does not endorse Moonbase and is not affiliated with it.",
+      "items": {
+        "earth-day": {
+          "changes": "Surface of Earth in our renders. The clouds are ours.",
+          "part": "Map of Earth by day"
+        },
+        "earth-night": {
+          "changes": "Night side of Earth in our renders.",
+          "part": "City lights at night"
+        },
+        "moon": {
+          "changes": "Color and relief of the surface in our renders.",
+          "part": "Maps of the Moon"
+        },
+        "saturn-v": {
+          "changes": "We replaced the colors and lettering with our own, without NASA marks or flags.",
+          "part": "Rocket"
+        },
+        "spacesuit": {
+          "changes": "We posed the figure in a leap and removed the insignia.",
+          "part": "Spacesuit"
+        }
+      },
+      "lead": "The films on the front page are our own renders. They are made from NASA models and maps, and the short shot of the flight to the Moon is NASA footage.",
+      "terms": "NASA media usage guidelines",
+      "title": "NASA material on the front page"
+    },
     "source": "Source",
     "title": "Licences and credits"
   }
