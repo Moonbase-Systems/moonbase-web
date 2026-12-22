@@ -9,7 +9,7 @@ import { MOTION_QUERY } from '../../constants/motion';
 import { filmLoader } from '../../media/film-loader';
 import { createFilmPlayer, type FilmPlayer } from '../../media/film-player';
 import { glitchClipPath } from '../../motion/glitch';
-import { advanceLeap, type LeapGoal, leapGoal, leapShare } from '../../motion/leap';
+import { advanceLeap, leapShare, leapTarget } from '../../motion/leap';
 import { pickSize, shareToFrame } from '../../utils/film.utils';
 import LandingBrackets from '../landing-brackets/LandingBrackets.vue';
 import LandingContainer from '../landing-container/LandingContainer.vue';
@@ -28,15 +28,14 @@ const canvas = useTemplateRef<HTMLCanvasElement>('canvas');
 const { isNear, isVisible } = usePresence(root);
 const canMove = useMediaQuery(MOTION_QUERY, { ssrWidth: 0 });
 
-/* He leaps by his own clock once the ground under him is in the window: before that nobody would see him
-   leave it. Then he hovers for as long as somebody watches. */
-let goal: LeapGoal = 0;
+/* The scroll leads the leap. At the highest point he hovers for as long as somebody watches. */
+let target = 0;
 let leap = 0;
 const { pause, resume } = useRafFn(
   ({ delta }) => {
-    leap = advanceLeap(leap, goal, Math.min(delta / 1000, LONGEST_STEP));
+    leap = advanceLeap(leap, target, Math.min(delta / 1000, LONGEST_STEP));
     film.value?.seek(leapShare(leap));
-    if (leap === 0 && goal === 0) pause();
+    if (leap === target && leap < 1) pause();
   },
   { immediate: false },
 );
@@ -46,13 +45,13 @@ useScrollScene(root, {
   end: 'bottom bottom',
   length: 1,
   onMove: (seen) => {
-    goal = leapGoal(goal, seen);
+    target = leapTarget(seen);
     film.value?.seek(leapShare(leap));
-    if (isVisible.value && (leap !== 0 || goal !== 0)) resume();
+    if (isVisible.value) resume();
   },
   onEnd: () => {
     pause();
-    goal = 0;
+    target = 0;
     leap = 0;
   },
 });
@@ -117,14 +116,14 @@ watch([isNear, isFilmShown, canMove], () => {
 watch(isVisible, (visible) => {
   player?.setActive(visible);
   if (!visible) pause();
-  else if (leap !== 0 || goal !== 0) resume();
+  else resume();
 });
 onBeforeUnmount(stop);
 
 useGlitches(
   () => hasHologram.value && isVisible.value,
-  // The leap is short, so he fails all the way: several times on the way up and on through the hovering
-  { area: [0.04, 0.04, 0.96, 0.96], aspect: size.width / size.height, cell: 0.07, clusters: 7, quiet: [400, 1400] },
+  // Small ones, but he fails all the way: on the way up and on through the hovering
+  { area: [0.04, 0.04, 0.96, 0.96], aspect: size.width / size.height, cell: 0.07, clusters: 2, quiet: [600, 1400] },
   (shapes) => {
     clip.value = shapes ? glitchClipPath(shapes) : undefined;
   },
@@ -183,6 +182,6 @@ useGlitches(
   width: var(--width);
 
   /* The film is made for this strip of the picture, which is as high as 9/16 of its width */
-  transform: translate(-50%, calc((clamp(56rem, 37vw, 72rem) - var(--width) * 9 / 16) * 0.52));
+  transform: translate(-50%, calc((clamp(56rem, 37vw, 72rem) - var(--width) * 9 / 16) * 0.35));
 }
 </style>

@@ -1,38 +1,40 @@
 import { describe, expect, it } from 'vitest';
 
 import { shareToFrame } from '../utils/film.utils';
-import { advanceLeap, LEAP, leapGoal, leapShare } from './leap';
+import { advanceLeap, LEAP, leapShare, leapTarget } from './leap';
 
-describe('leapGoal', () => {
-  it('waits until the section can be seen', () => {
-    expect(leapGoal(0, LEAP.starts - 0.01)).toBe(0);
-    expect(leapGoal(0, LEAP.starts)).toBe(1);
-  });
-
-  it('keeps him up until the section has mostly left', () => {
-    expect(leapGoal(1, LEAP.returns)).toBe(1);
-    expect(leapGoal(1, LEAP.returns - 0.01)).toBe(0);
+describe('leapTarget', () => {
+  it('leaves the ground with the section partly in the window and is up when all of it is', () => {
+    expect([0, LEAP.from, LEAP.to].map(leapTarget)).toEqual([0, 0, 1]);
+    expect(leapTarget((LEAP.from + LEAP.to) / 2)).toBeCloseTo(0.5);
   });
 });
 
 describe('advanceLeap', () => {
-  it('takes three seconds up and hovers there', () => {
-    expect(advanceLeap(0, 1, 1.5)).toBeCloseTo(0.5);
-    expect(advanceLeap(0.9, 1, 1)).toBe(1);
-    expect(advanceLeap(1, 1, 1.4)).toBeCloseTo(1.25);
-    expect(advanceLeap(1.75, 1, 2.8)).toBeCloseTo(1.25);
+  const play = (from: number, target: number, seconds: number) => {
+    let moment = from;
+    for (let time = 0; time < seconds; time += 1 / 60) moment = advanceLeap(moment, target, 1 / 60);
+    return moment;
+  };
+
+  it('follows the scroll closely, up and down, and rests where the scroll rests', () => {
+    expect(play(0, 0.5, 0.1)).toBeGreaterThan(0.25);
+    expect(play(0, 0.5, 1)).toBe(0.5);
+    expect(play(1, 0.2, 1)).toBe(0.2);
+    expect(play(0.5, 0, 1)).toBe(0);
+  });
+
+  it('hovers at the highest point by his own clock', () => {
+    expect(advanceLeap(1, 1, 4)).toBeCloseTo(1.25);
+    expect(advanceLeap(1.75, 1, 8)).toBeCloseTo(1.25);
+    expect(play(0, 1, 3)).toBeGreaterThan(1);
   });
 
   it('goes to the highest point by the shorter way before it comes down', () => {
-    expect(advanceLeap(1.2, 0, 0.16)).toBeCloseTo(1.1);
-    expect(advanceLeap(1.05, 0, 1)).toBe(1);
-    expect(advanceLeap(1.8, 0, 0.16)).toBeCloseTo(1.9);
-    expect(advanceLeap(1.95, 0, 1)).toBe(1);
-  });
-
-  it('comes back down to the landing', () => {
-    expect(advanceLeap(1, 0, 0.7)).toBeCloseTo(0.5);
-    expect(advanceLeap(0.1, 0, 1)).toBe(0);
+    expect(advanceLeap(1.2, 0.5, 0.16)).toBeCloseTo(1.1);
+    expect(advanceLeap(1.05, 0.5, 1)).toBe(1);
+    expect(advanceLeap(1.8, 0.5, 0.16)).toBeCloseTo(1.9);
+    expect(advanceLeap(1.95, 0.5, 1)).toBe(1);
   });
 });
 
