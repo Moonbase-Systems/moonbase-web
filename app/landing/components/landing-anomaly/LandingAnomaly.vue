@@ -5,8 +5,7 @@ import {
   advanceAnomaly,
   ANOMALY,
   ANOMALY_PLACES,
-  anomalyGoal,
-  type AnomalyScroll,
+  anomalyTarget,
   anomalyView,
   type CutStage,
   cutStage,
@@ -38,7 +37,8 @@ const look = ref<Look>();
 const cut = ref<CutStage | null>(null);
 const pieces = shallowRef<{ dark: string; light: string }>();
 
-let scroll: AnomalyScroll | null = null;
+/** The time that the scroll has chosen, or null while it does not lead the scene. */
+let time: number | null = null;
 let place = 0;
 
 /** Seconds since the camera began to change. */
@@ -58,8 +58,8 @@ const enterCut = (stage: CutStage | null) => {
 };
 
 const show = () => {
-  if (!scroll) return;
-  const { share, ...next } = anomalyView(place, scroll, sinceCut);
+  if (time === null) return;
+  const { share, ...next } = anomalyView(place, time, sinceCut);
   const isPlaying = isVisible.value && look.value !== undefined;
   if (!isPlaying) sinceCut = Infinity;
   else if (look.value?.shot !== next.shot && cut.value !== 'breaks') sinceCut = 0;
@@ -72,15 +72,15 @@ const show = () => {
 
 /* What nobody sees is not played: the section is met in the state that belongs to its place on the page. */
 const settle = () => {
-  if (scroll) place = ANOMALY_PLACES[anomalyGoal(scroll)];
+  if (time !== null) place = anomalyTarget(time);
 };
 
 const { pause, resume } = useRafFn(
   ({ delta }) => {
-    if (!scroll) return;
+    if (time === null) return;
     const seconds = Math.min(delta / 1000, LONGEST_STEP);
     sinceCut += seconds;
-    place = advanceAnomaly(place, scroll, seconds);
+    place = advanceAnomaly(place, time, seconds);
     show();
   },
   { immediate: false },
@@ -101,16 +101,15 @@ useScrollScene(root, {
   length: ANOMALY.length,
   stops: ANOMALY.stops,
   hold: { at: ANOMALY.rest, isSeen: () => place === ANOMALY_PLACES.front && sinceCut >= SEEN },
-  onMove: (time) => {
-    const isFirst = scroll === null;
-    if (!scroll) scroll = { time, direction: time > ANOMALY.rest ? -1 : 1 };
-    else if (time !== scroll.time) scroll = { time, direction: time < scroll.time ? -1 : 1 };
+  onMove: (value) => {
+    const isFirst = time === null;
+    time = value;
     // Opened in the middle of the page: there at once, with the front view as long as the scene stands
     if (isFirst || !isVisible.value) settle();
     show();
   },
   onEnd: () => {
-    scroll = null;
+    time = null;
     look.value = undefined;
     sinceCut = Infinity;
     enterCut(null);
@@ -216,8 +215,8 @@ useScrollScene(root, {
   /* The film reaches a little over the sections next to it */
   .anomaly {
     z-index: 20;
-    height: 160svh;
-    margin-block: -30svh -18svh;
+    height: 153svh;
+    margin-block: -3svh -8svh;
     border-top: 0;
     pointer-events: none;
   }
