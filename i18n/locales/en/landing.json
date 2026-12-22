@@ -81,7 +81,7 @@
       },
       "render": "Prototype in development. The Commander picture is a render.",
       "text": "A modular control surface for Studio. Modules join through contacts, with no cables between them, so you arrange it the way you work.",
-      "title": "A control surface\nthat docks\nlike a station."
+      "title": "A control\nsurface\nthat docks\nlike a station."
     },
     "common": {
       "comingSoon": "Coming soon",
@@ -164,7 +164,7 @@
         }
       },
       "text": "Build scenes from layers, mix the sound and watch the program preview. Nothing to install.",
-      "title": "A control room\nin a browser\ntab."
+      "title": "A control room\nin a browser tab."
     }
   }
 }
