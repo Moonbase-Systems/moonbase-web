@@ -6,7 +6,7 @@ const lines = computed(() => props.text.split('\n'));
 </script>
 
 <template>
-  <!-- `wipe` in motion/beats.ts moves the block. The space keeps the lines apart for a screen reader. -->
+  <!-- `reveal` and `wipe` in motion/beats.ts uncover the lines; only `wipe` uses the block. The space keeps the lines apart for a screen reader. -->
   <span
     v-for="(line, index) in lines"
     :key="index"
@@ -15,7 +15,10 @@ const lines = computed(() => props.text.split('\n'));
     <span
       data-wipe-line
       class="relative inline-block"
-      ><span data-wipe-text>{{ line }}</span
+      ><span
+        data-wipe-text
+        class="inline-block"
+        >{{ line }}</span
       >{{ ' '
       }}<span
         data-wipe-block

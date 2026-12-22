@@ -22,7 +22,20 @@ export const show = (
   setVisible(element, from === null ? 0 : from + ENTER, to === null ? length : to - LEAVE);
 };
 
-/** Uncovers the lines of a large text: a block of color runs over each line and leaves the words behind. */
+/** Uncovers the lines of a large text from left to right, without any color. */
+export const reveal = ({ timeline }: ChapterContext, element: HTMLElement, at: number): void => {
+  // The margins of the clip leave room for the tails of letters
+  element.querySelectorAll('[data-wipe-text]').forEach((text, index) => {
+    timeline.fromTo(
+      text,
+      { clipPath: 'inset(-20% 100% -25% -5%)' },
+      { clipPath: 'inset(-20% -5% -25% -5%)', duration: 0.38, ease: 'power2.out' },
+      at + index * 0.1,
+    );
+  });
+};
+
+/** The loud version of `reveal`, for one or two places on the page: a block of color runs over each line and leaves the words behind. */
 export const wipe = ({ timeline }: ChapterContext, element: HTMLElement, at: number): void => {
   element.querySelectorAll<HTMLElement>('[data-wipe-line]').forEach((line, index) => {
     const start = at + index * 0.1;

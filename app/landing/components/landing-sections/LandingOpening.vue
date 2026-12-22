@@ -16,13 +16,10 @@ const { t } = useI18n();
 const { release } = useBridgeRelease();
 
 const platform = computed(() => {
-  const [asset] = release.value.assets;
-  return asset
-    ? t('landing.hero.platform', {
-        platform: `${t(`landing.bridge.os.${asset.os}`)} ${asset.arch}`,
-        version: release.value.tag,
-      })
-    : release.value.tag;
+  const { assets, isLatest, tag } = release.value;
+  const [asset] = assets;
+  const system = asset && `${t(`landing.bridge.os.${asset.os}`)} ${asset.arch}`;
+  return [system, isLatest && tag].filter(Boolean).join(' · ');
 });
 
 /* The camera hardly moves while the title is on the screen: this share of the film takes that long. */

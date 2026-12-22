@@ -47,10 +47,7 @@ export const FILMS = {
     loop: [24 / 95, 71 / 95],
   },
   course: { sources: [{ path: 'blender/kosmos/kadry/kurs.png' }], still: 0.4 },
-  finale: {
-    sources: [{ path: 'blender/kosmos/podglad/astro.mp4', still: 'blender/kosmos/kadry/astronauta.png' }],
-    still: 1,
-  },
+  finale: { sources: [{ path: 'blender/kosmos/kadry/astronauta.png' }], still: 1 },
 };
 
 /** The layers of the Studio interface; the readouts are left out, because their fields are empty. */

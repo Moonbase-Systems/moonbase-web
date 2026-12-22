@@ -18,7 +18,7 @@ export const FILM_LENGTH = {
   engine: { flyOut: 0.8, shutDown: 0.8 },
   course: 2.3,
   /** Short, because it is only the end of the page. */
-  finale: 0.9,
+  finale: 1,
 } as const;
 
 /** How long the part of a film that repeats by itself takes, in seconds. */

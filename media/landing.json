@@ -56,9 +56,12 @@
     },
     "finale": {
       "flat": {},
-      "frames": 84,
+      "frames": 1,
       "loop": null,
-      "sizes": [{ "bytes": 787632, "folder": "finale-640.4573de0d96", "height": 360, "width": 640 }],
+      "sizes": [
+        { "bytes": 28050, "folder": "finale-1280.8ea332f3ce", "height": 720, "width": 1280 },
+        { "bytes": 52998, "folder": "finale-1920.c2bc52d78f", "height": 1080, "width": 1920 }
+      ],
       "still": "finale-still.fd1712d8f5.webp"
     },
     "launch": {
