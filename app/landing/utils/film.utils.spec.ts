@@ -1,36 +1,64 @@
 import { describe, expect, it } from 'vitest';
 
-import { LANDING_MEDIA } from '../constants/media';
-import { frameToTime, progressToFrame } from './film.utils';
+import { decodeWindow, loadingOrder, loopFrame, nearestFrame, pickSize, shareToFrame } from './film.utils';
 
-describe('progressToFrame', () => {
-  it('runs from the first frame to the last one', () => {
-    expect(progressToFrame(0, 180)).toBe(0);
-    expect(progressToFrame(1, 180)).toBe(179);
-  });
-
-  it('rounds to the nearest frame', () => {
-    expect(progressToFrame(0.5, 168)).toBe(84);
-    expect(progressToFrame(0.002, 180)).toBe(0);
-    expect(progressToFrame(0.004, 180)).toBe(1);
-  });
-
-  it('stays inside the film for values outside 0..1', () => {
-    expect(progressToFrame(-2, 180)).toBe(0);
-    expect(progressToFrame(3, 180)).toBe(179);
-    expect(progressToFrame(Number.NaN, 180)).toBe(0);
+describe('shareToFrame', () => {
+  it('covers the first and the last frame and stays inside', () => {
+    expect([0, 0.5, 1, -1, 2, Number.NaN].map((share) => shareToFrame(share, 101))).toEqual([0, 50, 100, 0, 100, 0]);
   });
 });
 
-describe('frameToTime', () => {
-  it('points at the middle of a frame', () => {
-    expect(frameToTime(0, 24)).toBeCloseTo(1 / 48);
-    expect(frameToTime(23, 24)).toBeCloseTo(23.5 / 24);
+describe('loadingOrder', () => {
+  it('starts with a sparse grid that includes the last frame', () => {
+    expect(loadingOrder(10, [4, 2, 1])).toEqual([
+      [0, 4, 8, 9],
+      [2, 6],
+      [1, 3, 5, 7],
+    ]);
   });
 
-  it('keeps the last frame of every scrubbed film before its end', () => {
-    for (const { film } of [LANDING_MEDIA.separation, LANDING_MEDIA.translunar]) {
-      expect(frameToTime(film.frames - 1, film.fps)).toBeLessThan(film.frames / film.fps);
-    }
+  it('lists every frame once', () => {
+    const all = loadingOrder(124, [12, 4, 1]).flat();
+    expect(all).toHaveLength(124);
+    expect(new Set(all).size).toBe(124);
+  });
+});
+
+describe('nearestFrame', () => {
+  it('finds the closest ready frame on either side', () => {
+    const ready = new Set([0, 8, 16]);
+    const find = (target: number) => nearestFrame(target, 20, (index) => ready.has(index));
+    expect([1, 6, 13, 19].map(find)).toEqual([0, 8, 16, 16]);
+  });
+
+  it('says when there is none', () => {
+    expect(nearestFrame(3, 10, () => false)).toBe(-1);
+  });
+});
+
+describe('decodeWindow', () => {
+  it('looks further ahead in the direction of the scroll', () => {
+    const all = () => true;
+    expect(decodeWindow(10, 1, 20, all, { ahead: 3, behind: 1 })).toEqual([10, 11, 12, 13, 9]);
+    expect(decodeWindow(10, -1, 20, all, { ahead: 3, behind: 1 })).toEqual([10, 9, 8, 7, 11]);
+  });
+
+  it('skips what has not arrived and stops at the ends', () => {
+    expect(decodeWindow(8, 1, 10, (index) => index % 4 === 0, { ahead: 3, behind: 2 })).toEqual([8, 4, 0]);
+  });
+});
+
+describe('pickSize', () => {
+  const sizes = [1920, 1280].map((width) => ({ folder: String(width), width, height: 0, bytes: 0 }));
+  it('takes the smallest one that is large enough', () => {
+    expect([800, 1280, 1600, 4000].map((width) => pickSize(sizes, width).width)).toEqual([1280, 1280, 1920, 1920]);
+  });
+});
+
+describe('loopFrame', () => {
+  it('starts at the first frame of the part and comes back to it after the last', () => {
+    expect(loopFrame(0, [24, 71])).toBe(24);
+    expect(loopFrame(47.9, [24, 71])).toBe(71);
+    expect(loopFrame(48, [24, 71])).toBe(24);
   });
 });

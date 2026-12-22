@@ -1,13 +1,29 @@
-export const MOTION_QUERIES = {
-  desktop: '(min-width: 1024px) and (prefers-reduced-motion: no-preference)',
-  mobile: '(max-width: 1023.98px) and (prefers-reduced-motion: no-preference)',
+/**
+ * When the page is a journey driven by the scroll. Everywhere else it is a plain page with still pictures, so this one
+ * condition is shared by the styles (`journey:` in tailwind.config.ts) and the scripts.
+ */
+export const JOURNEY_QUERY =
+  '(min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) and (scripting: enabled)';
+
+/**
+ * Tempo of each film, in frames per height of the window. The length of a chapter follows from it and from the film, so
+ * a longer or shorter render needs no other change.
+ */
+export const FILM_PACE = {
+  commander: 40,
+  launch: 34,
+  docking: 42,
+  separation: 45,
+  engine: 30,
+  course: 62,
+  finale: 60,
 } as const;
 
-/** Length of the pinned launch, in heights of the window. */
-export const LAUNCH_PIN_VIEWPORTS = 1.8;
+/** Frames per second of the part of a film that repeats by itself. */
+export const LOOP_RATE = 24;
 
-/** Scroll after the pin in which the mission plan is uncovered, in heights of the window. */
-export const LAUNCH_REVEAL_VIEWPORTS = 0.6;
+/** Scroll for a film that is still one picture, in heights of the window. */
+export const STILL_LENGTH = 1.8;
 
-/* Shared by the countdown and the 3D scene, so both fire at the same scroll position. */
-export const LAUNCH_CUES = { ignition: 0.2, liftoff: 0.38, wipe: 0.72 } as const;
+/** The pin of the finale is short, because it is only the end of the page. */
+export const FINALE_MAX_LENGTH = 0.9;

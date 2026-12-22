@@ -19,6 +19,7 @@ const localePath = useLocalePath();
         class="min-h-[4.4rem] lg:mr-auto"
       />
       <nav
+        id="menu"
         :aria-label="t('landing.footer.label')"
         class="gap-x-xx-lg lg:gap-x-xxxx-lg flex flex-wrap"
       >
