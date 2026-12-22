@@ -15,12 +15,14 @@ export type GlitchLook = {
   /** Side of a square, as a share of the width of the box. */
   cell: number;
   clusters: number;
+  /** The quiet between two glitches, where the picture should fail more often than the others. */
+  quiet?: readonly [number, number];
 };
 
 /** All times in milliseconds. */
 export const GLITCH_TIMES = {
-  /** The quiet between two glitches: mostly a few seconds, now and then so long that it seems to be over. */
-  quiet: [900, 15000],
+  /** The quiet between two glitches: mostly a second or two, never so long that nobody would wait for the next one. */
+  quiet: [900, 5500],
   /**
    * Or the next one comes right after the last one, as when something does not work. Never sooner: three flashes within a
    * second are the limit.
@@ -76,9 +78,9 @@ export type GlitchPlan = { wait: number; looks: { duration: number; shapes: Glit
 /** Without a rhythm: each glitch draws its own quiet, length and size. */
 export const planGlitch = (random: Random, look: GlitchLook): GlitchPlan => {
   const isAgain = random() < CHANCE.again;
-  const [shortest, longest] = GLITCH_TIMES.quiet;
+  const [shortest, longest] = look.quiet ?? GLITCH_TIMES.quiet;
   // Raised to a power, long quiets get rare
-  const wait = isAgain ? between(random, GLITCH_TIMES.again) : shortest + random() ** 2.2 * (longest - shortest);
+  const wait = isAgain ? between(random, GLITCH_TIMES.again) : shortest + random() ** 1.6 * (longest - shortest);
   const clusters = Math.max(1, Math.round(look.clusters * between(random, SIZE)));
   const makeLook = (times: readonly [number, number]) => ({
     duration: between(random, times),
