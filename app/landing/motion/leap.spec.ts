@@ -25,15 +25,15 @@ describe('advanceLeap', () => {
   });
 
   it('hovers at the highest point by his own clock', () => {
-    expect(advanceLeap(1, 1, 4)).toBeCloseTo(1.25);
-    expect(advanceLeap(1.75, 1, 8)).toBeCloseTo(1.25);
+    expect(advanceLeap(1, 1, 1.225)).toBeCloseTo(1.25);
+    expect(advanceLeap(1.75, 1, 2.45)).toBeCloseTo(1.25);
     expect(play(0, 1, 3)).toBeGreaterThan(1);
   });
 
   it('goes to the highest point by the shorter way before it comes down', () => {
-    expect(advanceLeap(1.2, 0.5, 0.16)).toBeCloseTo(1.1);
+    expect(advanceLeap(1.2, 0.5, 0.06)).toBeCloseTo(1.1);
     expect(advanceLeap(1.05, 0.5, 1)).toBe(1);
-    expect(advanceLeap(1.8, 0.5, 0.16)).toBeCloseTo(1.9);
+    expect(advanceLeap(1.8, 0.5, 0.06)).toBeCloseTo(1.9);
     expect(advanceLeap(1.95, 0.5, 1)).toBe(1);
   });
 });
