@@ -3,7 +3,9 @@
  *
  *   pnpm media:landing                       everything, from the best source there is (films.mjs)
  *   pnpm media:landing launch                only the named films
- *   pnpm media:landing launch=<source>       one film from this folder of PNG frames, video or picture
+ *   pnpm media:landing launch=<source>       one film from this folder of PNG frames, video or picture; the choice is
+ *                                            kept in media/landing.json for the next runs
+ *   pnpm media:landing launch=auto           back to the best source of films.mjs
  *
  * Sources (outside the repository): $MOONBASE_LANDING_ASSETS, default ../landing-assets. Needs ffmpeg in the PATH.
  *
@@ -14,7 +16,7 @@ import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { cp, mkdir, mkdtemp, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { cpus, tmpdir } from 'node:os';
-import { basename, dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 
@@ -63,26 +65,27 @@ const inParallel = async (items, work) => {
 const pngsOf = async (folder) => (await readdir(folder)).filter((file) => file.endsWith('.png')).sort();
 
 /** Says what keeps a source from being used, or nothing. A render in progress has a gap or too few frames. */
-const problemOf = async (source, expected) => {
+const problemOf = async (source, last) => {
   const info = await statOf(source);
   if (!info) return 'is missing';
   if (!info.isDirectory()) return undefined;
 
   const numbers = (await pngsOf(source)).map((file) => Number(/(\d+)\.png$/.exec(file)?.[1]));
   if (numbers.length === 0) return 'has no PNG frames';
-  if (numbers.some((number, index) => number !== numbers[0] + index)) return 'has a gap in its frames';
-  if (expected && numbers.length !== expected) return `has ${numbers.length} frames instead of ${expected}`;
+  const step = numbers.length > 1 ? numbers[1] - numbers[0] : 1;
+  if (numbers.some((number, index) => number !== numbers[0] + index * step)) return 'has a gap in its frames';
+  if (last && numbers.at(-1) + step <= last) return `ends at frame ${numbers.at(-1)} of ${last}`;
   return undefined;
 };
 
 const pickSource = async (name, given) => {
   if (given) {
     const problem = await problemOf(resolve(given));
-    if (problem) throw new Error(`${name}: ${given} ${problem}.`);
-    return { source: resolve(given) };
+    if (problem) throw new Error(`${name}: ${given} ${problem}. ${name}=auto takes the best source of films.mjs.`);
+    return { source: resolve(given), chosen: relative(ASSETS, resolve(given)) };
   }
-  for (const { path, frames, still } of FILMS[name].sources) {
-    if (await problemOf(join(ASSETS, path), frames)) continue;
+  for (const { path, last, still } of FILMS[name].sources) {
+    if (await problemOf(join(ASSETS, path), last)) continue;
     return { source: join(ASSETS, path), picture: still && join(ASSETS, still) };
   }
   throw new Error(`${name}: no complete source in ${ASSETS}.`);
@@ -122,7 +125,7 @@ const removeBuilt = async (name) => {
 };
 
 const buildFilm = async (name, given) => {
-  const { source, picture } = await pickSource(name, given);
+  const { source, picture, chosen } = await pickSource(name, given);
   const temporary = await mkdtemp(join(tmpdir(), 'moonbase-film-'));
   try {
     const frames = await extract(source, temporary);
@@ -133,6 +136,14 @@ const buildFilm = async (name, given) => {
 
     const colors = await inParallel(frames, flatColorOf);
     const flat = Object.fromEntries(colors.flatMap((color, index) => (color ? [[index, color]] : [])));
+
+    const { loop, seams, still: stillShare } = FILMS[name];
+    const last = frames.length - 1;
+    if (last > 0) {
+      // Every second frame may leave out the one that is all white or all black
+      if (seams?.[0]) flat[0] = seams[0];
+      if (seams?.[1]) flat[last] = seams[1];
+    }
 
     await removeBuilt(name);
     const sizes = [];
@@ -154,7 +165,7 @@ const buildFilm = async (name, given) => {
       });
     }
 
-    const still = await sharp(picture ?? frames[Math.round(FILMS[name].still * (frames.length - 1))])
+    const still = await sharp(picture ?? frames[Math.round(stillShare * last)])
       .resize({ width: 1600, withoutEnlargement: true })
       .webp({ quality: 82 })
       .toBuffer();
@@ -163,10 +174,10 @@ const buildFilm = async (name, given) => {
 
     const weights = sizes.map(({ width, bytes }) => `${width}px ${(bytes / 1e6).toFixed(2)} MB`).join(', ');
     console.log(`${name}: ${frames.length} frames, ${weights}, from ${source}`);
-    const { loop } = FILMS[name];
     return {
+      ...(chosen && { chosen }),
       frames: frames.length,
-      loop: loop && loop[1] < frames.length ? loop : null,
+      loop: loop && last > 0 ? loop.map((share) => Math.round(share * last)) : null,
       still: stillFile,
       flat,
       sizes,
@@ -223,7 +234,11 @@ const manifest = { docking: await buildDocking(), films: { ...previous.films }, 
 
 for (const [name, given] of jobs) {
   if (name === 'studio') manifest.studio = await buildStudio();
-  else manifest.films[name] = await buildFilm(name, given);
+  else {
+    const { chosen } = previous.films?.[name] ?? {};
+    const source = given || (chosen && join(ASSETS, chosen));
+    manifest.films[name] = await buildFilm(name, source === 'auto' ? undefined : source);
+  }
 }
 
 await mkdir(dirname(MANIFEST), { recursive: true });

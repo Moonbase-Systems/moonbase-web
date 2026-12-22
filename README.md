@@ -64,9 +64,11 @@ same command:
 pnpm media:landing                       # everything
 pnpm media:landing commander docking     # only these films
 pnpm media:landing launch=<folder>       # one film from this folder of PNG frames, a video or a picture
+pnpm media:landing launch=auto           # back to the best source of films.mjs
 ```
 
-The length of a chapter follows from the number of frames and its tempo in `app/landing/constants/motion.ts`. The page
+A source may have any size and number of frames, also only every second one: the scroll that a chapter takes is set in
+`app/landing/constants/motion.ts` (`FILM_LENGTH`). A chosen source stays in `media/landing.json` for the next runs. The page
 plays the films by scroll only on a computer (`JOURNEY_QUERY` in the same file). Elsewhere it shows one still per film.
 
 ## Step panels

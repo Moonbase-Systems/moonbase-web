@@ -17,8 +17,8 @@
       "flat": { "123": "#ffffff" },
       "frames": 124,
       "loop": null,
-      "sizes": [{ "bytes": 2224031, "folder": "commander-1280.516f74938c", "height": 720, "width": 1280 }],
-      "still": "commander-still.523d437e6f.webp"
+      "sizes": [{ "bytes": 1029953, "folder": "commander-640.609c792aec", "height": 360, "width": 640 }],
+      "still": "commander-still.6215124b0d.webp"
     },
     "course": {
       "flat": {},
@@ -44,45 +44,29 @@
       },
       "frames": 162,
       "loop": null,
-      "sizes": [{ "bytes": 2536134, "folder": "docking-1280.09689c7ba0", "height": 720, "width": 1280 }],
-      "still": "docking-still.3b2fe98244.webp"
+      "sizes": [{ "bytes": 1164643, "folder": "docking-640.777ad5d7f2", "height": 360, "width": 640 }],
+      "still": "docking-still.d7df624857.webp"
     },
     "engine": {
       "flat": {},
       "frames": 95,
-      "loop": [24, 71],
+      "loop": [24, 70],
       "sizes": [{ "bytes": 675668, "folder": "engine-640.9ade0f769a", "height": 360, "width": 640 }],
       "still": "engine-still.f95da387cc.webp"
     },
     "finale": {
       "flat": {},
-      "frames": 1,
+      "frames": 84,
       "loop": null,
-      "sizes": [
-        { "bytes": 28050, "folder": "finale-1280.8ea332f3ce", "height": 720, "width": 1280 },
-        { "bytes": 52998, "folder": "finale-1920.c2bc52d78f", "height": 1080, "width": 1920 }
-      ],
+      "sizes": [{ "bytes": 787632, "folder": "finale-640.4573de0d96", "height": 360, "width": 640 }],
       "still": "finale-still.fd1712d8f5.webp"
     },
     "launch": {
-      "flat": {
-        "0": "#ffffff",
-        "1": "#ffffff",
-        "2": "#ffffff",
-        "3": "#ffffff",
-        "4": "#ffffff",
-        "5": "#ffffff",
-        "6": "#ffffff",
-        "88": "#000000",
-        "89": "#000000"
-      },
-      "frames": 90,
+      "flat": { "0": "#ffffff", "1": "#ffffff" },
+      "frames": 68,
       "loop": null,
-      "sizes": [
-        { "bytes": 1926456, "folder": "launch-1280.ae24ff59df", "height": 720, "width": 1280 },
-        { "bytes": 2997387, "folder": "launch-1920.dc0cb9ca82", "height": 1080, "width": 1920 }
-      ],
-      "still": "launch-still.3cb1642dc3.webp"
+      "sizes": [{ "bytes": 695782, "folder": "launch-640.3b73f60f85", "height": 360, "width": 640 }],
+      "still": "launch-still.ecb68191a6.webp"
     },
     "separation": {
       "flat": {},
