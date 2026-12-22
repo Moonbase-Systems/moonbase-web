@@ -1,5 +1,10 @@
 {
   "landing": {
+    "anomaly": {
+      "alt": "Astronauta unosi się w kosmosie i wyciąga ręce do kamery, a w wizjerze odbija się wybuch",
+      "reply": "Ale złapie dobre ujęcie.",
+      "title": "Realizator Cię nie uratuje."
+    },
     "bridge": {
       "alt": "Silnik rakiety z napisem BRIDGE",
       "details": {
@@ -327,10 +332,6 @@
       "lead": "Moonbase łączy edytor scen w przeglądarce, lokalny silnik nadawczy i sprzętowy pulpit realizatora.",
       "platform": "Windows x64",
       "title": "Studio transmisji, które startuje z przeglądarki."
-    },
-    "launch": {
-      "alt": "Rakieta Moonbase odrywa się od wyrzutni w kłębach dymu",
-      "title": "Jeden klawisz i jesteś na antenie."
     },
     "meta": {
       "description": "Moonbase łączy edytor scen w przeglądarce, lokalny silnik nadawczy i sprzętowy pulpit realizatora.",

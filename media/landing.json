@@ -1,5 +1,14 @@
 {
   "films": {
+    "anomaly": {
+      "cuts": [84, 180],
+      "flat": { "0": "#050004", "215": "#050004" },
+      "frames": 216,
+      "loop": [84, 179],
+      "sizes": [{ "bytes": 1119330, "folder": "anomaly-640.a0d136d298", "height": 360, "width": 640 }],
+      "span": [0, 1],
+      "still": "anomaly-still.0b358e5b32.webp"
+    },
     "astronaut": {
       "flat": {},
       "frames": 24,
@@ -20,32 +29,16 @@
       "span": [0, 1],
       "still": null
     },
-    "commander": {
-      "flat": { "123": "#ffffff" },
-      "frames": 124,
-      "loop": null,
-      "sizes": [
-        { "bytes": 1944318, "folder": "commander-1280.8abcc56115", "height": 720, "width": 1280 },
-        { "bytes": 2975474, "folder": "commander-1920.1205320a57", "height": 1080, "width": 1920 }
-      ],
-      "span": [0, 1],
-      "still": "commander-still.20bb7a4abd.webp"
-    },
     "engine": {
       "flat": {},
       "frames": 72,
       "loop": [24, 71],
-      "sizes": [{ "bytes": 453758, "folder": "engine-640.2c8df9cd7d", "height": 360, "width": 640 }],
+      "sizes": [
+        { "bytes": 926781, "folder": "engine-1280.314166eb7c", "height": 720, "width": 1280 },
+        { "bytes": 1574036, "folder": "engine-1920.e1a19e6067", "height": 1080, "width": 1920 }
+      ],
       "span": [0, 1],
-      "still": "engine-still.63b2558c41.webp"
-    },
-    "launch": {
-      "flat": { "0": "#ffffff", "1": "#ffffff" },
-      "frames": 64,
-      "loop": null,
-      "sizes": [{ "bytes": 563279, "folder": "launch-640.7bb9741ee0", "height": 360, "width": 640 }],
-      "span": [0, 1],
-      "still": "launch-still.59f92141e9.webp"
+      "still": "engine-still.84bc2af62c.webp"
     }
   },
   "models": {

@@ -1,4 +1,4 @@
-export type LandingFilmId = 'commander' | 'launch' | 'engine' | 'astronaut' | 'astronautHologram';
+export type LandingFilmId = 'anomaly' | 'engine' | 'astronaut' | 'astronautHologram';
 
 export type LandingFilmSize = { folder: string; width: number; height: number; bytes: number };
 
@@ -11,6 +11,8 @@ export type LandingFilm = {
   span: readonly [number, number];
   /** The first and the last frame of the part that repeats by itself. */
   loop: readonly [number, number] | null;
+  /** The first frames of the shots after the first one. A cut never borrows a picture from the other side. */
+  cuts?: readonly number[];
   still: string | null;
   /** Frames of one color, by index: the page draws them itself, so the seams between films are exact. */
   flat: Readonly<Record<string, string>>;

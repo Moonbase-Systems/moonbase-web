@@ -3,10 +3,10 @@
  * layers of the Studio interface.
  *
  *   pnpm media:landing                       everything, from the best source there is (films.mjs)
- *   pnpm media:landing launch models         only the named films or parts: studio, virtualStudio, models, pictures
- *   pnpm media:landing launch=<source>       one film from this folder of PNG frames, video or picture; the choice is
+ *   pnpm media:landing engine models         only the named films or parts: studio, virtualStudio, models, pictures
+ *   pnpm media:landing engine=<source>       one film from this folder of PNG frames, video or picture; the choice is
  *                                            kept in media/landing.json for the next runs
- *   pnpm media:landing launch=auto           back to the best source of films.mjs
+ *   pnpm media:landing engine=auto           back to the best source of films.mjs
  *
  * Sources (outside the repository): $MOONBASE_LANDING_ASSETS, default ../landing-assets. Needs ffmpeg in the PATH.
  *
@@ -32,13 +32,6 @@ const OUT = join(ROOT, '.media/landing');
 const MANIFEST = join(ROOT, 'media/landing.json');
 const WIDTHS = [1280, 1920];
 const QUALITY = 55;
-
-/** Colors in which one film hands over to the next. A flat frame close to one of them becomes exactly that color. */
-const SEAM_COLORS = [
-  [255, 255, 255],
-  [5, 0, 4],
-  [0, 0, 0],
-];
 
 const run = promisify(execFile);
 const ffmpeg = (...args) => run('ffmpeg', ['-v', 'error', '-y', ...args]);
@@ -69,9 +62,9 @@ const pngsOf = async (folder) => (await readdir(folder)).filter((file) => file.e
  * The frames of a folder that make a film, or nothing while the render is not ready. A render that has every second frame
  * and is now filling the gaps counts as the film of every second frame.
  */
-const completeGrid = (numbers, last) => {
+const completeGrid = (numbers, last, steps = [1, 2, 3, 4]) => {
   const there = new Set(numbers);
-  for (const step of [1, 2, 3, 4]) {
+  for (const step of steps) {
     const grid = Array.from({ length: Math.ceil(last / step) }, (_, index) => 1 + index * step);
     if (grid.every((number) => there.has(number))) return grid;
   }
@@ -90,7 +83,8 @@ const framesOf = async (name, source, { last, step = 1 }, temporary) => {
   }
   const files = await pngsOf(source);
   const byNumber = new Map(files.map((file) => [numberOf(file), join(source, file)]));
-  const grid = completeGrid(byNumber.keys(), last ? Math.ceil(last / step) : Math.max(0, ...byNumber.keys()));
+  const end = last ? Math.ceil(last / step) : Math.max(0, ...byNumber.keys());
+  const grid = completeGrid(byNumber.keys(), end, FILMS[name].whole ? [1] : undefined);
   if (!grid || grid.length === 0) return undefined;
   return grid.map((number) => ({ file: byNumber.get(number), number: 1 + (number - 1) * step }));
 };
@@ -140,15 +134,6 @@ const boxOfAlpha = async (masks, width, height) => {
   };
 };
 
-/** The color of a flat frame as `#rrggbb`: the page draws it by itself, so no codec can shift it at a seam. */
-const flatColorOf = async (frame) => {
-  const channels = (await sharp(frame).stats()).channels.slice(0, 3);
-  // Grain spreads single pixels, not the whole frame
-  if (channels.some(({ stdev }) => stdev > 1.4)) return undefined;
-  const color = SEAM_COLORS.find((seam) => seam.every((value, index) => Math.abs(value - channels[index].mean) <= 1.5));
-  return color && `#${color.map((value) => value.toString(16).padStart(2, '0')).join('')}`;
-};
-
 /** Writes a file under a name with its hash. */
 const writeHashed = async (name, extension, data) => {
   const file = `${name}.${hashOf([data])}.${extension}`;
@@ -188,10 +173,9 @@ const buildFilm = async (name, given) => {
     const widths = WIDTHS.filter((width) => width <= sourceWidth);
     if (sourceWidth < WIDTHS.at(-1) && !widths.includes(sourceWidth)) widths.push(sourceWidth);
 
-    const colors = box ? [] : await inParallel(frames, ({ file }) => flatColorOf(file));
-    const flat = Object.fromEntries(colors.flatMap((color, index) => (color ? [[index, color]] : [])));
+    // The page draws these frames by itself, so no codec can shift their color at a seam
+    const flat = {};
     const last = frames.length - 1;
-    // Every second frame may leave out the one that is all white
     if (film.seams?.[0]) flat[0] = film.seams[0];
     if (film.seams?.[1]) flat[last] = film.seams[1];
 
@@ -203,7 +187,7 @@ const buildFilm = async (name, given) => {
           ? undefined
           : (await pictureOf(index))
               .resize({ width: cut })
-              .avif({ quality: QUALITY, effort: 4, chromaSubsampling: box ? '4:4:4' : '4:2:0' })
+              .avif({ quality: film.quality ?? QUALITY, effort: 4, chromaSubsampling: box ? '4:4:4' : '4:2:0' })
               .toBuffer(),
       );
       const files = encoded.flatMap((data, index) => (data ? [{ data, index }] : []));
@@ -240,6 +224,7 @@ const buildFilm = async (name, given) => {
       frames: frames.length,
       span: [share(frames[0].number), share(frames[last].number)],
       loop: inLoop.length > 1 ? [inLoop[0], inLoop.at(-1)] : null,
+      ...(film.cuts && { cuts: film.cuts.map((cut) => frames.findIndex(({ number }) => number >= cut)) }),
       still: still ?? null,
       flat,
       ...(box && {

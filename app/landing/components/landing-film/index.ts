@@ -6,6 +6,8 @@ export interface LandingFilmProps {
   alt: string;
   /** A later film of the same section waits for this one: added to the distance, in heights of the window. */
   wait?: number;
+  /** How long the part that repeats by itself takes. */
+  loopSeconds?: number;
 }
 
 export interface LandingFilmEmits {

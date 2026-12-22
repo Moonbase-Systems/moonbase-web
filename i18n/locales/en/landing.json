@@ -1,5 +1,10 @@
 {
   "landing": {
+    "anomaly": {
+      "alt": "An astronaut drifts in space and reaches both hands towards the camera, with an explosion reflected in the visor",
+      "reply": "But it will get the shot.",
+      "title": "The director won’t save you."
+    },
     "bridge": {
       "alt": "A rocket engine marked BRIDGE",
       "details": {
@@ -327,10 +332,6 @@
       "lead": "Moonbase brings together a scene editor in the browser, a local broadcast engine and a hardware control desk.",
       "platform": "Windows x64",
       "title": "A streaming studio that starts in your browser."
-    },
-    "launch": {
-      "alt": "The Moonbase rocket lifts off the pad in clouds of smoke",
-      "title": "One key and you’re on air."
     },
     "meta": {
       "description": "Moonbase brings together a scene editor in the browser, a local broadcast engine and a hardware control desk.",

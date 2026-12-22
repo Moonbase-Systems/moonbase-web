@@ -9,34 +9,31 @@
  * itself. A source is a video, or a folder of PNG frames. `last` is the number of the last frame of the render; without
  * it a render in progress would look finished. When only every second, third or fourth frame is there, and those reach the
  * end, the film is made from them. `step` is for previews that hold every second frame but are numbered 1, 2, 3.
+ * `whole` is for a film with cuts, which would lose them that way: all of its frames or none.
  * Renders come from the folder with grain (8-bit) before the raw one. A source too small for the still picture names a
  * better one in its own `still`.
  *
- * `to` drops the end of a render that the page does not show. `loop` is the part that repeats by itself. `seams` are the
- * colors of the first and the last frame, where one film hands over to the next.
+ * `to` drops the end of a render that the page does not show. `loop` is the part that repeats by itself; it may stand in the
+ * middle. `cuts` are the first frames of the shots after the first one. `seams` are the colors of the first and the last
+ * frame, where the film hands over to the page or to another film.
+ * `quality` of the frames is 55 unless the film says otherwise: dark pictures look the same with less.
  *
  * `alpha` is a folder of silhouettes, white on black: they become the transparency of the film, and the film is cut to
  * the part of the picture where they ever are.
  */
 export const FILMS = {
-  commander: {
+  anomaly: {
     sources: [
-      { path: 'blender/commander/sekwencja-8bit', last: 124 },
-      { path: 'blender/commander/sekwencja', last: 124 },
-      { path: 'blender/commander/podglad/klatki', last: 124 },
+      { path: 'blender/anomalia/sekwencja-8bit', last: 216 },
+      { path: 'blender/anomalia/podglad-strona', last: 216 },
     ],
-    still: 1,
-    seams: [undefined, '#ffffff'],
-  },
-  launch: {
-    sources: [
-      { path: 'blender/start/sekwencja-8bit', last: 144 },
-      { path: 'blender/start/podglad/klatki', step: 2, last: 135, still: 'blender/start/rendery/C-wariant-B.png' },
-    ],
-    // Then the camera drives into the smoke and the picture goes out
-    to: 127,
-    still: 89,
-    seams: ['#ffffff', undefined],
+    whole: true,
+    // From the side until 84, before the camera until 180, then from the side again
+    cuts: [85, 181],
+    quality: 48,
+    loop: [85, 180],
+    still: 110,
+    seams: ['#050004', '#050004'],
   },
   engine: {
     sources: [
@@ -45,6 +42,7 @@ export const FILMS = {
     ],
     // Then the engine goes out
     to: 72,
+    quality: 48,
     still: 49,
     loop: [25, 72],
   },
