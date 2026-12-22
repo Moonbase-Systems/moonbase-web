@@ -14,7 +14,6 @@ import LandingBrackets from '../landing-brackets/LandingBrackets.vue';
 import { landingButtonVariants } from '../landing-button';
 import LandingCommanderModel from '../landing-commander-model/LandingCommanderModel.vue';
 import LandingContainer from '../landing-container/LandingContainer.vue';
-import LandingDetails from '../landing-details/LandingDetails.vue';
 import LandingLabel from '../landing-label/LandingLabel.vue';
 import LandingStars from '../landing-stars/LandingStars.vue';
 
@@ -23,7 +22,6 @@ const localePath = useLocalePath();
 
 const STARS = { seed: 4, count: 26, width: 1440, height: 860, avoid: besideColumn };
 const MODULES = ['core', 'strip', 'deck'] as const;
-const DETAILS = ['set', 'width', 'faders', 'screen', 'keys', 'ports'] as const;
 
 const levels = ref([...COMMANDER_LEVELS]);
 const desk = ref({ scene: COMMANDER_START_SCENE, switches: COMMANDER_SWITCHES.map(() => false) });
@@ -69,12 +67,6 @@ const readout = computed(() => {
   if (last.kind === 'scene') return t('landing.commander.onAir', { scene: scenes.value[last.index]! });
   return t(`landing.commander.switches.${COMMANDER_SWITCHES[last.index]!}.${last.on ? 'on' : 'off'}`);
 });
-const rows = computed(() =>
-  DETAILS.map((id) => ({
-    term: t(`landing.commander.details.${id}.term`),
-    value: t(`landing.commander.details.${id}.value`),
-  })),
-);
 </script>
 
 <template>
@@ -175,9 +167,6 @@ const rows = computed(() =>
             </label>
           </div>
         </div>
-      </div>
-      <div class="basis-full">
-        <LandingDetails :rows="rows" />
       </div>
     </LandingContainer>
   </section>

@@ -48,17 +48,20 @@ export const FILMS = {
   },
   astronaut: {
     sources: [
-      { path: 'hologramy/astronauta-skok/klatki/8', last: 72 },
+      { path: 'hologramy/astronauta-skok/klatki/8', last: 168 },
       {
         path: 'hologramy/astronauta-skok/praca/podglad/8',
         last: 72,
         still: 'hologramy/astronauta-skok/klatki/8/0072.png',
       },
     ],
+    // The highest point; from there he hovers
     still: 72,
+    loop: [73, 168],
   },
   astronautHologram: {
-    sources: [{ path: 'hologramy/astronauta-skok/klatki-hologram', last: 72 }],
+    sources: [{ path: 'hologramy/astronauta-skok/klatki-hologram', last: 168 }],
+    loop: [73, 168],
     alpha: 'hologramy/astronauta-skok/klatki-sylwetka',
   },
 };

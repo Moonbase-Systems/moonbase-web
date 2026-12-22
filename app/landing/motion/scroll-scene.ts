@@ -1,5 +1,5 @@
 /* A part of the page whose picture sticks to the window while the scroll moves its time. */
-import { snapAhead } from './snap';
+import { type ScrollStop, snapAhead } from './snap';
 
 export type ScrollSceneOptions = {
   /** The tall section. Its stage sticks by CSS, so nothing is pinned and the page keeps its height. */
@@ -10,9 +10,7 @@ export type ScrollSceneOptions = {
   /** Length of the scene in its own units. */
   length: number;
   /** Moments at which the scroll gently comes to rest. */
-  stops?: readonly number[];
-  /** How far before a stop it is already caught. */
-  reach?: number;
+  stops?: readonly ScrollStop[];
   onMove: (time: number) => void;
 };
 
@@ -23,7 +21,7 @@ const SETTLE = 150;
 
 export const createScrollScene = async (scene: ScrollSceneOptions): Promise<() => void> => {
   const { gsap, ScrollTrigger } = await import('./gsap');
-  const { trigger, start, end, length, stops, reach = 0.3, onMove } = scene;
+  const { trigger, start, end, length, stops, onMove } = scene;
   const clock = { time: 0 };
 
   const tween = gsap.to(clock, {
@@ -39,10 +37,11 @@ export const createScrollScene = async (scene: ScrollSceneOptions): Promise<() =
       ...(stops && {
         snap: {
           snapTo: (value: number, self?: { direction: number }) =>
-            snapAhead(value * length, self?.direction ?? 1, stops, reach) / length,
-          delay: 0.12,
-          duration: { min: 0.3, max: 0.7 },
-          ease: 'power2.inOut',
+            snapAhead(value * length, self?.direction ?? 1, stops) / length,
+          delay: 0.03,
+          duration: { min: 0.35, max: 0.9 },
+          // Goes on from the speed of the wheel instead of starting again
+          ease: 'power2.out',
           inertia: false,
           directional: false,
         },

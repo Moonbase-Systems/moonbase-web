@@ -4,8 +4,12 @@ import { mapRange } from '../utils/film.utils';
 export const ENGINE = {
   /** The camera has arrived and the film repeats from here on. */
   arrived: 0.92,
-  /** Heights of the window that the scene takes. */
   length: 1,
+  /** One turn of the wheel at either end carries the visitor through the whole flight. */
+  stops: [
+    { at: 0, up: 1 },
+    { at: 1, down: 1 },
+  ],
 } as const;
 
 /** The film first covers the window. In the end it is this much of its width, at the right edge, a little over it. */

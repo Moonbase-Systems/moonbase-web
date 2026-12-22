@@ -9,7 +9,7 @@ import { MOTION_QUERY } from '../../constants/motion';
 import { filmLoader } from '../../media/film-loader';
 import { createFilmPlayer, type FilmPlayer } from '../../media/film-player';
 import { glitchClipPath } from '../../motion/glitch';
-import { advanceLeap, type LeapGoal, leapGoal } from '../../motion/leap';
+import { advanceLeap, type LeapGoal, leapGoal, leapShare } from '../../motion/leap';
 import { pickSize, shareToFrame } from '../../utils/film.utils';
 import LandingBrackets from '../landing-brackets/LandingBrackets.vue';
 import LandingContainer from '../landing-container/LandingContainer.vue';
@@ -28,14 +28,15 @@ const canvas = useTemplateRef<HTMLCanvasElement>('canvas');
 const { isNear, isVisible } = usePresence(root);
 const canMove = useMediaQuery(MOTION_QUERY, { ssrWidth: 0 });
 
-/* He leaps by his own clock once the ground under him is in the window: before that nobody would see him leave it. */
+/* He leaps by his own clock once the ground under him is in the window: before that nobody would see him
+   leave it. Then he hovers for as long as somebody watches. */
 let goal: LeapGoal = 0;
 let leap = 0;
 const { pause, resume } = useRafFn(
   ({ delta }) => {
     leap = advanceLeap(leap, goal, Math.min(delta / 1000, LONGEST_STEP));
-    film.value?.seek(leap);
-    if (leap === goal) pause();
+    film.value?.seek(leapShare(leap));
+    if (leap === 0 && goal === 0) pause();
   },
   { immediate: false },
 );
@@ -46,8 +47,8 @@ useScrollScene(root, {
   length: 1,
   onMove: (seen) => {
     goal = leapGoal(goal, seen);
-    if (leap === goal) film.value?.seek(leap);
-    else resume();
+    film.value?.seek(leapShare(leap));
+    if (isVisible.value && (leap !== 0 || goal !== 0)) resume();
   },
   onEnd: () => {
     pause();
@@ -104,14 +105,20 @@ const stop = () => {
 const onFrame = (share: number) => {
   moment = share;
   isFilmShown.value = true;
-  player?.seek(shareToFrame(share, hologram.frames, hologram.span));
+  const frame = shareToFrame(share, hologram.frames, hologram.span);
+  const [loopStart] = hologram.loop ?? [Infinity];
+  player?.seek(frame, frame >= loopStart);
 };
 /* The still picture is another moment, so the hologram waits for the first frame of the film. */
 watch([isNear, isFilmShown, canMove], () => {
   if (isNear.value && isFilmShown.value && canMove.value) start();
   else if (!canMove.value) stop();
 });
-watch(isVisible, (visible) => player?.setActive(visible));
+watch(isVisible, (visible) => {
+  player?.setActive(visible);
+  if (!visible) pause();
+  else if (leap !== 0 || goal !== 0) resume();
+});
 onBeforeUnmount(stop);
 
 useGlitches(
@@ -136,6 +143,7 @@ useGlitches(
         ref="film"
         film="astronaut"
         :alt="props.alt"
+        :loop-seconds="0"
         @frame="onFrame"
       >
         <canvas

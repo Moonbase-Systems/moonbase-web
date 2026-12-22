@@ -5,7 +5,6 @@ import { advanceDirector, cameraOnAir, DIRECTOR_START, pickCamera } from '../../
 import { besideColumn } from '../../utils/stars.utils';
 import LandingBrackets from '../landing-brackets/LandingBrackets.vue';
 import LandingContainer from '../landing-container/LandingContainer.vue';
-import LandingDetails from '../landing-details/LandingDetails.vue';
 import LandingGlitch from '../landing-glitch/LandingGlitch.vue';
 import LandingPoints from '../landing-points/LandingPoints.vue';
 import LandingStars from '../landing-stars/LandingStars.vue';
@@ -15,7 +14,6 @@ const { t, locale } = useI18n();
 const STARS = { seed: 6, count: 30, width: 1440, height: 1100, avoid: besideColumn };
 const CAMERAS = ['camera1', 'camera2', 'camera3', 'camera4', 'camera5'] as const;
 const POINTS = ['why', 'bad', 'control'] as const;
-const DETAILS = ['signals', 'score', 'tempo', 'weights', 'plan', 'faces', 'stop', 'needs'] as const;
 
 const root = useTemplateRef<HTMLElement>('root');
 const state = ref(DIRECTOR_START);
@@ -70,12 +68,6 @@ const points = computed(() =>
   POINTS.map((id) => ({
     title: t(`landing.director.points.${id}.title`),
     text: t(`landing.director.points.${id}.text`),
-  })),
-);
-const rows = computed(() =>
-  DETAILS.map((id) => ({
-    term: t(`landing.director.details.${id}.term`),
-    value: t(`landing.director.details.${id}.value`),
   })),
 );
 </script>
@@ -197,7 +189,6 @@ const rows = computed(() =>
         </div>
       </div>
       <LandingPoints :points="points" />
-      <LandingDetails :rows="rows" />
     </LandingContainer>
   </section>
 </template>

@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { type SoundEffects, waveformPath } from '../../utils/waveform.utils';
 import LandingBrackets from '../landing-brackets/LandingBrackets.vue';
-import LandingDetails from '../landing-details/LandingDetails.vue';
 import LandingLabel from '../landing-label/LandingLabel.vue';
 import LandingSection from '../landing-section/LandingSection.vue';
 import LandingToggle from '../landing-toggle/LandingToggle.vue';
@@ -9,7 +8,6 @@ import LandingToggle from '../landing-toggle/LandingToggle.vue';
 const { t } = useI18n();
 
 const EFFECTS = ['gate', 'equalizer', 'compressor', 'limiter'] as const;
-const DETAILS = ['channel', 'equalizer', 'compressor', 'gate', 'limiter', 'sounds', 'microphone', 'match'] as const;
 const BEFORE = waveformPath([false, false, false, false]);
 
 const on = ref<boolean[]>([true, true, false, false]);
@@ -26,12 +24,6 @@ const description = computed(() => {
   const state = on.value[last.value] ? 'on' : 'off';
   return t(`landing.sound.effects.${EFFECTS[last.value]!}.${state}`);
 });
-const rows = computed(() =>
-  DETAILS.map((id) => ({
-    term: t(`landing.sound.details.${id}.term`),
-    value: t(`landing.sound.details.${id}.value`),
-  })),
-);
 </script>
 
 <template>
@@ -86,6 +78,5 @@ const rows = computed(() =>
         </div>
       </div>
     </div>
-    <LandingDetails :rows="rows" />
   </LandingSection>
 </template>

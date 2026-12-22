@@ -8,16 +8,22 @@ import {
   anomalyGoal,
   type AnomalyScroll,
   anomalyView,
+  type CutStage,
+  cutStage,
 } from '../../motion/anomaly-film';
-import LandingBrackets from '../landing-brackets/LandingBrackets.vue';
+import { glitchClipPath, type GlitchLook, makeGlitchShapes } from '../../motion/glitch';
 import LandingContainer from '../landing-container/LandingContainer.vue';
 import LandingFilm from '../landing-film/LandingFilm.vue';
+import LandingViewfinder from '../landing-viewfinder/LandingViewfinder.vue';
 import type { LandingAnomalyProps } from '.';
 
 const props = defineProps<LandingAnomalyProps>();
 
 /** The loop of the front view, in seconds. */
 const LEVITATION = 4;
+/** A change of the camera breaks the picture into the squares and triangles of the other glitches of this page. */
+const BREAK: GlitchLook = { area: [0, 0, 1, 1], aspect: 16 / 9, cell: 0.04, clusters: 60 };
+const BREAK_LIGHT: GlitchLook = { ...BREAK, clusters: 8 };
 /** A browser that was busy goes on from where it was instead of jumping. */
 const LONGEST_STEP = 0.1;
 
@@ -26,16 +32,41 @@ const film = useTemplateRef<InstanceType<typeof LandingFilm>>('film');
 const { isVisible } = usePresence(root);
 
 /* Until the scene moves, everything is there at once: the front view, the camera frame and both lines. */
-const look = ref<Omit<ReturnType<typeof anomalyView>, 'share'>>();
+type Look = Omit<ReturnType<typeof anomalyView>, 'share'>;
+const look = ref<Look>();
+const cut = ref<CutStage | null>(null);
+const pieces = shallowRef<{ dark: string; light: string }>();
 
 let scroll: AnomalyScroll | null = null;
 let place = 0;
 
+/** Seconds since the camera began to change. */
+let sinceCut = Infinity;
+
+const enterCut = (stage: CutStage | null) => {
+  if (stage === cut.value) return;
+  cut.value = stage;
+  // On the way out the page is already there under the new picture, and nothing may cover its texts
+  const isBroken = stage === 'breaks' || (stage === 'lands' && look.value?.isFront);
+  pieces.value = isBroken
+    ? {
+        dark: glitchClipPath(makeGlitchShapes(Math.random, BREAK)),
+        light: glitchClipPath(makeGlitchShapes(Math.random, BREAK_LIGHT)),
+      }
+    : undefined;
+};
+
 const show = () => {
   if (!scroll) return;
-  const { share, isFront, hasFrame, hasTitle, hasReply } = anomalyView(place, scroll);
+  const { share, ...next } = anomalyView(place, scroll, sinceCut);
+  const isPlaying = isVisible.value && look.value !== undefined;
+  if (!isPlaying) sinceCut = Infinity;
+  else if (look.value?.shot !== next.shot && cut.value !== 'breaks') sinceCut = 0;
+  enterCut(cutStage(sinceCut));
+  // The old picture stays until the screen is dark
+  if (cut.value === 'breaks') return;
   film.value?.seek(share);
-  look.value = { isFront, hasFrame, hasTitle, hasReply };
+  look.value = next;
 };
 
 /* What nobody sees is not played: the section is met in the state that belongs to its place on the page. */
@@ -46,7 +77,9 @@ const settle = () => {
 const { pause, resume } = useRafFn(
   ({ delta }) => {
     if (!scroll) return;
-    place = advanceAnomaly(place, scroll, Math.min(delta / 1000, LONGEST_STEP));
+    const seconds = Math.min(delta / 1000, LONGEST_STEP);
+    sinceCut += seconds;
+    place = advanceAnomaly(place, scroll, seconds);
     show();
   },
   { immediate: false },
@@ -65,8 +98,7 @@ useScrollScene(root, {
   start: ANOMALY.start,
   end: 'bottom top',
   length: ANOMALY.length,
-  stops: [ANOMALY.rest],
-  reach: 0.45,
+  stops: ANOMALY.stops,
   onMove: (time) => {
     const isFirst = scroll === null;
     if (!scroll) scroll = { time, direction: time > ANOMALY.rest ? -1 : 1 };
@@ -78,6 +110,8 @@ useScrollScene(root, {
   onEnd: () => {
     scroll = null;
     look.value = undefined;
+    sinceCut = Infinity;
+    enterCut(null);
   },
 });
 </script>
@@ -90,9 +124,12 @@ useScrollScene(root, {
     :class="{
       'anomaly-moving': look,
       'anomaly-front': look?.isFront,
+      'anomaly-over': look && !look.isFront,
+      'anomaly-idle': look?.isIdle,
       'anomaly-framed': look?.hasFrame,
       'anomaly-titled': look?.hasTitle,
       'anomaly-replied': look?.hasReply,
+      'anomaly-dark': cut === 'dark',
     }"
   >
     <div class="anomaly-stage relative overflow-hidden">
@@ -103,7 +140,10 @@ useScrollScene(root, {
           <span class="anomaly-reply block text-balance">{{ props.reply }}</span>
         </h2>
       </LandingContainer>
-      <div class="anomaly-picture">
+      <div
+        class="anomaly-picture"
+        :class="look && `anomaly-shot-${look.shot}`"
+      >
         <LandingFilm
           ref="film"
           film="anomaly"
@@ -111,12 +151,21 @@ useScrollScene(root, {
           :loop-seconds="LEVITATION"
         />
       </div>
-      <div
-        class="anomaly-frame inset-xx-lg pointer-events-none absolute hidden lg:block"
-        aria-hidden="true"
-      >
-        <LandingBrackets size="large" />
-      </div>
+      <template v-if="pieces">
+        <div
+          class="bg-surface pointer-events-none absolute inset-0"
+          :style="{ clipPath: pieces.dark }"
+        />
+        <div
+          class="bg-accent pointer-events-none absolute inset-0 opacity-60"
+          :style="{ clipPath: pieces.light }"
+        />
+      </template>
+      <LandingViewfinder
+        class="anomaly-frame inset-xx-lg hidden lg:block"
+        :camera="!look || look.isFront ? 2 : 1"
+        :is-filming="isVisible && (look?.hasFrame ?? false)"
+      />
     </div>
   </section>
 </template>
@@ -162,14 +211,35 @@ useScrollScene(root, {
 
 /* The same condition as MOTION_QUERY. */
 @media (width >= 1024px) and (height >= 600px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  /* Its first and its last 90% of a window lie over the sections next to it: they scroll while the film stands */
   .anomaly {
-    height: 300svh;
+    z-index: 20;
+    height: 295svh;
+    margin-block: -90svh;
+    border-top: 0;
+    pointer-events: none;
   }
 
   .anomaly-stage {
     position: sticky;
     top: 0;
     height: 100svh;
+    pointer-events: auto;
+  }
+
+  /* The dark of the film gives way to the page below: he falls out of one section and into the next one */
+  .anomaly-over {
+    mix-blend-mode: lighten;
+  }
+
+  .anomaly-over .anomaly-stage {
+    pointer-events: none;
+  }
+
+  /* Until the film can move, and before and after it, the page is as if it were not there */
+  .anomaly-idle .anomaly-stage,
+  .anomaly:not(.anomaly-moving) .anomaly-stage {
+    visibility: hidden;
   }
 
   /* The still picture is the front view: before the fall and after it there is nothing to see */
@@ -183,30 +253,41 @@ useScrollScene(root, {
     transition: opacity 0.16s linear;
   }
 
-  .anomaly-titled .anomaly-title {
+  .anomaly-titled .anomaly-title,
+  .anomaly-replied .anomaly-reply {
     opacity: 1;
     transition: opacity 0.5s ease-out;
   }
 
-  /* With the cut, not after it; on the way back both lines come with it */
-  .anomaly-replied .anomaly-title,
-  .anomaly-replied .anomaly-reply {
-    opacity: 1;
-    transition: none;
+  /* The new camera comes in with a push: no other picture of this page moves like that */
+  .anomaly-shot-front :deep(canvas) {
+    animation: anomaly-push 1.1s cubic-bezier(0.1, 0.8, 0.2, 1) 0.14s backwards;
   }
 
-  .anomaly-frame :deep(span) {
+  .anomaly-shot-exit :deep(canvas) {
+    animation: anomaly-push 0.7s cubic-bezier(0.1, 0.8, 0.2, 1) 0.14s backwards;
+  }
+
+  .anomaly-dark .anomaly-picture {
+    visibility: hidden;
+  }
+
+  .anomaly-frame {
     transition:
-      width 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
-      height 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
-      opacity 0.12s linear;
+      opacity 0.2s linear,
+      transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 
-  .anomaly-moving:not(.anomaly-framed) .anomaly-frame :deep(span) {
-    width: 0;
-    height: 0;
+  .anomaly-moving:not(.anomaly-framed) .anomaly-frame {
     opacity: 0;
-    transition-duration: 0.16s;
+    transform: scale(1.06);
+    transition-duration: 0.12s;
+  }
+}
+
+@keyframes anomaly-push {
+  from {
+    transform: scale(1.22);
   }
 }
 </style>
