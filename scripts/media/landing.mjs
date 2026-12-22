@@ -329,9 +329,10 @@ const drawRocket = async (lines, view) => {
 };
 
 const buildModels = async () => {
-  const { rocket, engine } = MODELS;
+  const { rocket, engine, car } = MODELS;
   const rocketLines = await readLines(rocket.lines);
   const engineLines = await readLines(engine.lines);
+  const carLines = await readLines(car.lines);
   const { frames, aspect, near, far } = JSON.parse(await readFile(join(ASSETS, engine.camera), 'utf8'));
   const { position, quaternion, fov, object } = frames[engine.frame - 1];
 
@@ -353,8 +354,12 @@ const buildModels = async () => {
       camera: { position, quaternion, fov, aspect, near, far },
       object,
     },
+    car: {
+      lines: { file: await writeHashed('car-lines', 'bin', carLines.data), ...carLines.notes },
+      textured: await writeHashed('car', 'glb', await readFile(join(ASSETS, car.textured))),
+    },
   };
-  console.log('models: rocket, engine');
+  console.log('models: rocket, engine, car');
   return manifest;
 };
 

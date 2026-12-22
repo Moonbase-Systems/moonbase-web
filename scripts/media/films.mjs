@@ -88,6 +88,11 @@ export const MODELS = {
     /** The camera and the engine stand still in the loop, so one frame of it is enough. */
     frame: 25,
   },
+  /** In meters, the front towards -Z. The lines lie on the same edges. */
+  car: {
+    lines: 'smaczki/auto/auto-linie.json',
+    textured: 'smaczki/auto/auto.glb',
+  },
 };
 
 /** Pictures made of layers of one size, each moved by `at` pixels. */

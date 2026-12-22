@@ -54,6 +54,9 @@ export type LandingEngineMedia = {
   object: readonly number[];
 };
 
+/** In meters, the front towards -Z. */
+export type LandingCarMedia = { lines: LandingLines; textured: string };
+
 export type LandingPicture = { file: string; width: number; height: number };
 
 export type StudioLayerId =

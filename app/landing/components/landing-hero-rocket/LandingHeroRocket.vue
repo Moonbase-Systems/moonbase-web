@@ -2,20 +2,14 @@
 import { useGlitches } from '../../composables/useGlitches';
 import { useModel } from '../../composables/useModel';
 import { LANDING_MODELS, landingMediaUrl } from '../../constants/media';
-import { MOTION_QUERY } from '../../constants/motion';
+import { MOTION_QUERY, ROCKET_OVERSCAN } from '../../constants/motion';
+import { whenIdle } from '../../utils/idle.utils';
 import type { LandingHeroRocketProps } from '.';
 
 const props = defineProps<LandingHeroRocketProps>();
 
 const host = useTemplateRef<HTMLElement>('host');
 const hasModel = ref(false);
-
-/* The page comes first: the rocket waits until the browser has nothing else to do. */
-const whenIdle = () =>
-  new Promise<void>((resolve) => {
-    if ('requestIdleCallback' in window) window.requestIdleCallback(() => resolve(), { timeout: 2500 });
-    else setTimeout(resolve, 400);
-  });
 
 const { scene, isReady, isVisible } = useModel(host, {
   query: MOTION_QUERY,
@@ -40,16 +34,13 @@ watch(isReady, async (ready) => {
 useGlitches(
   () => hasModel.value && isVisible.value,
   // The rocket lies across its box from the lower left to the upper right
-  { area: [0.2, 0.04, 0.78, 0.96], aspect: 1, cell: 0.034, clusters: 9 },
+  { area: [0.29, 0.17, 0.71, 0.83], aspect: 1, cell: 0.034 / ROCKET_OVERSCAN, clusters: 9 },
   (shapes) => scene.value?.glitch(shapes),
 );
 </script>
 
 <template>
-  <div
-    ref="host"
-    class="relative size-full"
-  >
+  <div class="relative size-full">
     <img
       :src="landingMediaUrl(LANDING_MODELS.rocket.still)"
       :alt="props.alt"
@@ -59,6 +50,11 @@ useGlitches(
       fetchpriority="high"
       class="size-full object-contain"
       :class="isReady ? 'opacity-0' : ''"
+    />
+    <!-- Larger than the picture, so that the rocket can fly out of it. -->
+    <div
+      ref="host"
+      class="pointer-events-none absolute -inset-[20%]"
     />
   </div>
 </template>

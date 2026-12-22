@@ -48,13 +48,15 @@ export const createGlitchMask = () => {
   };
 };
 
-const cut = (material: Material, func: typeof EqualStencilFunc | typeof NotEqualStencilFunc) => {
+const cut = (material: Material, func: typeof EqualStencilFunc | typeof NotEqualStencilFunc, value = INSIDE) => {
   material.stencilWrite = true;
   material.stencilWriteMask = 0;
-  material.stencilRef = INSIDE;
+  material.stencilRef = value;
   material.stencilFunc = func;
 };
 
 /** Draws a material only inside of the shapes, or only outside. */
 export const showInside = (material: Material): void => cut(material, EqualStencilFunc);
 export const showOutside = (material: Material): void => cut(material, NotEqualStencilFunc);
+/** Draws a material only where a stencil of several values holds this one. */
+export const showWhere = (material: Material, value: number): void => cut(material, EqualStencilFunc, value);

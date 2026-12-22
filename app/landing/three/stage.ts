@@ -17,12 +17,22 @@ export type StageOptions = {
 type StageSetup = StageOptions & {
   /** The hologram and the textured model are cut out of each other. */
   stencil?: boolean;
+  /** A picture as large as the window needs fewer pixels. */
+  maxPixelRatio?: number;
   /** Draws one frame, `seconds` on the clock of the page. Returns whether the next one is needed right away. */
   draw: (renderer: WebGLRenderer, seconds: number) => boolean;
   onResize?: (width: number, height: number) => void;
 };
 
-export const createStage = ({ canvas, stencil = false, draw, onResize, onLost, onReady }: StageSetup) => {
+export const createStage = ({
+  canvas,
+  stencil = false,
+  maxPixelRatio = MAX_PIXEL_RATIO,
+  draw,
+  onResize,
+  onLost,
+  onReady,
+}: StageSetup) => {
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, stencil });
   renderer.setClearColor(0x000000, 0);
 
@@ -49,7 +59,7 @@ export const createStage = ({ canvas, stencil = false, draw, onResize, onLost, o
   const resize = () => {
     const { clientWidth: width, clientHeight: height } = canvas;
     if (width === 0 || height === 0) return;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, maxPixelRatio));
     renderer.setSize(width, height, false);
     onResize?.(width, height);
     // A new size empties the canvas, so waiting for the next frame would show a gap

@@ -18,8 +18,9 @@ const STEPS = ['scenes', 'sound', 'quality', 'broadcast'] as const;
   >
     <template #background>
       <LandingStars :field="STARS" />
+      <!-- Only where nothing moves: elsewhere LandingSky has a satellite that flies. -->
       <img
-        class="landing-drift pointer-events-none absolute right-[calc(50%-64rem)] top-[0.8rem] hidden w-[30rem] lg:block"
+        class="landing-sky-still pointer-events-none absolute right-[calc(50%-64rem)] top-[0.8rem] hidden w-[30rem] lg:block"
         src="/landing/satellite.webp"
         width="600"
         height="600"

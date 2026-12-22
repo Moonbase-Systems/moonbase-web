@@ -49,6 +49,24 @@
     }
   },
   "models": {
+    "car": {
+      "lines": {
+        "file": "car-lines.7859c26dab.bin",
+        "groups": [
+          { "count": 439, "id": "nadwozie", "start": 0 },
+          { "count": 116, "id": "nadkola", "start": 439 },
+          { "count": 148, "id": "kabina", "start": 555 },
+          { "count": 214, "id": "wnetrze", "start": 703 },
+          { "count": 148, "id": "szczeliny", "start": 917 },
+          { "count": 272, "id": "swiatla", "start": 1065 },
+          { "count": 880, "id": "kola", "start": 1337 }
+        ],
+        "offset": [0, 0, 0.000932],
+        "scale": 0.00005919205082649969,
+        "segments": 2217
+      },
+      "textured": "car.56fdef8bef.glb"
+    },
     "engine": {
       "camera": {
         "aspect": 1.77777778,

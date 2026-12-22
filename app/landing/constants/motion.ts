@@ -10,3 +10,9 @@ export const MODEL_QUERY = '(min-width: 1024px)';
 
 /** How long the part of a film that repeats by itself takes, in seconds. */
 export const LOOP_SECONDS = 2;
+
+/**
+ * The canvas of the rocket is this many times larger than its box, so that the rocket can fly out of it. The box in
+ * LandingHeroRocket.vue reaches 20% beyond every side.
+ */
+export const ROCKET_OVERSCAN = 1.4;
