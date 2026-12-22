@@ -2,6 +2,7 @@
 import { usePageMeta } from '~/composables/usePageMeta';
 
 import LandingAnomaly from '../landing/components/landing-anomaly/LandingAnomaly.vue';
+import LandingGlints from '../landing/components/landing-glints/LandingGlints.vue';
 import LandingRail from '../landing/components/landing-rail/LandingRail.vue';
 import LandingBridge from '../landing/components/landing-sections/LandingBridge.vue';
 import LandingCommander from '../landing/components/landing-sections/LandingCommander.vue';
@@ -38,6 +39,7 @@ useHead({ titleTemplate: (title) => title ?? 'Moonbase' });
 
 <template>
   <div>
+    <LandingGlints />
     <LandingSky />
     <LandingHero />
     <LandingAnomaly
