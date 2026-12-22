@@ -9,6 +9,7 @@ import { MOTION_QUERY } from '../../constants/motion';
 import { filmLoader } from '../../media/film-loader';
 import { createFilmPlayer, type FilmPlayer } from '../../media/film-player';
 import { glitchClipPath } from '../../motion/glitch';
+import { advanceLeap, type LeapGoal, leapGoal } from '../../motion/leap';
 import { pickSize, shareToFrame } from '../../utils/film.utils';
 import LandingBrackets from '../landing-brackets/LandingBrackets.vue';
 import LandingContainer from '../landing-container/LandingContainer.vue';
@@ -17,6 +18,9 @@ import type { LandingAstronautProps } from '.';
 
 const props = defineProps<LandingAstronautProps>();
 
+/** A browser that was busy goes on from where it was instead of jumping. */
+const LONGEST_STEP = 0.1;
+
 const root = useTemplateRef<HTMLElement>('root');
 const film = useTemplateRef<InstanceType<typeof LandingFilm>>('film');
 const picture = useTemplateRef<HTMLElement>('picture');
@@ -24,16 +28,32 @@ const canvas = useTemplateRef<HTMLCanvasElement>('canvas');
 const { isNear, isVisible } = usePresence(root);
 const canMove = useMediaQuery(MOTION_QUERY, { ssrWidth: 0 });
 
-/* From the first line of the section at the bottom of the window to its last one. */
+/* He leaps by his own clock once the ground under him is in the window: before that nobody would see him leave it. */
+let goal: LeapGoal = 0;
+let leap = 0;
+const { pause, resume } = useRafFn(
+  ({ delta }) => {
+    leap = advanceLeap(leap, goal, Math.min(delta / 1000, LONGEST_STEP));
+    film.value?.seek(leap);
+    if (leap === goal) pause();
+  },
+  { immediate: false },
+);
+
 useScrollScene(root, {
   start: 'top bottom',
   end: 'bottom bottom',
   length: 1,
-  onMove: (time) => {
-    film.value?.seek(time);
-    picture.value?.style.setProperty('--pan', String(time));
+  onMove: (seen) => {
+    goal = leapGoal(goal, seen);
+    if (leap === goal) film.value?.seek(leap);
+    else resume();
   },
-  onEnd: () => picture.value?.removeAttribute('style'),
+  onEnd: () => {
+    pause();
+    goal = 0;
+    leap = 0;
+  },
 });
 
 /*
@@ -146,8 +166,6 @@ useGlitches(
 }
 
 .astronaut-picture {
-  /* From the first to the last moment the picture moves up a little: 0 to 1 */
-  --pan: 0.6;
   --width: max(100cqw, calc(clamp(56rem, 37vw, 72rem) * 16 / 9));
 
   position: absolute;
@@ -155,7 +173,7 @@ useGlitches(
   left: 50%;
   width: var(--width);
 
-  /* What stands over the section below: the picture is as high as 9/16 of its width */
-  transform: translate(-50%, calc((clamp(56rem, 37vw, 72rem) - var(--width) * 9 / 16) * (0.12 + var(--pan) * 0.4)));
+  /* The film is made for this strip of the picture, which is as high as 9/16 of its width */
+  transform: translate(-50%, calc((clamp(56rem, 37vw, 72rem) - var(--width) * 9 / 16) * 0.52));
 }
 </style>

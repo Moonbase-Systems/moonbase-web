@@ -48,14 +48,18 @@ export const FILMS = {
   },
   astronaut: {
     sources: [
-      { path: 'hologramy/astronauta/klatki/8', last: 72 },
-      { path: 'hologramy/astronauta/praca/podglad/8', last: 72, still: 'blender/kosmos/kadry/astronauta.png' },
+      { path: 'hologramy/astronauta-skok/klatki/8', last: 72 },
+      {
+        path: 'hologramy/astronauta-skok/praca/podglad/8',
+        last: 72,
+        still: 'hologramy/astronauta-skok/klatki/8/0072.png',
+      },
     ],
     still: 72,
   },
   astronautHologram: {
-    sources: [{ path: 'hologramy/astronauta/klatki-hologram', last: 72 }],
-    alpha: 'hologramy/astronauta/klatki-sylwetka',
+    sources: [{ path: 'hologramy/astronauta-skok/klatki-hologram', last: 72 }],
+    alpha: 'hologramy/astronauta-skok/klatki-sylwetka',
   },
 };
 
