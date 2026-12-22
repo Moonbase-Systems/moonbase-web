@@ -27,7 +27,9 @@ const primaryIndex = computed(() => primaryAssetIndex(props.release.assets, plat
       >
         {{ t('landing.bridge.download.label') }}
       </LandingLabel>
-      <LandingLabel>{{ t('landing.bridge.download.version', { version: props.release.tag }) }}</LandingLabel>
+      <LandingLabel v-if="props.release.isLatest">{{
+        t('landing.bridge.download.version', { version: props.release.tag })
+      }}</LandingLabel>
     </div>
     <div class="lg:gap-md hidden lg:flex lg:flex-wrap">
       <LandingButton

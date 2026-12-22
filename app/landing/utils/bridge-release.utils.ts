@@ -59,7 +59,13 @@ export const parseBridgeRelease = (payload: unknown): BridgeRelease | null => {
     .filter((asset) => asset !== null)
     .sort(compareAssets);
   if (!assets.length) return null;
-  return { version, tag, url: repositoryUrl(payload.html_url) ?? `${BRIDGE_RELEASES_URL}/tag/${tag}`, assets };
+  return {
+    isLatest: true,
+    version,
+    tag,
+    url: repositoryUrl(payload.html_url) ?? `${BRIDGE_RELEASES_URL}/tag/${tag}`,
+    assets,
+  };
 };
 
 /** The latest release, or `current` on any failure: no network, rate limit, timeout or an unexpected answer. */

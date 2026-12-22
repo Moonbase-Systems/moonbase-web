@@ -9,8 +9,9 @@ const TAG = `v${VERSION}`;
 const INSTALLER = `moonbase-bridge-${VERSION}-windows-x64-setup.exe`;
 const ARCHIVE = `moonbase-bridge-${VERSION}-windows-x64.zip`;
 
-/* Shown when the GitHub API does not answer, at build time and in the browser. */
+/* Used when the GitHub API does not answer, at build time and in the browser: its files are there, its number is hidden. */
 export const BRIDGE_RELEASE_FALLBACK: BridgeRelease = {
+  isLatest: false,
   version: VERSION,
   tag: TAG,
   url: `${BRIDGE_RELEASES_URL}/tag/${TAG}`,

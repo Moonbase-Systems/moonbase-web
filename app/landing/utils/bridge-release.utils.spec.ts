@@ -39,7 +39,7 @@ const summary = (payload: unknown) =>
 
 describe('parseBridgeRelease', () => {
   it('reads v0.1.0, which has only the zip', () => {
-    expect(parseBridgeRelease(V010)).toMatchObject({ version: '0.1.0', tag: 'v0.1.0' });
+    expect(parseBridgeRelease(V010)).toMatchObject({ isLatest: true, version: '0.1.0', tag: 'v0.1.0' });
     expect(summary(V010)).toEqual(['windows-x64-archive']);
   });
 
@@ -48,8 +48,8 @@ describe('parseBridgeRelease', () => {
     expect(summary(V011)).toEqual(['windows-x64-installer', 'windows-x64-archive']);
   });
 
-  it('reads v0.3.0 into the same value as the fallback', () => {
-    expect(parseBridgeRelease(V030)).toEqual(BRIDGE_RELEASE_FALLBACK);
+  it('reads v0.3.0 into the same files as the fallback', () => {
+    expect(parseBridgeRelease(V030)).toEqual({ ...BRIDGE_RELEASE_FALLBACK, isLatest: true });
   });
 
   it('picks up new systems and orders them, installers first', () => {

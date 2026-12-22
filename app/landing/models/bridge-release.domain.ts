@@ -11,6 +11,8 @@ export type BridgeAsset = {
 };
 
 export type BridgeRelease = {
+  /** From GitHub. Otherwise it is the release written into the code, whose number may be out of date. */
+  isLatest: boolean;
   version: string;
   tag: string;
   url: string;
