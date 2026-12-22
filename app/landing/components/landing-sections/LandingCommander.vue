@@ -82,8 +82,9 @@ const rows = computed(() =>
     aria-labelledby="commander-title"
   >
     <LandingStars :field="STARS" />
+    <!-- Only where nothing moves: elsewhere LandingSky has an asteroid that flies. -->
     <img
-      class="landing-orbit pointer-events-none absolute left-[calc(50%+33rem)] top-[-11.8rem] z-10 hidden w-[23rem] lg:block"
+      class="landing-sky-still pointer-events-none absolute left-[calc(50%+33rem)] top-[-11.8rem] z-10 hidden w-[23rem] lg:block"
       src="/landing/asteroid.webp"
       width="460"
       height="460"

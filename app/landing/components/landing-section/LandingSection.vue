@@ -12,7 +12,8 @@ const props = withDefaults(defineProps<LandingSectionProps>(), { lead: undefined
     :aria-labelledby="`${props.id}-title`"
   >
     <slot name="background" />
-    <LandingContainer class="relative flex flex-col gap-landing-gap py-landing-deep lg:py-landing-block">
+    <!-- Above the things that fly over the page (LandingSky). -->
+    <LandingContainer class="relative z-10 flex flex-col gap-landing-gap py-landing-deep lg:py-landing-block">
       <div
         class="gap-xx-lg flex flex-col"
         :class="LANDING_HEADING_WIDTHS[props.width]"

@@ -18,6 +18,11 @@
   outline-offset: 2px;
 }
 
+/* Still pictures give way to the ones that fly; see LandingSky.vue. */
+[data-landing-page]:has([data-sky-ready]) .landing-sky-still {
+  visibility: hidden;
+}
+
 /* The shots of the director fly in and out; see LandingDirector.vue. */
 .landing-shot {
   transition:
@@ -34,14 +39,6 @@
 @media (prefers-reduced-motion: no-preference) {
   .landing-star {
     animation: landing-twinkle 7s ease-in-out infinite;
-  }
-
-  .landing-drift {
-    animation: landing-drift 24s ease-in-out infinite;
-  }
-
-  .landing-orbit {
-    animation: landing-orbit 30s ease-in-out infinite;
   }
 
   .landing-beam {
@@ -67,28 +64,6 @@
 
   50% {
     opacity: 1;
-  }
-}
-
-@keyframes landing-drift {
-  0%,
-  100% {
-    transform: translate(0, 0) rotate(-3deg);
-  }
-
-  50% {
-    transform: translate(-26px, 16px) rotate(4deg);
-  }
-}
-
-@keyframes landing-orbit {
-  0%,
-  100% {
-    transform: translate(18px, -8px) rotate(-6deg);
-  }
-
-  50% {
-    transform: translate(-30px, 14px) rotate(10deg);
   }
 }
 

@@ -16,6 +16,7 @@ import LandingSound from '../landing/components/landing-sections/LandingSound.vu
 import LandingStudio from '../landing/components/landing-sections/LandingStudio.vue';
 import LandingSystem from '../landing/components/landing-sections/LandingSystem.vue';
 import LandingVirtualStudio from '../landing/components/landing-sections/LandingVirtualStudio.vue';
+import LandingSky from '../landing/components/landing-sky/LandingSky.vue';
 
 const { t } = useI18n();
 
@@ -36,6 +37,7 @@ useHead({ titleTemplate: (title) => title ?? 'Moonbase' });
 
 <template>
   <div>
+    <LandingSky />
     <LandingHero />
     <LandingLaunch :alt="t('landing.launch.alt')">
       <h2 class="text-on-surface max-w-[42rem] text-balance text-landing-heading">{{ t('landing.launch.title') }}</h2>
