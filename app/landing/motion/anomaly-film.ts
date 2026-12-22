@@ -6,8 +6,8 @@ import { mapRange } from '../utils/film.utils';
 
 /**
  * Times in heights of the window: 0 is the first section just before it leaves. The film lies between two sections and
- * reaches 0.3 of a window over the first and 0.18 over the next: the anomaly opens at the lower edge of the first one, and he disappears at the upper
- * edge of the next one. The heights are the ones in the styles of LandingAnomaly.vue.
+ * reaches 0.3 of a window over the first and 0.18 over the next: the anomaly opens at the lower edge of the first one,
+ * and he disappears at the upper edge of the next one. The heights are the ones in the styles of LandingAnomaly.vue.
  */
 export const ANOMALY = {
   start: 'top 70%',
@@ -102,9 +102,11 @@ export const advanceAnomaly = (place: number, scroll: AnomalyScroll, seconds: nu
   if (place === FRONT) return FRONT + direction;
 
   const mustPass = (place - FRONT) * (goal - FRONT) < 0;
-  // A visitor who scrolls on past the stop still meets the front view: the rest of the fall gets shorter
+  // A visitor who already waits for the front view gets it sooner, and one who scrolls on past it sooner still
   const forward =
-    SPEED.forward * (place < FRONT ? mapRange(scroll.time, [ANOMALY.rest + 0.02, ANOMALY.closes], [1, 5]) : 1);
+    SPEED.forward *
+    (place < FRONT ? mapRange(scroll.time, [ANOMALY.alone, ANOMALY.rest], [1, 1.6]) : 1) *
+    (place < FRONT ? mapRange(scroll.time, [ANOMALY.rest + 0.02, ANOMALY.closes], [1, 5]) : 1);
   const speed = mustPass ? SPEED.hurry : direction > 0 ? forward : SPEED.back;
   const next = place + direction * speed * seconds;
   if (mustPass && (next - FRONT) * direction >= 0) return FRONT + direction;
@@ -117,6 +119,8 @@ export const advanceAnomaly = (place: number, scroll: AnomalyScroll, seconds: nu
 
 /** The second line answers the first one, so it waits until the new picture has been seen. In seconds since the cut. */
 export const REPLY = 1.2;
+/** Then the second line stands there too, and the visitor may go on. */
+export const SEEN = 1.5;
 
 /** What is on the screen at a place of the scene, `sinceCut` seconds after the camera has changed. */
 export const anomalyView = (place: number, { time, direction }: AnomalyScroll, sinceCut = Infinity) => {
