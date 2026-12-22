@@ -33,7 +33,8 @@ const rows = computed(() =>
     class="border-line border-t"
     aria-labelledby="studio-title"
   >
-    <LandingContainer class="flex flex-col gap-landing-gap py-landing-deep lg:py-landing-block">
+    <!-- Above the things that fly over the page (LandingSky). -->
+    <LandingContainer class="relative z-10 flex flex-col gap-landing-gap py-landing-deep lg:py-landing-block">
       <div class="gap-y-xx-lg flex flex-wrap items-end justify-between gap-x-landing-wide">
         <h2
           id="studio-title"

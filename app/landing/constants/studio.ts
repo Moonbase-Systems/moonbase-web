@@ -41,7 +41,8 @@ export const EDITOR_STAGE: StudioStage<StudioLayerId> = {
     podstawa: [0, 0, -420],
     kadr: [0, 0, 0],
     napis: [0, 0, 120],
-    zaznaczenie: [0, 0, 240],
+    // Close to its caption: from a side a gap in depth would push the frame over the last letters
+    zaznaczenie: [0, 0, 128],
     opis: [0, -12, 0],
     zrodla: [-70, 20, 260],
     mikser: [150, 20, 420],
@@ -69,7 +70,7 @@ export const EDITOR_STAGE: StudioStage<StudioLayerId> = {
       front: {
         kadr: [40, 20, 120, 1.25],
         napis: [-40, 60, 260, 1.25],
-        zaznaczenie: [-40, 60, 340, 1.25],
+        zaznaczenie: [-37.5, 60, 268, 1.25],
         opis: [40, -40, 160, 1.15],
       },
     },
