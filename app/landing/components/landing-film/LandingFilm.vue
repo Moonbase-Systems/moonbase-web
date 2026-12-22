@@ -1,120 +1,129 @@
 <script setup lang="ts">
-import { CHAPTER_FILMS_KEY, JOURNEY_KEY } from '../../composables/useJourney';
-import { LANDING_FILMS, landingMediaUrl } from '../../constants/media';
-import { LOOP_SECONDS } from '../../constants/motion';
-import { createFilmPlayer, type FilmPlayer } from '../../media/film-player';
-import type { FilmHandle } from '../../models/journey.domain';
-import { loopFrame, pickSize, shareToFrame } from '../../utils/film.utils';
-import type { LandingFilmProps } from '.';
+import { useMediaQuery } from '@vueuse/core';
 
-const props = withDefaults(defineProps<LandingFilmProps>(), { eager: false });
+import { usePresence } from '../../composables/usePresence';
+import { LANDING_FILMS, landingMediaUrl } from '../../constants/media';
+import { LOOP_SECONDS, MOTION_QUERY } from '../../constants/motion';
+import { filmLoader } from '../../media/film-loader';
+import { createFilmPlayer, type FilmPlayer } from '../../media/film-player';
+import { loopFrame, pickSize, shareToFrame } from '../../utils/film.utils';
+import type { LandingFilmEmits, LandingFilmProps } from '.';
+
+const props = withDefaults(defineProps<LandingFilmProps>(), { wait: 0 });
+const emit = defineEmits<LandingFilmEmits>();
 
 /* A film never changes for one instance: only the texts of the caller do. */
-const id = props.film;
-const film = LANDING_FILMS[id];
-const hasMotion = film.frames > 1;
+const film = LANDING_FILMS[props.film];
 const { width, height } = film.sizes.at(-1) ?? { width: 1920, height: 1080 };
 
-const picture = useTemplateRef<HTMLElement>('picture');
+const root = useTemplateRef<HTMLElement>('root');
 const canvas = useTemplateRef<HTMLCanvasElement>('canvas');
 const hasPicture = ref(false);
-
-const journey = inject(JOURNEY_KEY, null);
-const films = inject(CHAPTER_FILMS_KEY, null);
+const { isNear, isVisible } = usePresence(root);
+const canMove = useMediaQuery(MOTION_QUERY, { ssrWidth: 0 });
 
 let player: FilmPlayer | null = null;
-let distance = Infinity;
-let frame = 0;
-let loopedSince: number | null = null;
+let share = 0;
+
+/* Heights of the window from the film to the window. */
+const distance = () => {
+  if (!root.value) return Infinity;
+  const { top, bottom } = root.value.getBoundingClientRect();
+  return Math.max(top - window.innerHeight, -bottom, 0) / window.innerHeight + props.wait;
+};
+
+/* The part that repeats runs on its own clock while the scroll stands in it. */
+const loopStart = film.loop ? film.loop[0] : Infinity;
+let startedAt: number | null = null;
+const { pause, resume } = useRafFn(
+  ({ timestamp }) => {
+    if (!film.loop) return;
+    startedAt ??= timestamp;
+    player?.seek(loopFrame((timestamp - startedAt) / 1000 / LOOP_SECONDS, film.loop), true);
+  },
+  { immediate: false },
+);
+const isLooping = ref(false);
+watch([isLooping, isVisible], ([looping, visible]) => {
+  startedAt = null;
+  if (looping && visible) resume();
+  else pause();
+});
+watch(isLooping, (looping) => emit('loop', looping));
+
+const seek = (value: number) => {
+  share = value;
+  const frame = shareToFrame(share, film.frames, film.span);
+  isLooping.value = canMove.value && frame >= loopStart;
+  if (!isLooping.value) player?.seek(frame);
+};
 
 const start = () => {
-  const loader = journey?.loader.value;
-  if (!canvas.value || !picture.value || !loader || player) return;
-
+  if (player || !canvas.value || !root.value) return;
   const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } };
   player = createFilmPlayer({
     canvas: canvas.value,
     film,
-    size: pickSize(film.sizes, picture.value.clientWidth * window.devicePixelRatio),
-    distance: () => distance,
+    size: pickSize(film.sizes, root.value.clientWidth * window.devicePixelRatio),
+    distance,
     sparse: connection?.saveData ?? false,
     onPicture: (shown) => {
       hasPicture.value = shown;
     },
+    onFrame: (moment) => emit('frame', moment),
   });
-  player.seek(frame);
-  loader.add(player.download);
+  seek(share);
+  player.setActive(isVisible.value);
+  filmLoader.add(player.download);
 };
 
 const stop = () => {
+  if (player) filmLoader.remove(player.download);
   player?.dispose();
   player = null;
+  isLooping.value = false;
   hasPicture.value = false;
 };
 
-let handle: FilmHandle | null = null;
-
-onMounted(() => {
-  if (!picture.value) return;
-  handle = {
-    id,
-    frames: film.frames,
-    loop: film.loop && [film.loop[0] / (film.frames - 1), film.loop[1] / (film.frames - 1)],
-    element: picture.value,
-    span: null,
-    seek: (share) => {
-      frame = shareToFrame(share, film.frames);
-      player?.seek(frame);
-    },
-    place: (value, onScreen, seconds) => {
-      distance = value;
-      player?.setActive(onScreen);
-      if (!onScreen || !film.loop || frame < film.loop[0] || frame > film.loop[1]) {
-        loopedSince = null;
-        return;
-      }
-      // Starts at its first frame, so the scroll runs into it without a jump
-      loopedSince ??= seconds;
-      player?.seek(loopFrame((seconds - loopedSince) / LOOP_SECONDS, film.loop));
-    },
-  };
-  films?.add(handle);
-  if (hasMotion && journey) {
-    watch(journey.isOn, (on) => (on ? start() : stop()), { immediate: true, flush: 'sync' });
-  }
+/* Nothing is downloaded for a visitor who has not scrolled yet. */
+const { y } = useWindowScroll();
+const hasScrolled = ref(false);
+watch(y, (value) => {
+  if (value > 0) hasScrolled.value = true;
 });
 
-onBeforeUnmount(() => {
-  if (handle) films?.delete(handle);
-  stop();
+watch([isNear, canMove, hasScrolled], () => {
+  if (isNear.value && canMove.value && hasScrolled.value) start();
+  else if (!canMove.value) stop();
 });
+watch(isVisible, (visible) => player?.setActive(visible));
+onBeforeUnmount(stop);
+
+defineExpose({ seek });
 </script>
 
 <template>
-  <div class="relative overflow-hidden journey:absolute journey:inset-0">
-    <!-- Always 16:9, so what stands on the film keeps its place; the journey makes it cover the window. -->
-    <div
-      ref="picture"
-      class="relative aspect-video w-full journey:absolute journey:left-1/2 journey:top-1/2 journey:-ml-[max(50vw,88.89svh)] journey:-mt-[max(28.125vw,50svh)] journey:w-[max(100vw,177.78svh)]"
-    >
-      <img
-        :src="landingMediaUrl(film.still)"
-        :width="width"
-        :height="height"
-        :alt="props.alt"
-        :loading="props.eager ? 'eager' : 'lazy'"
-        :fetchpriority="props.eager ? 'high' : undefined"
-        decoding="async"
-        class="block size-full object-cover"
-      />
-      <canvas
-        v-if="hasMotion"
-        ref="canvas"
-        aria-hidden="true"
-        class="absolute inset-0 hidden size-full journey:block"
-        :class="hasPicture ? '' : 'invisible'"
-      />
-      <slot />
-    </div>
+  <!-- Always 16:9. The parent decides how large it is and where it stands. -->
+  <div
+    ref="root"
+    class="relative aspect-video"
+  >
+    <img
+      v-if="film.still"
+      :src="landingMediaUrl(film.still)"
+      :width="width"
+      :height="height"
+      :alt="props.alt"
+      loading="lazy"
+      decoding="async"
+      class="block size-full object-cover"
+    />
+    <canvas
+      ref="canvas"
+      aria-hidden="true"
+      class="absolute inset-0 size-full"
+      :class="hasPicture ? '' : 'invisible'"
+    />
+    <slot />
   </div>
 </template>

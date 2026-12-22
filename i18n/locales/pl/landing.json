@@ -1,126 +1,334 @@
 {
   "landing": {
     "bridge": {
-      "alt": "Rozgrzana dysza silnika z napisem Bridge w próżni",
-      "download": {
-        "allReleases": "Wszystkie wydania na GitHubie",
-        "asset": "{platform} · {kind}",
-        "kind": {
-          "archive": "ZIP",
-          "installer": "instalator",
-          "tarball": "tar.gz"
+      "alt": "Silnik rakiety z napisem BRIDGE",
+      "details": {
+        "code": {
+          "term": "Kod",
+          "value": "Rust, otwarty: MIT lub Apache-2.0"
         },
-        "label": "Pobierz Bridge",
-        "mobileNote": "Bridge działa na komputerze. Otwórz tę stronę na Windowsie, żeby go pobrać.",
-        "note": "Numer wersji i pliki pobierają się automatycznie z ostatniego wydania na GitHubie.",
-        "version": "{version} · ostatnie wydanie"
-      },
-      "label": "Bridge · silnik",
-      "metrics": {
-        "bitrate": {
-          "label": "Bitrate",
-          "unit": "kb/s",
-          "value": "6 000"
+        "connection": {
+          "term": "Połączenie",
+          "value": "Tylko z tego komputera i z dozwolonych stron"
         },
-        "cpu": {
-          "label": "CPU",
-          "unit": "%",
-          "value": "18"
+        "encoders": {
+          "term": "Kodery",
+          "value": "H.264: NVENC, Quick Sync, AMF i x264"
         },
-        "frames": {
-          "label": "Klatki",
-          "unit": "kl./s",
-          "value": "60"
+        "output": {
+          "term": "Wysyłka",
+          "value": "RTMP i RTMPS"
         },
-        "latency": {
-          "label": "Opóźnienie",
-          "unit": "s",
-          "value": "2,4"
+        "picture": {
+          "term": "Obraz",
+          "value": "Składany na karcie graficznej, Direct3D 12"
+        },
+        "recording": {
+          "term": "Nagranie",
+          "value": "MKV, H.264 i AAC 192 kb/s"
+        },
+        "sources": {
+          "term": "Źródła",
+          "value": "Monitor, okno, kamera, mikrofon, dźwięk systemu, pliki i strony WWW"
+        },
+        "updates": {
+          "term": "Aktualizacje",
+          "value": "Jednym kliknięciem, nigdy w trakcie transmisji"
         }
       },
+      "points": {
+        "encoders": {
+          "text": "Przy starcie robi próbę i używa tych, które działają.",
+          "title": "Sam sprawdza kodery"
+        },
+        "recording": {
+          "text": "Nagranie to osobny proces, więc nie zależy od łącza.",
+          "title": "Nagrywa obok transmisji"
+        },
+        "web": {
+          "text": "Licznik, tablica wyników albo grafika prosto z adresu.",
+          "title": "Strona WWW jako warstwa"
+        }
+      },
+      "text": "Bridge działa w tle obok Studia. Otwiera kamery, mikrofony i ekrany, składa jeden obraz i wysyła go dalej.",
+      "title": "Silnik, który niesie program."
+    },
+    "commander": {
+      "alt": "Commander: suwaki, ekran i klawisze z wyświetlaczami",
+      "channels": {
+        "guest": "Gość",
+        "master": "Master",
+        "mic": "Mikrofon"
+      },
+      "details": {
+        "faders": {
+          "term": "Suwaki",
+          "value": "100 mm, z silnikiem i wykrywaniem dotyku"
+        },
+        "keys": {
+          "term": "Klawisze z ekranem",
+          "value": "0,85 cala, 128×128"
+        },
+        "ports": {
+          "term": "Złącza",
+          "value": "Dwa USB-C: dane i zasilanie"
+        },
+        "screen": {
+          "term": "Ekran",
+          "value": "7 cali, 1024×600, dotykowy"
+        },
+        "set": {
+          "term": "Przykładowy zestaw",
+          "value": "3 suwaki, 10 enkoderów, 9 klawiszy z ekranem i 11 mechanicznych"
+        },
+        "width": {
+          "term": "Szerokość",
+          "value": "483 mm"
+        }
+      },
+      "keys": {
+        "camera1": "CAM 1",
+        "camera2": "CAM 2",
+        "camera3": "CAM 3",
+        "card": "PLANSZA",
+        "graphic": "GRAFIKA",
+        "media": "MEDIA",
+        "mic": "MIC",
+        "pause": "PAUZA",
+        "wide": "SZEROKI"
+      },
+      "link": "Zobacz Commandera",
+      "manual": "Ręcznie",
+      "mixer": "Mikser w Studiu",
+      "modules": {
+        "core": {
+          "name": "Core",
+          "text": "Ekran dotykowy 7 cali i osiem klawiszy."
+        },
+        "deck": {
+          "name": "Deck",
+          "text": "Dziewięć klawiszy, każdy z własnym wyświetlaczem."
+        },
+        "strip": {
+          "name": "Strip",
+          "text": "Suwak z silnikiem: gdy zmienisz dźwięk w Studiu, sam ustawi się na nowym poziomie."
+        }
+      },
+      "onAir": "Na antenie: {scene}",
+      "scenes": {
+        "camera1": "Kamera 1",
+        "camera2": "Kamera 2",
+        "camera3": "Kamera 3",
+        "card": "Plansza",
+        "graphic": "Grafika",
+        "wide": "Szeroki"
+      },
+      "switches": {
+        "media": {
+          "off": "Media zatrzymane",
+          "on": "Media odtwarzane"
+        },
+        "mic": {
+          "off": "Mikrofon włączony",
+          "on": "Mikrofon wyciszony"
+        },
+        "pause": {
+          "off": "Program wznowiony",
+          "on": "Program wstrzymany"
+        }
+      },
+      "text": "Commander to modułowy pulpit do Studia. Moduły łączą się stykami, bez kabli między nimi. Prototyp jest w budowie, a jego model możesz już wypróbować.",
+      "title": "Pulpit, który składa się jak stacja."
+    },
+    "common": {
+      "comingSoon": "W przygotowaniu",
+      "details": "Szczegóły techniczne",
+      "downloadBridge": "Pobierz Bridge",
+      "openStudio": "Otwórz Studio",
+      "simulation": "Symulacja"
+    },
+    "comparison": {
+      "columns": {
+        "cloud": "Studio w chmurze",
+        "desktop": "Program na komputer",
+        "moonbase": "Moonbase"
+      },
+      "region": "Tabela porównania",
+      "rows": {
+        "account": {
+          "cloud": "Zwykle potrzebne",
+          "desktop": "Zwykle niepotrzebne",
+          "moonbase": "Niepotrzebne",
+          "name": "Konto"
+        },
+        "closing": {
+          "cloud": "Zależy od usługi",
+          "desktop": "Zwykle kończy transmisję",
+          "moonbase": "Program leci dalej",
+          "name": "Zamknięcie edytora"
+        },
+        "composer": {
+          "cloud": "Zwykle serwer usługi",
+          "desktop": "Twój komputer",
+          "moonbase": "Twoja karta graficzna",
+          "name": "Kto składa obraz"
+        },
+        "editor": {
+          "cloud": "W przeglądarce",
+          "desktop": "Do zainstalowania",
+          "moonbase": "W przeglądarce, bez instalacji",
+          "name": "Edytor"
+        },
+        "projects": {
+          "cloud": "Zwykle na serwerze",
+          "desktop": "Zostają u Ciebie",
+          "moonbase": "Zostają u Ciebie",
+          "name": "Projekty"
+        },
+        "system": {
+          "cloud": "Dowolny z przeglądarką",
+          "desktop": "Często też macOS i Linux",
+          "moonbase": "Windows x64",
+          "name": "Nadawanie z systemu"
+        }
+      },
+      "title": "Trzy sposoby na transmisję."
+    },
+    "director": {
+      "cameras": {
+        "camera1": "Kamera 1, ogólna",
+        "camera2": "Kamera 2, kwiat",
+        "camera3": "Kamera 3, z góry",
+        "camera4": "Kamera 4, z dołu",
+        "camera5": "Kamera 5, z bliska"
+      },
+      "details": {
+        "faces": {
+          "term": "Twarze",
+          "value": "Dodatkowy pakiet do pobrania, analiza na komputerze"
+        },
+        "needs": {
+          "term": "Wymagania",
+          "value": "Windows i Bridge 0.2.0 lub nowszy"
+        },
+        "plan": {
+          "term": "Przygotowanie",
+          "value": "Plan studia 3D: kamery, osoby i mikrofony"
+        },
+        "score": {
+          "term": "Ocena scen",
+          "value": "Mówca, typ ujęcia, priorytet kamery, zasłonięcie i twarz"
+        },
+        "signals": {
+          "term": "Sygnały",
+          "value": "Poziom mikrofonów, zasłonięty obiektyw, twarz w kadrze"
+        },
+        "stop": {
+          "term": "Gdy się zatrzyma",
+          "value": "Transmisja trwa, sceny wybiera operator"
+        },
+        "tempo": {
+          "term": "Tempo",
+          "value": "Najkrótsze ujęcie domyślnie 3 s"
+        },
+        "weights": {
+          "term": "Wagi",
+          "value": "Od 0 do 5 dla każdej reguły"
+        }
+      },
+      "lead": "Słucha mikrofonów, patrzy na kamery i przełącza Program na najlepsze ujęcie. Działa w Bridge, na Twoim komputerze.",
+      "onAir": "Kamera {number}",
+      "plantAlt": "Mały kaktus z kwiatem w białej doniczce z logo Moonbase",
+      "points": {
+        "bad": {
+          "text": "Zasłonięty obiektyw albo brak twarzy obniża ocenę kamery.",
+          "title": "Omija złe ujęcia"
+        },
+        "control": {
+          "text": "W każdej chwili wybierasz scenę sam albo wyłączasz automat.",
+          "title": "Ster jest Twój"
+        },
+        "why": {
+          "text": "Przy każdej zmianie Studio pokazuje, co o niej zdecydowało.",
+          "title": "Widzisz powód"
+        }
+      },
+      "reasons": {
+        "close": "Powód: mówi Kaktus, kamera: Kamera 5.",
+        "covered": "Powód: zasłonięty obiektyw, kamera: Kamera 2.",
+        "faceless": "Powód: kamera Kamera 4 nie widzi twarzy.",
+        "flower": "Powód: mówi Kaktus, kamera: Kamera 2.",
+        "manual": "Scenę wybrał operator. Za chwilę automat może ją zmienić.",
+        "silence": "Powód: nikt nie mówi, więc ujęcie ogólne."
+      },
+      "shotAlt": "{camera}: kaktus w doniczce, kamera krąży wokół niego",
+      "title": "Realizator, który sam wybiera kadr."
+    },
+    "download": {
+      "allReleases": "Wszystkie wydania",
+      "asset": "{kind}, {platform}",
+      "kind": {
+        "archive": "ZIP",
+        "installer": "Instalator",
+        "tarball": "tar.gz"
+      },
+      "note": "Zawsze najnowsze wydanie z GitHuba. Instalacja bez uprawnień administratora.",
       "os": {
         "linux": "Linux",
         "macos": "macOS",
         "windows": "Windows"
       },
-      "rows": {
-        "encoder": {
-          "text": "Sprawdza kodery sprzętowe w systemie i używa tych, które działają.",
-          "title": "Sam dobiera koder"
+      "run": {
+        "cpu": {
+          "label": "Procesor",
+          "unit": "rdzenia"
         },
-        "sourceLoss": {
-          "text": "Jedna kamera gaśnie, transmisja trwa.",
-          "title": "Utrata źródła nie zatrzymuje programu"
+        "late": {
+          "label": "Spóźnione",
+          "unit": "klatek"
         },
-        "studioClosed": {
-          "text": "Program leci dalej, a edycja działa też bez Bridge'a.",
-          "title": "Zamknięcie Studia nie przerywa transmisji"
-        }
+        "memory": {
+          "label": "Pamięć",
+          "unit": "MB"
+        },
+        "text": "Ekran, okno, kamera i animacja w 1080p, 30 kl./s. Pomiar z grudnia 2026 na komputerze z Radeonem RX 9070 XT.",
+        "title": "Dwie godziny na żywo"
       },
-      "sample": "Przykładowy odczyt",
-      "text": "Bridge działa lokalnie obok Studia. Otwiera kamery, mikrofony, ekrany i pliki, składa jeden obraz programu i wysyła go przez RTMP.",
-      "title": "Silnik,\nktóry niesie\nprogram."
-    },
-    "commander": {
-      "alt": "Commander złożony z modułów: suwaki, ekran i klawisze",
-      "label": "Commander · kokpit",
-      "link": "Zobacz Commandera",
-      "modules": {
-        "core": {
-          "label": "Rdzeń",
-          "title": "Ekran dotykowy 7 cali"
-        },
-        "deck": {
-          "label": "Deck",
-          "title": "Klawisze z wyświetlaczami"
-        },
-        "strip": {
-          "label": "Strip",
-          "title": "Suwaki i enkodery"
-        }
-      },
-      "render": "Prototyp w budowie. Obraz Commandera to render.",
-      "text": "Modułowy pulpit realizatora dla Studia. Moduły łączą się stykami, bez kabli między nimi, więc układasz go tak, jak pracujesz.",
-      "title": "Pulpit, który\nskłada się\njak stacja."
-    },
-    "common": {
-      "comingSoon": "W przygotowaniu",
-      "downloadBridge": "Pobierz Bridge",
-      "github": "GitHub",
-      "openStudio": "Otwórz Studio"
-    },
-    "course": {
-      "alt": "Statek kosmiczny w drodze na Księżyc",
-      "line": "Kurs\nna Księżyc."
+      "title": "Pobierz Bridge"
     },
     "finale": {
-      "alt": "Astronauta w skoku na Księżycu z flagą Moonbase, na niebie Ziemia",
-      "camera": {
-        "format": "1080p60",
-        "live": "Na żywo",
-        "place": "Kamera 1 · Księżyc",
-        "unit": "MB-01"
-      },
-      "license": "Otwarty kod · MIT lub Apache-2.0",
-      "title": "Baza gotowa.\nZacznij nadawać."
+      "alt": "Astronauta z flagą Moonbase w skoku nad powierzchnią Księżyca, na niebie Ziemia",
+      "title": "Baza gotowa. Zacznij nadawać."
     },
     "footer": {
-      "credit": "Mapy i modele: NASA",
-      "disclaimer": "Moonbase nie jest powiązany z NASA ani przez nią wspierany.",
-      "label": "Nawigacja w stopce"
+      "note": "Bridge ma otwarty kod: MIT lub Apache-2.0. Modele i mapy: NASA. Moonbase nie jest powiązany z NASA."
     },
     "hero": {
-      "alt": "Commander, modułowy pulpit realizatora, na ciemnym tle",
-      "label": "Wirtualne studio transmisji",
+      "alt": "Hologram rakiety Moonbase z zielonych linii",
+      "cards": {
+        "bridge": {
+          "name": "Bridge",
+          "status": "Do pobrania",
+          "text": "Lokalny silnik, który nadaje program."
+        },
+        "commander": {
+          "name": "Commander",
+          "status": "W przygotowaniu",
+          "text": "Modułowy pulpit realizatora."
+        },
+        "studio": {
+          "name": "Studio",
+          "status": "W przeglądarce",
+          "text": "Edytor scen i reżyserka."
+        }
+      },
       "lead": "Moonbase łączy edytor scen w przeglądarce, lokalny silnik nadawczy i sprzętowy pulpit realizatora.",
+      "platform": "Windows x64",
       "title": "Studio transmisji, które startuje z przeglądarki."
     },
     "launch": {
-      "alt": "Rakieta Moonbase startuje nocą w kłębach dymu",
-      "countdown": "T− 00:{seconds}",
-      "line": "Trzy, dwa, jeden.",
-      "text": "Studio opisuje, co ma być na antenie. Bridge to wykonuje na Twoim komputerze. Commander daje to wszystko pod palce.",
-      "title": "Trzy elementy,\njeden obraz\nna antenie."
+      "alt": "Rakieta Moonbase odrywa się od wyrzutni w kłębach dymu",
+      "title": "Jeden klawisz i jesteś na antenie."
     },
     "meta": {
       "description": "Moonbase łączy edytor scen w przeglądarce, lokalny silnik nadawczy i sprzętowy pulpit realizatora.",
@@ -129,41 +337,264 @@
     "nav": {
       "bridge": "Bridge",
       "commander": "Commander",
-      "label": "Nawigacja główna",
-      "menu": "Menu",
+      "credits": "Licencje i autorzy",
+      "footer": "Nawigacja w stopce",
+      "github": "GitHub",
+      "label": "Główna",
       "otherLanguage": "EN",
       "otherLanguageLabel": "English version",
+      "questions": "Pytania",
       "skip": "Przejdź do treści",
       "studio": "Studio"
     },
-    "separation": {
-      "alt": "Pierwszy człon rakiety Moonbase odpada nad Ziemią",
-      "engine": "Dalej leci\nsilnik.",
-      "studio": "Studio zostaje\nw przeglądarce."
+    "outage": {
+      "banner": "Start misji: T+ 00:12",
+      "broadcasting": "Bridge: nadaje",
+      "cameraAlt": "Obraz z kamery",
+      "closed": "Studio: zamknięte",
+      "connected": "Studio: połączone",
+      "initial": "Wszystko działa. Wyłącz na przykład kartę ze Studiem.",
+      "items": {
+        "camera": {
+          "name": "Kamera",
+          "off": "Kamera zniknęła. Reszta obrazu zostaje na antenie.",
+          "on": "Obraz z kamery wrócił sam."
+        },
+        "microphone": {
+          "name": "Mikrofon",
+          "off": "Mikrofon milczy. Pozostałe kanały grają dalej.",
+          "on": "Mikrofon znowu gra."
+        },
+        "tab": {
+          "name": "Karta ze Studiem",
+          "off": "Studio jest zamknięte, a Bridge nadaje dalej.",
+          "on": "Studio wróciło i odczytało stan transmisji."
+        },
+        "web": {
+          "name": "Strona WWW",
+          "off": "Strona WWW padła. Znika tylko jej warstwa.",
+          "on": "Strona WWW wróciła na swoje miejsce."
+        }
+      },
+      "lead": "Wyłącz, co chcesz. Zegar transmisji się nie zatrzyma.",
+      "off": "Wył.",
+      "onAir": "Na antenie",
+      "programAlt": "Program: start rakiety",
+      "title": "Coś padło? Program leci dalej.",
+      "works": "Działa"
+    },
+    "questions": {
+      "items": {
+        "account": {
+          "answer": "Nie. Otwierasz Studio i pracujesz.",
+          "question": "Czy potrzebuję konta?"
+        },
+        "commander": {
+          "answer": "Jest w przygotowaniu. Nie podajemy jeszcze daty.",
+          "question": "Kiedy będzie Commander?"
+        },
+        "destinations": {
+          "answer": "Na YouTube, Twitchu albo na własny adres RTMP.",
+          "question": "Gdzie mogę nadawać?"
+        },
+        "install": {
+          "answer": "Do edycji nic. Do nadawania potrzebujesz Bridge na komputerze z Windows x64.",
+          "question": "Co muszę zainstalować?"
+        },
+        "projects": {
+          "answer": "W Twojej przeglądarce. Gdy działa Bridge, potrzebne pliki trafiają też do niego, na tym samym komputerze. Projekt możesz zapisać jako ZIP.",
+          "question": "Gdzie są moje projekty?"
+        },
+        "systems": {
+          "answer": "Bridge jest na razie wydany tylko dla Windows x64, więc nadawanie wymaga tego systemu.",
+          "question": "A macOS i Linux?"
+        },
+        "warning": {
+          "answer": "Instalator nie ma jeszcze podpisu cyfrowego. Obok pliku w wydaniu jest suma SHA-256, którą możesz sprawdzić.",
+          "question": "Dlaczego Windows ostrzega przy instalacji?"
+        }
+      },
+      "title": "Zanim zaczniesz."
+    },
+    "reasons": {
+      "items": {
+        "autoShot": {
+          "link": "Zobacz realizatora",
+          "text": "Realizator przełącza kamery według tego, kto mówi i co widać.",
+          "title": "Kadr wybiera się sam."
+        },
+        "closeTab": {
+          "link": "Sprawdź sam",
+          "text": "Nadaje Bridge na Twoim komputerze. Karta przeglądarki tylko nim steruje.",
+          "title": "Zamknij kartę. Program leci dalej."
+        },
+        "measured": {
+          "link": "Zobacz, jak to działa",
+          "text": "Bridge mierzy Twój komputer, a Studio proponuje jakość z zapasem.",
+          "title": "Ustawienia z pomiaru."
+        },
+        "noInstall": {
+          "link": "Zobacz edytor",
+          "text": "Edytor nie wymaga instalacji ani konta.",
+          "title": "Otwórz i pracuj."
+        },
+        "noServer": {
+          "link": "Jak działa Bridge",
+          "text": "Obraz składa Twoja karta graficzna, a projekty zostają u Ciebie.",
+          "title": "Bez serwera pośrodku."
+        },
+        "sameSound": {
+          "link": "Włącz efekty",
+          "text": "Efekty brzmią w edytorze tak samo jak w transmisji.",
+          "title": "Ten sam dźwięk na antenie."
+        }
+      },
+      "title": "Przeglądarka do pracy, komputer do nadawania."
+    },
+    "sound": {
+      "after": "Zielony: po",
+      "before": "Szary: przed",
+      "details": {
+        "channel": {
+          "term": "Kanał",
+          "value": "Wzmocnienie, suwak do +12 dB, panorama, wyciszenie, solo i odsłuch"
+        },
+        "compressor": {
+          "term": "Kompresor",
+          "value": "Próg od −100 do 0 dB, stosunek od 1 do 20"
+        },
+        "equalizer": {
+          "term": "Korektor",
+          "value": "20 Hz–20 kHz, ±18 dB"
+        },
+        "gate": {
+          "term": "Bramka",
+          "value": "Próg od −80 do 0 dB"
+        },
+        "limiter": {
+          "term": "Limiter",
+          "value": "Sufit od −24 do 0 dB, wyprzedzenie 1–20 ms"
+        },
+        "match": {
+          "term": "Zgodność",
+          "value": "W testach różnica między Bridge a Chrome poniżej 0,0001 dB"
+        },
+        "microphone": {
+          "term": "Mikrofon",
+          "value": "Klawisz do mówienia albo do wyciszania"
+        },
+        "sounds": {
+          "term": "Dźwięki",
+          "value": "Do 16 naraz, tempo od 0,25× do 4×"
+        }
+      },
+      "effects": {
+        "compressor": {
+          "name": "Kompresor",
+          "off": "Głośne słowa odstają od cichych.",
+          "on": "Kompresor wyrównuje głośne i ciche słowa."
+        },
+        "equalizer": {
+          "name": "Korektor",
+          "off": "Niski pomruk podbija cały sygnał.",
+          "on": "Korektor usuwa niski pomruk."
+        },
+        "gate": {
+          "name": "Bramka szumów",
+          "off": "Szum słychać w każdej przerwie.",
+          "on": "Bramka wycina szum, gdy nikt nie mówi."
+        },
+        "limiter": {
+          "name": "Limiter",
+          "off": "Najgłośniejsze szczyty nie mają sufitu.",
+          "on": "Limiter pilnuje, żeby nic nie przekroczyło sufitu."
+        }
+      },
+      "initial": "Włącz kompresor i limiter, a najgłośniejsze słowa przestaną odstawać.",
+      "lead": "Włączaj efekty i patrz, co robią z sygnałem. Każdy kanał ma własny łańcuch, a taki sam działa potem w Bridge.",
+      "off": "Wył.",
+      "on": "Wł.",
+      "sample": "Przykładowa fala",
+      "title": "Czysty głos, zanim trafi na antenę.",
+      "waveAlt": "Fala dźwięku przed efektami i po nich"
     },
     "studio": {
-      "alt": "Interfejs Studia: podgląd sceny, źródła, mikser i sterowanie nadawaniem",
-      "label": "Studio · centrum kontroli",
-      "notes": {
+      "alt": "Edytor Moonbase Studio rozsunięty na warstwy: sceny, podgląd, mikser i właściwości",
+      "details": {
+        "elements": {
+          "term": "Elementy sceny",
+          "value": "Ekran lub okno, kamera, dźwięk, tekst, kształt, obraz, strona WWW, animacja lub wideo"
+        },
+        "formats": {
+          "term": "Formaty",
+          "value": "1920×1080, 1080×1920, 1080×1080, 1080×1350"
+        },
+        "layers": {
+          "term": "Warstwy",
+          "value": "Grupy, blokada, kadrowanie, obrót i przyciąganie"
+        },
+        "offline": {
+          "term": "Bez Bridge",
+          "value": "Edycja, zapis i nagranie WebM lub MP4"
+        },
+        "pace": {
+          "term": "Tempo pracy",
+          "value": "Ponad 30 skrótów i 100 kroków cofania"
+        },
+        "project": {
+          "term": "Projekt",
+          "value": "Zapis w przeglądarce, eksport i import ZIP"
+        },
+        "setup": {
+          "term": "Ustawienia",
+          "value": "Kreator proponuje rozmiar, klatki, bitrate i koder"
+        },
+        "transitions": {
+          "term": "Przejścia",
+          "value": "Cięcie i przenikanie: 300, 500 lub 1000 ms"
+        }
+      },
+      "parts": {
         "broadcast": {
           "text": "Start, stop i czas na antenie w jednym miejscu.",
           "title": "Nadawanie"
         },
         "mixer": {
-          "text": "Poziom każdego kanału na żywo.",
+          "text": "Poziom i efekty każdego kanału na żywo.",
           "title": "Mikser"
         },
         "preview": {
-          "text": "Układasz scenę i od razu ją widzisz.",
+          "text": "Układasz scenę i od razu widzisz, co pójdzie na antenę.",
           "title": "Podgląd sceny"
         },
         "sources": {
-          "text": "Obraz, napis, kamera, dźwięk. Każde osobno.",
+          "text": "Obraz, napis, kamera i dźwięk. Każde na osobnej warstwie.",
           "title": "Sceny i źródła"
         }
       },
-      "text": "Układasz sceny z warstw, miksujesz dźwięk i widzisz podgląd programu. Bez instalacji.",
-      "title": "Reżyserka\nw karcie\nprzeglądarki."
+      "title": "Reżyserka w karcie przeglądarki."
+    },
+    "system": {
+      "lead": "Tak wygląda praca z Moonbase, od pustego projektu do transmisji na żywo.",
+      "steps": {
+        "broadcast": {
+          "text": "YouTube, Twitch albo własny serwer RTMP. Program możesz też nagrać na dysk.",
+          "title": "Nadajesz"
+        },
+        "quality": {
+          "text": "Bridge mierzy komputer i proponuje koder, rozdzielczość, klatki i bitrate.",
+          "title": "Dobierasz jakość"
+        },
+        "scenes": {
+          "text": "Kamera, ekran lub okno, obrazy, animacje, strony WWW, tekst i kształty. Każda scena ma własne warstwy.",
+          "title": "Układasz sceny"
+        },
+        "sound": {
+          "text": "Osobny kanał dla każdego źródła, a na nim korektor, kompresor, limiter i bramka szumów.",
+          "title": "Ustawiasz dźwięk"
+        }
+      },
+      "title": "Od kamery do widza."
     }
   }
 }

@@ -2,6 +2,7 @@ import { extname, resolve, sep } from 'node:path';
 
 const CONTENT_TYPES: Readonly<Record<string, string>> = {
   '.avif': 'image/avif',
+  '.bin': 'application/octet-stream',
   '.glb': 'model/gltf-binary',
   '.jpg': 'image/jpeg',
   '.mp4': 'video/mp4',

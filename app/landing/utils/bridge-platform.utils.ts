@@ -31,3 +31,10 @@ export const primaryAssetIndex = (assets: BridgeAsset[], platform: BridgePlatfor
   const exact = assets.findIndex((asset) => asset.os === platform.os && asset.arch === platform.arch);
   return Math.max(exact >= 0 ? exact : sameOs, 0);
 };
+
+/** The files for the system of the visitor. A release without them offers the Windows ones. */
+export const downloadsFor = (assets: BridgeAsset[], platform: BridgePlatform | null): BridgeAsset[] => {
+  const best = assets[primaryAssetIndex(assets, platform)];
+  if (!best) return [];
+  return assets.filter((asset) => asset.os === best.os && asset.arch === best.arch);
+};

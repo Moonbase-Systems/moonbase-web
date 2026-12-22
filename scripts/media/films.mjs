@@ -1,17 +1,22 @@
 /**
- * The films of the front page and where their frames come from, inside $MOONBASE_LANDING_ASSETS.
+ * The films and the other media of the front page, and where they come from, inside $MOONBASE_LANDING_ASSETS.
  *
- * `sources` go from the best to the worst: the first one that is there wins, so a finished render replaces its preview
- * by itself. A source is a video, a picture or a folder of PNG frames, of any size and with any number of frames; every
- * second or third frame is enough. A folder needs `last`, the number of its last frame: without it a render in progress
- * would look finished. Renders come from the folder with grain (8-bit) before the raw one.
+ * Frames are counted from 1, in the numbers of the finished render. Every place in a film is given in them (`to`,
+ * `still`, `loop`), and landing.mjs stores for each film the time that its frames cover. So a preview with every third
+ * frame, the finished render and the hologram that belongs to it all stay together.
  *
- * `seams` are the colors of the first and the last frame, where one film hands over to the next.
+ * `sources` go from the best to the worst: the first complete one wins, so a finished render replaces its preview by
+ * itself. A source is a video, or a folder of PNG frames. `last` is the number of the last frame of the render; without
+ * it a render in progress would look finished. When only every second, third or fourth frame is there, and those reach the
+ * end, the film is made from them. `step` is for previews that hold every second frame but are numbered 1, 2, 3.
+ * Renders come from the folder with grain (8-bit) before the raw one. A source too small for the still picture names a
+ * better one in its own `still`.
  *
- * `still` is the frame that stands for the whole film where nothing moves, as a share of its length. A source too small
- * for it names a better picture in its own `still`.
+ * `to` drops the end of a render that the page does not show. `loop` is the part that repeats by itself. `seams` are the
+ * colors of the first and the last frame, where one film hands over to the next.
  *
- * `loop` is the part, as shares of the film, that repeats by itself while the scroll stands in it.
+ * `alpha` is a folder of silhouettes, white on black: they become the transparency of the film, and the film is cut to
+ * the part of the picture where they ever are.
  */
 export const FILMS = {
   commander: {
@@ -20,38 +25,76 @@ export const FILMS = {
       { path: 'blender/commander/sekwencja', last: 124 },
       { path: 'blender/commander/podglad/klatki', last: 124 },
     ],
-    still: 0,
+    still: 1,
     seams: [undefined, '#ffffff'],
   },
   launch: {
     sources: [
       { path: 'blender/start/sekwencja-8bit', last: 144 },
-      { path: 'blender/start/podglad/klatki', last: 68 },
+      { path: 'blender/start/podglad/klatki', step: 2, last: 135, still: 'blender/start/rendery/C-wariant-B.png' },
     ],
-    still: 0.7,
+    // Then the camera drives into the smoke and the picture goes out
+    to: 127,
+    still: 89,
     seams: ['#ffffff', undefined],
   },
-  docking: {
-    sources: [
-      { path: 'blender/commander-dok/sekwencja-8bit', last: 162 },
-      { path: 'blender/commander-dok/sekwencja', last: 162 },
-      { path: 'blender/commander-dok/podglad/klatki', last: 162 },
-    ],
-    still: 0.66,
-    seams: ['#050004', '#050004'],
-  },
-  separation: { sources: [{ path: 'blender/kosmos/kadry/separacja.png' }], still: 0.5 },
   engine: {
-    sources: [{ path: 'blender/kosmos/kadry/ruch/silnik.mp4', still: 'blender/kosmos/kadry/silnik.png' }],
-    still: 0.42,
-    loop: [24 / 95, 71 / 95],
+    sources: [
+      { path: 'blender/kosmos/sekwencja-8bit/silnik', last: 96 },
+      { path: 'blender/kosmos/kadry/ruch/silnik.mp4', last: 96, still: 'blender/kosmos/kadry/silnik.png' },
+    ],
+    // Then the engine goes out
+    to: 72,
+    still: 49,
+    loop: [25, 72],
   },
-  course: { sources: [{ path: 'blender/kosmos/kadry/kurs.png' }], still: 0.4 },
-  finale: { sources: [{ path: 'blender/kosmos/kadry/astronauta.png' }], still: 1 },
+  astronaut: {
+    sources: [
+      { path: 'hologramy/astronauta/klatki/8', last: 72 },
+      { path: 'hologramy/astronauta/praca/podglad/8', last: 72, still: 'blender/kosmos/kadry/astronauta.png' },
+    ],
+    still: 72,
+  },
+  astronautHologram: {
+    sources: [{ path: 'hologramy/astronauta/klatki-hologram', last: 72 }],
+    alpha: 'hologramy/astronauta/klatki-sylwetka',
+  },
 };
 
 /** The layers of the Studio interface; the readouts are left out, because their fields are empty. */
 export const STUDIO = { folder: 'studio-warstwy', skip: ['odczyty'] };
 
-/** Written by the scene of the docking film. `frames` is the length its frame numbers refer to. */
-export const DOCKING = { notes: 'blender/commander-dok/punkty.json', frames: 162 };
+/** Line models are pairs of points in 16 bits; `groups`, `scale` and `offset` of their notes go to the manifest. */
+export const MODELS = {
+  rocket: {
+    lines: 'rakieta/gotowe/saturn-v.json',
+    textured: 'hologramy/rakieta/rakieta-moonbase.glb',
+    /**
+     * The view of the accepted layout: degrees around the axis of the rocket, towards the viewer and to the right, the
+     * distance in heights of the rocket and the vertical angle of the lens. The page starts from the same numbers.
+     */
+    view: { turn: 54, pitch: 17.2, roll: 28.6, distance: 2.6, fov: 20.4 },
+  },
+  engine: {
+    lines: 'hologramy/silnik/silnik.json',
+    camera: 'hologramy/silnik/silnik-kamera.json',
+    /** The camera and the engine stand still in the loop, so one frame of it is enough. */
+    frame: 25,
+  },
+};
+
+/** Pictures made of layers of one size, each moved by `at` pixels. */
+export const PICTURES = {
+  /** The Commander as the 3D model shows it at the start, with camera 2 on the air. */
+  commander: {
+    layers: [
+      'layout2/img/p-baza.webp',
+      'layout2/img/p-ekran1.webp',
+      'layout2/img/p-klawisz1.webp',
+      // The faders stand in the middle there: moved to 72, 38 and 80, where the page starts
+      { path: 'layout2/img/p-suwak0.webp', at: [11, -13] },
+      { path: 'layout2/img/p-suwak1.webp', at: [-6, 7] },
+      { path: 'layout2/img/p-suwak2.webp', at: [14, -18] },
+    ],
+  },
+};

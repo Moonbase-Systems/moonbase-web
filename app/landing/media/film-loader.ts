@@ -3,7 +3,7 @@
 /** One film in the queue. `passes` are lists of frames, the sparse grid first. */
 export type FilmDownload = {
   passes: number[][];
-  /** Heights of the window from the visitor to the chapter; 0 while it is on the screen. */
+  /** Heights of the window from the visitor to the film; 0 while it is on the screen. */
   distance: () => number;
   /** Never rejects: a film that cannot be fetched empties its own passes. */
   fetch: (index: number) => Promise<void>;
@@ -48,7 +48,11 @@ export const createFilmLoader = (lookahead: () => number) => {
   };
 
   return {
-    add: (download: FilmDownload) => void downloads.add(download),
+    add: (download: FilmDownload) => {
+      downloads.add(download);
+      pump();
+    },
+    remove: (download: FilmDownload) => void downloads.delete(download),
     pump,
     dispose: () => {
       disposed = true;
@@ -58,3 +62,6 @@ export const createFilmLoader = (lookahead: () => number) => {
 };
 
 export type FilmLoader = ReturnType<typeof createFilmLoader>;
+
+/** One queue for the whole page. Films join it only when the visitor comes near. */
+export const filmLoader = createFilmLoader(() => Infinity);

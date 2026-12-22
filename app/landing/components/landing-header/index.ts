@@ -1,8 +1,5 @@
-/** Text link of the header and the footer. The caller sets the display and the color. */
-export const LANDING_NAV_LINK =
-  'min-h-[4.4rem] min-w-[4.4rem] lg:min-w-0 items-center justify-center font-mono text-label uppercase lg:text-label-lg hover:text-accent';
-
-export const LANDING_NAV_SECTIONS = ['studio', 'bridge', 'commander'] as const;
+/** Text link of the header and the footer. The caller sets the color. */
+export const LANDING_NAV_LINK = 'inline-flex min-h-[4.4rem] items-center justify-center text-body-md hover:text-accent';
 
 export { default as LandingHeader } from './LandingHeader.vue';
 export { default as LandingLanguageLink } from './LandingLanguageLink.vue';

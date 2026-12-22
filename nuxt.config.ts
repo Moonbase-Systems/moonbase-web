@@ -48,8 +48,9 @@ export default defineNuxtConfig({
         }
       }
 
-      // GSAP of the front page loads only when the screen and the motion settings call for an animation. The hint is
-      // read per file, so it has to be off on every file that the lazy module pulls in.
+      // GSAP and three.js of the front page load only when the screen and the motion settings call for them, and when
+      // the visitor comes near. The hint is read per file, so it has to be off on every file that the lazy modules pull
+      // in.
       const lazy = new Set<string>();
       const skipPrefetch = (source: string) => {
         const chunk = manifest[source];
@@ -61,7 +62,7 @@ export default defineNuxtConfig({
         chunk.imports?.forEach(skipPrefetch);
       };
       Object.keys(manifest)
-        .filter((source) => source.endsWith('landing/motion/gsap.ts'))
+        .filter((source) => source.endsWith('landing/motion/gsap.ts') || source.includes('landing/three/'))
         .forEach(skipPrefetch);
     },
   },

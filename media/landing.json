@@ -1,87 +1,99 @@
 {
-  "docking": {
-    "hold": [0.6149, 0.7019],
-    "points": {
-      "0-channel": [0.5073, 0.2926],
-      "1-channel": [0.5453, 0.3167],
-      "2-master": [0.5938, 0.3463],
-      "3-core": [0.7245, 0.4278],
-      "4-bay": [0.9073, 0.537],
-      "4-deck": [0.849, 0.6852],
-      "4-encoder-deck": [0.9052, 0.5398],
-      "5-cap": [0.9875, 0.5917]
-    }
-  },
   "films": {
+    "astronaut": {
+      "flat": {},
+      "frames": 24,
+      "loop": null,
+      "sizes": [{ "bytes": 155268, "folder": "astronaut-640.c0328d4363", "height": 360, "width": 640 }],
+      "span": [0, 0.97183],
+      "still": "astronaut-still.2568a7d311.webp"
+    },
+    "astronautHologram": {
+      "box": [0.6375, 0.266667, 0.1875, 0.637037],
+      "flat": {},
+      "frames": 72,
+      "loop": null,
+      "sizes": [
+        { "bytes": 986410, "folder": "astronautHologram-1280.dadd50f7b5", "height": 459, "width": 240 },
+        { "bytes": 1405194, "folder": "astronautHologram-1920.8428df7211", "height": 688, "width": 360 }
+      ],
+      "span": [0, 1],
+      "still": null
+    },
     "commander": {
       "flat": { "123": "#ffffff" },
       "frames": 124,
       "loop": null,
-      "sizes": [{ "bytes": 1029953, "folder": "commander-640.609c792aec", "height": 360, "width": 640 }],
-      "still": "commander-still.6215124b0d.webp"
-    },
-    "course": {
-      "flat": {},
-      "frames": 1,
-      "loop": null,
       "sizes": [
-        { "bytes": 25703, "folder": "course-1280.67e5207b16", "height": 720, "width": 1280 },
-        { "bytes": 46916, "folder": "course-1920.2c5fdad587", "height": 1080, "width": 1920 }
+        { "bytes": 1944318, "folder": "commander-1280.8abcc56115", "height": 720, "width": 1280 },
+        { "bytes": 2975474, "folder": "commander-1920.1205320a57", "height": 1080, "width": 1920 }
       ],
-      "still": "course-still.d79f18b202.webp"
-    },
-    "docking": {
-      "flat": {
-        "0": "#050004",
-        "154": "#050004",
-        "155": "#050004",
-        "156": "#050004",
-        "157": "#050004",
-        "158": "#050004",
-        "159": "#050004",
-        "160": "#050004",
-        "161": "#050004"
-      },
-      "frames": 162,
-      "loop": null,
-      "sizes": [{ "bytes": 1164643, "folder": "docking-640.777ad5d7f2", "height": 360, "width": 640 }],
-      "still": "docking-still.d7df624857.webp"
+      "span": [0, 1],
+      "still": "commander-still.20bb7a4abd.webp"
     },
     "engine": {
       "flat": {},
-      "frames": 95,
-      "loop": [24, 70],
-      "sizes": [{ "bytes": 675668, "folder": "engine-640.9ade0f769a", "height": 360, "width": 640 }],
-      "still": "engine-still.f95da387cc.webp"
-    },
-    "finale": {
-      "flat": {},
-      "frames": 1,
-      "loop": null,
-      "sizes": [
-        { "bytes": 28050, "folder": "finale-1280.8ea332f3ce", "height": 720, "width": 1280 },
-        { "bytes": 52998, "folder": "finale-1920.c2bc52d78f", "height": 1080, "width": 1920 }
-      ],
-      "still": "finale-still.fd1712d8f5.webp"
+      "frames": 72,
+      "loop": [24, 71],
+      "sizes": [{ "bytes": 453758, "folder": "engine-640.2c8df9cd7d", "height": 360, "width": 640 }],
+      "span": [0, 1],
+      "still": "engine-still.63b2558c41.webp"
     },
     "launch": {
       "flat": { "0": "#ffffff", "1": "#ffffff" },
-      "frames": 68,
+      "frames": 64,
       "loop": null,
-      "sizes": [{ "bytes": 695782, "folder": "launch-640.3b73f60f85", "height": 360, "width": 640 }],
-      "still": "launch-still.ecb68191a6.webp"
-    },
-    "separation": {
-      "flat": {},
-      "frames": 1,
-      "loop": null,
-      "sizes": [
-        { "bytes": 26828, "folder": "separation-1280.c148aa4979", "height": 720, "width": 1280 },
-        { "bytes": 44478, "folder": "separation-1920.ad87c80022", "height": 1080, "width": 1920 }
-      ],
-      "still": "separation-still.94d52ea52f.webp"
+      "sizes": [{ "bytes": 563279, "folder": "launch-640.7bb9741ee0", "height": 360, "width": 640 }],
+      "span": [0, 1],
+      "still": "launch-still.59f92141e9.webp"
     }
   },
+  "models": {
+    "engine": {
+      "camera": {
+        "aspect": 1.77777778,
+        "far": 200,
+        "fov": 27.743438,
+        "near": 0.05,
+        "position": [-0.8213651, -1.7397697, 8.6000004],
+        "quaternion": [-0.0168533, 0, 0, 0.999858]
+      },
+      "lines": {
+        "file": "engine-lines.7a5d6aba20.bin",
+        "groups": [
+          { "count": 1110, "id": "czlon", "start": 0 },
+          { "count": 1200, "id": "nity", "start": 1110 },
+          { "count": 404, "id": "napis", "start": 2310 },
+          { "count": 1400, "id": "dzwon", "start": 2714 },
+          { "count": 1984, "id": "instalacja", "start": 4114 },
+          { "count": 4, "id": "kontur", "start": 6098 }
+        ],
+        "offset": [0, -0.3720002, 0],
+        "scale": 0.00009070101475247776,
+        "segments": 6102
+      },
+      "object": [0.9743701, 0.224951, 0, 0, -0.224951, 0.9743701, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1],
+      "solid": { "file": "engine-solid.11c64355aa.bin", "indexOffset": 56040, "triangles": 15696, "vertices": 9340 }
+    },
+    "rocket": {
+      "lines": {
+        "file": "rocket-lines.47765ca457.bin",
+        "groups": [
+          { "count": 1487, "id": "stopien1", "start": 0 },
+          { "count": 248, "id": "stopien2", "start": 1487 },
+          { "count": 120, "id": "stopien3", "start": 1735 },
+          { "count": 508, "id": "statek", "start": 1855 }
+        ],
+        "offset": [0, 0, 0],
+        "scale": 0.00003051850947599719,
+        "segments": 2363
+      },
+      "still": "rocket-hologram.672ab1d156.webp",
+      "textured": "rocket.fbbd061e8d.glb",
+      "view": { "distance": 2.6, "fov": 20.4, "pitch": 17.2, "roll": 28.6, "turn": 54 }
+    }
+  },
+  "pictures": { "commander": { "file": "picture-commander.b7911d886b.webp", "height": 590, "width": 1080 } },
   "studio": {
     "height": 1080,
     "layers": {

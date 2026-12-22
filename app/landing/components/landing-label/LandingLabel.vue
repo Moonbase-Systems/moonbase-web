@@ -4,7 +4,7 @@ import type { LandingLabelProps, LandingLabelTone } from '.';
 const props = withDefaults(defineProps<LandingLabelProps>(), { as: 'span', tone: 'dim' });
 
 const TONES: Record<LandingLabelTone, string> = {
-  dim: 'text-on-surface-dim',
+  dim: 'text-landing-muted',
   bright: 'text-on-surface',
   accent: 'text-accent',
   warning: 'text-warning',
@@ -12,10 +12,9 @@ const TONES: Record<LandingLabelTone, string> = {
 </script>
 
 <template>
-  <!-- No display class on purpose: the caller may hide the label per breakpoint. -->
   <component
     :is="props.as"
-    class="text-label lg:text-label-lg font-mono uppercase"
+    class="font-mono text-landing-label uppercase"
     :class="TONES[props.tone]"
   >
     <slot />

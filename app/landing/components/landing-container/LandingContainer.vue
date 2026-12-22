@@ -7,7 +7,7 @@ const props = withDefaults(defineProps<LandingContainerProps>(), { as: 'div' });
 <template>
   <component
     :is="props.as"
-    class="px-xx-lg lg:px-xxxx-lg mx-auto w-full max-w-[120rem] journey:max-w-none"
+    class="px-xx-lg lg:px-xxxx-lg mx-auto w-full max-w-[120rem]"
   >
     <slot />
   </component>

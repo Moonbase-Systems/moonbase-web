@@ -1,10 +1,44 @@
 import { describe, expect, it } from 'vitest';
 
-import { decodeWindow, loadingOrder, loopFrame, nearestFrame, pickSize, shareToFrame } from './film.utils';
+import {
+  decodeWindow,
+  frameToShare,
+  loadingOrder,
+  loopFrame,
+  mapRange,
+  nearestFrame,
+  pickSize,
+  shareToFrame,
+} from './film.utils';
 
 describe('shareToFrame', () => {
   it('covers the first and the last frame and stays inside', () => {
     expect([0, 0.5, 1, -1, 2, Number.NaN].map((share) => shareToFrame(share, 101))).toEqual([0, 50, 100, 0, 100, 0]);
+  });
+});
+
+describe('films of one moment with different numbers of frames', () => {
+  // A preview with frames 1, 4, … 70 of 72, and the hologram with all of them
+  const preview = { frames: 24, span: [0, 69 / 71] as const };
+  const full = { frames: 72, span: [0, 1] as const };
+
+  it('show the same moment for the same share', () => {
+    for (let frame = 0; frame < preview.frames; frame += 1) {
+      const share = frameToShare(frame, preview.frames, preview.span);
+      expect(shareToFrame(share, full.frames, full.span)).toBe(frame * 3);
+      expect(shareToFrame(share, preview.frames, preview.span)).toBe(frame);
+    }
+  });
+
+  it('hold the last frame after the end of the shorter one', () => {
+    expect(shareToFrame(1, preview.frames, preview.span)).toBe(23);
+  });
+});
+
+describe('mapRange', () => {
+  it('moves a value to another range and keeps it inside', () => {
+    expect([0, 1, 1.5, 2, 3].map((value) => mapRange(value, [1, 2], [10, 20]))).toEqual([10, 10, 15, 20, 20]);
+    expect(mapRange(0.25, [0, 1])).toBe(0.25);
   });
 });
 
@@ -45,6 +79,19 @@ describe('decodeWindow', () => {
 
   it('skips what has not arrived and stops at the ends', () => {
     expect(decodeWindow(8, 1, 10, (index) => index % 4 === 0, { ahead: 3, behind: 2 })).toEqual([8, 4, 0]);
+  });
+});
+
+describe('decodeWindow of a part that repeats', () => {
+  it('goes from the last frame back to the first', () => {
+    const all = () => true;
+    expect(decodeWindow(8, 1, 20, all, { ahead: 3, behind: 1 }, [4, 9])).toEqual([8, 9, 4, 5, 7]);
+    expect(decodeWindow(5, 1, 20, all, { ahead: 9, behind: 0 }, [4, 6])).toEqual([5, 6, 4]);
+  });
+
+  it('ends when the nearest loaded frame is still outside of the part', () => {
+    const few = (index: number) => index === 2 || index === 6;
+    expect(decodeWindow(2, 1, 20, few, { ahead: 3, behind: 1 }, [4, 9])).toEqual([2, 6]);
   });
 });
 
