@@ -56,7 +56,7 @@ describe('anomalyGoal', () => {
 
 describe('advanceAnomaly', () => {
   it('falls in as filmed, frame by frame, and then cuts to the front view', () => {
-    const { frames, seconds } = play(before, down(ANOMALY.rest));
+    const { frames, seconds } = play(before, down(ANOMALY.alone));
     expect(seconds).toBeCloseTo(4.04, 1);
     expect([...new Set(frames)]).toEqual(Array.from({ length: SHOTS.front[0] }, (_, index) => index + 1));
   });

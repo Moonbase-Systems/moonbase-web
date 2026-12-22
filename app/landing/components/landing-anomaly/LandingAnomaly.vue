@@ -10,6 +10,7 @@ import {
   anomalyView,
   type CutStage,
   cutStage,
+  SEEN,
 } from '../../motion/anomaly-film';
 import { glitchClipPath, type GlitchLook, makeGlitchShapes } from '../../motion/glitch';
 import LandingContainer from '../landing-container/LandingContainer.vue';
@@ -99,6 +100,7 @@ useScrollScene(root, {
   end: 'bottom top',
   length: ANOMALY.length,
   stops: ANOMALY.stops,
+  hold: { at: ANOMALY.rest, isSeen: () => place === ANOMALY_PLACES.front && sinceCut >= SEEN },
   onMove: (time) => {
     const isFirst = scroll === null;
     if (!scroll) scroll = { time, direction: time > ANOMALY.rest ? -1 : 1 };
