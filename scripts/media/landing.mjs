@@ -10,8 +10,8 @@
  *
  * Sources (outside the repository): $MOONBASE_LANDING_ASSETS, default ../landing-assets. Needs ffmpeg in the PATH.
  *
- * Output: .media/landing/, served at /media/landing, and media/landing.json, committed. Names carry a content hash as in
- * build.mjs. build.mjs empties .media, so run this after it.
+ * Output: media/landing/, served at /media/landing, and media/landing.json. Both are committed and travel with the site.
+ * Names carry a content hash as in build.mjs.
  */
 import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -28,7 +28,7 @@ import { FILMS, MODELS, PICTURES, STUDIOS } from './films.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const ASSETS = resolve(process.env.MOONBASE_LANDING_ASSETS ?? join(ROOT, '../landing-assets'));
-const OUT = join(ROOT, '.media/landing');
+const OUT = join(ROOT, 'media/landing');
 const MANIFEST = join(ROOT, 'media/landing.json');
 const WIDTHS = [1280, 1920];
 const QUALITY = 55;

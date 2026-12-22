@@ -37,7 +37,7 @@ needs no token.
 
 ## Media
 
-Images, the turntable and the 3D model are not in git. `pnpm media:build` makes them from the renders in
+Images, the turntable and the 3D model of the Commander pages are not in git. `pnpm media:build` makes them from the renders in
 `$MOONBASE_COMMANDER_REF` (default `../electronics/moonbase-commander-ref`) and from the videos and posters in
 `$MOONBASE_WEB_CAPTURES` (default `../moonbase-web-agents/media-sources`). Videos are copied as they are. It writes:
 
@@ -55,8 +55,9 @@ with a new manifest. The container reads the folder named by `MEDIA_DIR`.
 ### Front page
 
 `pnpm media:landing` makes the frames of the front page films, the 3D models with their still pictures, and
-the layers of the Studio interface (the editor and the virtual studio) from `$MOONBASE_LANDING_ASSETS` (default `../landing-assets`). It needs `ffmpeg`. It writes `.media/landing/` and
-`media/landing.json`, committed. `media:build` empties `.media/`, so run this after it and only then sync.
+the layers of the Studio interface (the editor and the virtual studio) from `$MOONBASE_LANDING_ASSETS` (default `../landing-assets`). It needs `ffmpeg`. It writes `media/landing/` and
+`media/landing.json`. Both are committed and travel in the image of the site, so they need no sync. The server reads them
+from `LANDING_MEDIA_DIR` (default `media`). Commit only finished films: every version stays in the history of git.
 
 `scripts/media/films.mjs` lists the sources of every film, the best first. A finished render replaces its preview with the
 same command:

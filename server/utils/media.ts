@@ -26,6 +26,14 @@ export function resolveMediaPath(directory: string, requested: string): string |
   return file.startsWith(root + sep) && !requested.includes('\0') ? file : undefined;
 }
 
+/** The media of the front page are committed and travel with the site. All others lie in a folder on the host. */
+const LANDING = 'landing/';
+
+/** The folder that holds a requested file. */
+export function mediaDirectory(requested: string, env: Readonly<Record<string, string | undefined>>): string {
+  return requested.startsWith(LANDING) ? env.LANDING_MEDIA_DIR || 'media' : env.MEDIA_DIR || '.media';
+}
+
 /**
  * Reads a `Range` header with one range. Safari plays a video only when the server answers ranges.
  * `undefined`: send the whole file. `null`: the range cannot be satisfied.

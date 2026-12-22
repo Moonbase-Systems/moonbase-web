@@ -11,7 +11,7 @@ import type {
   VirtualStudioLayerId,
 } from '../models/landing-media.domain';
 
-/* None of these files is in git: scripts/media/landing.mjs puts them in .media and writes their names, with hashes. */
+/* scripts/media/landing.mjs puts these files in media/landing and writes their names, with hashes. */
 export const landingMediaUrl = (file: string): string => `/media/landing/${file}`;
 
 /* JSON has arrays where the types have pairs, hence the steps through unknown. */

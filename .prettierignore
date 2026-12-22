@@ -22,3 +22,4 @@ live-css/**
 *.sh
 pnpm-lock.yaml
 public/landing
+media/landing/
