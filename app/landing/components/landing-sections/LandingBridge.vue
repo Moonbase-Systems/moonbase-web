@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { useBridgeRelease } from '../../composables/useBridgeRelease';
-import { LANDING_FILMS } from '../../constants/media';
-import { FILM_PACE } from '../../constants/motion';
+import { FILM_LENGTH } from '../../constants/motion';
 import type { ChapterBuild } from '../../models/journey.domain';
 import { drift, play, show, wipe } from '../../motion/beats';
 import { clamp } from '../../utils/film.utils';
@@ -20,11 +19,9 @@ const ROWS = ['sourceLoss', 'studioClosed', 'encoder'] as const;
 
 /*
  * The film flies out of the nozzle, then the engine runs by itself for as long as there is something to read, and goes
- * out at the end. Times are in heights of the window; the two moves take their length from the film.
+ * out at the end. Times are in heights of the window.
  */
-const { frames, loop } = LANDING_FILMS.engine;
-const FLY_OUT = loop ? loop[0] / FILM_PACE.engine : 0.5;
-const SHUT_DOWN = loop ? (frames - 1 - loop[1]) / FILM_PACE.engine : 0.45;
+const { flyOut: FLY_OUT, shutDown: SHUT_DOWN } = FILM_LENGTH.engine;
 const OVERLAP = 0.28;
 const TITLE = FLY_OUT - 0.1;
 const FACTS = TITLE + 1.35;

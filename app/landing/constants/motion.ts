@@ -6,24 +6,20 @@ export const JOURNEY_QUERY =
   '(min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) and (scripting: enabled)';
 
 /**
- * Tempo of each film, in frames per height of the window. The length of a chapter follows from it and from the film, so
- * a longer or shorter render needs no other change.
+ * How much scroll each film takes, in heights of the window. This is the tempo of its chapter. It does not follow from
+ * the number of frames, so a preview with every second frame and the finished render scroll in the same way.
  */
-export const FILM_PACE = {
-  commander: 40,
-  launch: 34,
-  docking: 42,
-  separation: 45,
-  engine: 30,
-  course: 62,
-  finale: 60,
+export const FILM_LENGTH = {
+  commander: 3.1,
+  launch: 3.4,
+  docking: 3.8,
+  separation: 2.6,
+  /** From the nozzle to the running engine, and from there to the engine that went out. */
+  engine: { flyOut: 0.8, shutDown: 0.8 },
+  course: 2.3,
+  /** Short, because it is only the end of the page. */
+  finale: 0.9,
 } as const;
 
-/** Frames per second of the part of a film that repeats by itself. */
-export const LOOP_RATE = 24;
-
-/** Scroll for a film that is still one picture, in heights of the window. */
-export const STILL_LENGTH = 1.8;
-
-/** The pin of the finale is short, because it is only the end of the page. */
-export const FINALE_MAX_LENGTH = 0.9;
+/** How long the part of a film that repeats by itself takes, in seconds. */
+export const LOOP_SECONDS = 2;

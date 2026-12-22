@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { CHAPTER_FILMS_KEY, JOURNEY_KEY } from '../../composables/useJourney';
 import { LANDING_FILMS, landingMediaUrl } from '../../constants/media';
-import { LOOP_RATE } from '../../constants/motion';
+import { LOOP_SECONDS } from '../../constants/motion';
 import { createFilmPlayer, type FilmPlayer } from '../../media/film-player';
 import type { FilmHandle } from '../../models/journey.domain';
 import { loopFrame, pickSize, shareToFrame } from '../../utils/film.utils';
@@ -75,7 +75,7 @@ onMounted(() => {
       }
       // Starts at its first frame, so the scroll runs into it without a jump
       loopedSince ??= seconds;
-      player?.seek(loopFrame((seconds - loopedSince) * LOOP_RATE, film.loop));
+      player?.seek(loopFrame((seconds - loopedSince) / LOOP_SECONDS, film.loop));
     },
   };
   films?.add(handle);

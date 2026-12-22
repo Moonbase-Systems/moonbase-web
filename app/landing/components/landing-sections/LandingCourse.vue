@@ -1,14 +1,14 @@
 <script setup lang="ts">
+import { FILM_LENGTH } from '../../constants/motion';
 import type { ChapterBuild } from '../../models/journey.domain';
 import { drift, play, show, wipe } from '../../motion/beats';
-import { filmLength } from '../../utils/chapter.utils';
 import LandingChapter from '../landing-chapter/LandingChapter.vue';
 import LandingFilm from '../landing-film/LandingFilm.vue';
 import LandingWipe from '../landing-wipe/LandingWipe.vue';
 
 const { t } = useI18n();
 
-const LENGTH = filmLength('course');
+const LENGTH = FILM_LENGTH.course;
 
 const build: ChapterBuild = (context) => {
   const { film, find, timeline } = context;

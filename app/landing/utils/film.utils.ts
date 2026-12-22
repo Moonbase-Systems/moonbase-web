@@ -58,6 +58,6 @@ export const pickSize = (sizes: readonly LandingFilmSize[], width: number): Land
   return (ordered.find((size) => size.width >= width) ?? ordered.at(-1)) as LandingFilmSize;
 };
 
-/** The frame of a repeating part after `played` frames of it. */
-export const loopFrame = (played: number, [first, last]: readonly [number, number]): number =>
-  first + (Math.floor(played) % (last - first + 1));
+/** The frame of a repeating part after `turns` of it: 1.5 is the middle of the second turn. */
+export const loopFrame = (turns: number, [first, last]: readonly [number, number]): number =>
+  first + Math.floor((turns % 1) * (last - first + 1));
