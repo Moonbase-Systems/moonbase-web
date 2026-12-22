@@ -5,9 +5,12 @@
       "flat": { "0": "#050004", "215": "#050004" },
       "frames": 216,
       "loop": [84, 179],
-      "sizes": [{ "bytes": 1885861, "folder": "anomaly-960.c6312b62f8", "height": 540, "width": 960 }],
+      "sizes": [
+        { "bytes": 2789999, "folder": "anomaly-1280.322bc0f5a1", "height": 720, "width": 1280 },
+        { "bytes": 4508706, "folder": "anomaly-1920.0929bb5037", "height": 1080, "width": 1920 }
+      ],
       "span": [0, 1],
-      "still": "anomaly-still.356b7b9d19.webp"
+      "still": "anomaly-still.809f669e70.webp"
     },
     "astronaut": {
       "flat": {},
