@@ -26,7 +26,7 @@ needs no token.
 | `pnpm test`                     | Unit tests                                               |
 | `pnpm build`                    | Production build with prerendered pages                  |
 | `pnpm media:build`              | Web media from the renders, see below                    |
-| `pnpm media:landing`            | Films of the front page, see below                       |
+| `pnpm media:landing`            | Films and pictures of the front page, see below          |
 | `pnpm qa:stills --out <folder>` | Stills of every page, in both languages and at two sizes |
 
 ## Content
@@ -51,8 +51,23 @@ Pages never write a file name. They use `<MediaStill>` or the functions in `app/
 `MEDIA_SYNC_TARGET=<admin>@<host> scripts/media/sync.sh` copies `.media/` to the host. Sync before deploying a version
 with a new manifest. The container reads the folder named by `MEDIA_DIR`.
 
-`media:build` empties `.media/`, so run `pnpm media:landing` after it (films of the front page, from
-`$MOONBASE_LANDING_FILMS`) and only then sync.
+### Front page
+
+`pnpm media:landing` makes the frames of the front page films and the layers of the Studio interface from
+`$MOONBASE_LANDING_ASSETS` (default `../landing-assets`). It needs `ffmpeg`. It writes `.media/landing/` and
+`media/landing.json`, committed. `media:build` empties `.media/`, so run this after it and only then sync.
+
+`scripts/media/films.mjs` lists the sources of every film, the best first. A finished render replaces its preview with the
+same command:
+
+```sh
+pnpm media:landing                       # everything
+pnpm media:landing commander docking     # only these films
+pnpm media:landing launch=<folder>       # one film from this folder of PNG frames, a video or a picture
+```
+
+The length of a chapter follows from the number of frames and its tempo in `app/landing/constants/motion.ts`. The page
+plays the films by scroll only on a computer (`JOURNEY_QUERY` in the same file). Elsewhere it shows one still per film.
 
 ## Step panels
 
