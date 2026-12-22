@@ -143,6 +143,13 @@ const time = computed(() => now.value?.toLocaleTimeString(locale.value, { hour: 
   text-shadow: none;
 }
 
+/* Beside the rail with the sections, as wide as in LandingRail.vue */
+@media (width >= 1280px) and (height >= 600px) and (scripting: enabled) {
+  .viewfinder-text.right-0 {
+    padding-right: 8.8rem;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .viewfinder-dot {
     animation: viewfinder-dot 1.6s steps(1, end) infinite;

@@ -7,7 +7,10 @@ const { t } = useI18n();
 </script>
 
 <template>
-  <LandingAstronaut :alt="t('landing.finale.alt')">
+  <LandingAstronaut
+    id="baza"
+    :alt="t('landing.finale.alt')"
+  >
     <div class="gap-xxxx-lg flex flex-col items-start">
       <h2 class="text-on-surface max-w-[56rem] text-balance text-landing-heading">{{ t('landing.finale.title') }}</h2>
       <div class="gap-md flex flex-wrap">
