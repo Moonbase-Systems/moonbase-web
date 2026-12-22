@@ -11,6 +11,34 @@
     },
     "lead": "Prace innych autorów widoczne na renderach i w modelu Commandera.",
     "licence": "Licencja",
+    "nasa": {
+      "disclaimer": "NASA nie wspiera Moonbase i nie jest z nim powiązana.",
+      "items": {
+        "earth-day": {
+          "changes": "Powierzchnia Ziemi w naszych renderach. Chmury są nasze.",
+          "part": "Mapa Ziemi w dzień"
+        },
+        "earth-night": {
+          "changes": "Nocna strona Ziemi w naszych renderach.",
+          "part": "Światła miast nocą"
+        },
+        "moon": {
+          "changes": "Kolor i rzeźba powierzchni w naszych renderach.",
+          "part": "Mapy Księżyca"
+        },
+        "saturn-v": {
+          "changes": "Zmieniliśmy kolory i napisy na własne, bez znaków NASA i flag.",
+          "part": "Rakieta"
+        },
+        "spacesuit": {
+          "changes": "Ustawiliśmy postać w skoku i zdjęliśmy oznaczenia.",
+          "part": "Skafander astronauty"
+        }
+      },
+      "lead": "Filmy na stronie głównej są naszymi renderami. Powstały z modeli i map NASA, a krótkie ujęcie lotu na Księżyc jest filmem NASA.",
+      "terms": "Zasady użycia materiałów NASA",
+      "title": "Materiały NASA na stronie głównej"
+    },
     "source": "Źródło",
     "title": "Licencje i autorzy"
   }
