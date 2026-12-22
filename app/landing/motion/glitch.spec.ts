@@ -51,9 +51,16 @@ describe('planGlitch', () => {
     const waits = plans.map(({ wait }) => wait);
     const share = (test: (wait: number) => boolean) => waits.filter(test).length / waits.length;
     expect(share((wait) => wait <= GLITCH_TIMES.again[1])).toBeGreaterThan(0.35);
-    expect(share((wait) => wait > 8000)).toBeGreaterThan(0.08);
+    expect(share((wait) => wait > 3000)).toBeGreaterThan(0.1);
+    expect(Math.max(...waits)).toBeLessThanOrEqual(GLITCH_TIMES.quiet[1]);
     const sizes = plans.map(({ looks }) => looks[0]!.shapes.length);
     expect(Math.max(...sizes)).toBeGreaterThan(Math.min(...sizes) * 3);
+  });
+
+  it('comes more often where the look says so', () => {
+    const waits = Array.from({ length: 500 }, () => planGlitch(random, { ...LOOK, quiet: [400, 1400] }).wait);
+    expect(Math.min(...waits)).toBeGreaterThanOrEqual(400);
+    expect(Math.max(...waits)).toBeLessThanOrEqual(1400);
   });
 
   it('never flashes more than three times within a second', () => {

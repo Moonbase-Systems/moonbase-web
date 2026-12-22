@@ -123,7 +123,8 @@ onBeforeUnmount(stop);
 
 useGlitches(
   () => hasHologram.value && isVisible.value,
-  { area: [0.04, 0.04, 0.96, 0.96], aspect: size.width / size.height, cell: 0.07, clusters: 7 },
+  // The leap is short, so he fails all the way: several times on the way up and on through the hovering
+  { area: [0.04, 0.04, 0.96, 0.96], aspect: size.width / size.height, cell: 0.07, clusters: 7, quiet: [400, 1400] },
   (shapes) => {
     clip.value = shapes ? glitchClipPath(shapes) : undefined;
   },
