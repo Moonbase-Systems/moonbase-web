@@ -59,4 +59,36 @@ export type LandingPicture = { file: string; width: number; height: number };
 export type StudioLayerId =
   'podstawa' | 'kadr' | 'napis' | 'zaznaczenie' | 'opis' | 'zrodla' | 'mikser' | 'wlasciwosci' | 'pasek' | 'nadawanie';
 
-export type StudioLayer = { id: StudioLayerId; file: string; x: number; y: number; width: number; height: number };
+export type VirtualStudioLayerId =
+  | 'podstawa'
+  | 'rysunek'
+  | 'plan'
+  | 'nastepna'
+  | 'program'
+  | 'realizator'
+  | 'wyscig'
+  | 'sygnaly'
+  | 'transmisja'
+  | 'lista'
+  | 'panel'
+  | 'naglowek';
+
+export type StudioLayer<Id extends string = string> = {
+  id: Id;
+  file: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  /** The place of the picture in a monitor, as shares of the layer: left, top, width and height. */
+  picture?: readonly [number, number, number, number];
+};
+
+/** The interface of Studio cut into layers, from the bottom to the top, in pixels of the interface. */
+export type StudioMedia<Id extends string = string> = {
+  width: number;
+  height: number;
+  layers: Readonly<Record<'pl' | 'en', readonly StudioLayer<Id>[]>>;
+  /** Plays on the picture of a monitor. */
+  film?: string;
+};

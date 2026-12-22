@@ -179,5 +179,212 @@
       ]
     },
     "width": 1920
+  },
+  "virtualStudio": {
+    "film": "virtual-studio-film.dde63399d9.mp4",
+    "height": 1184,
+    "layers": {
+      "en": [
+        {
+          "file": "virtual-studio-en-podstawa.aa63abff4d.webp",
+          "height": 1184,
+          "id": "podstawa",
+          "width": 1920,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "file": "virtual-studio-en-rysunek.566fa37e8e.webp",
+          "height": 298,
+          "id": "rysunek",
+          "width": 486,
+          "x": 337,
+          "y": 113
+        },
+        {
+          "file": "virtual-studio-en-plan.30119af290.webp",
+          "height": 300,
+          "id": "plan",
+          "width": 488,
+          "x": 336,
+          "y": 112
+        },
+        {
+          "file": "virtual-studio-en-nastepna.1ba9464764.webp",
+          "height": 300,
+          "id": "nastepna",
+          "picture": [0.050898, 0.219444, 0.898204, 0.561111],
+          "width": 334,
+          "x": 840,
+          "y": 112
+        },
+        {
+          "file": "virtual-studio-en-program.1d5e53cf44.webp",
+          "height": 300,
+          "id": "program",
+          "picture": [0.053892, 0.220625, 0.892216, 0.55875],
+          "width": 334,
+          "x": 1190,
+          "y": 112
+        },
+        {
+          "file": "virtual-studio-en-realizator.09674f61f3.webp",
+          "height": 235,
+          "id": "realizator",
+          "width": 1184,
+          "x": 338,
+          "y": 430
+        },
+        {
+          "file": "virtual-studio-en-wyscig.9e03b0431a.webp",
+          "height": 275,
+          "id": "wyscig",
+          "width": 1184,
+          "x": 338,
+          "y": 666
+        },
+        {
+          "file": "virtual-studio-en-sygnaly.9b07ca3097.webp",
+          "height": 180,
+          "id": "sygnaly",
+          "width": 1184,
+          "x": 338,
+          "y": 950
+        },
+        {
+          "file": "virtual-studio-en-transmisja.45313bd7e2.webp",
+          "height": 48,
+          "id": "transmisja",
+          "width": 1204,
+          "x": 328,
+          "y": 56
+        },
+        {
+          "file": "virtual-studio-en-lista.10d101ed9f.webp",
+          "height": 821,
+          "id": "lista",
+          "width": 319,
+          "x": 0,
+          "y": 48
+        },
+        {
+          "file": "virtual-studio-en-panel.08ad79f298.webp",
+          "height": 1136,
+          "id": "panel",
+          "width": 379,
+          "x": 1541,
+          "y": 48
+        },
+        {
+          "file": "virtual-studio-en-naglowek.2883c65791.webp",
+          "height": 48,
+          "id": "naglowek",
+          "width": 1920,
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "pl": [
+        {
+          "file": "virtual-studio-pl-podstawa.f85ed060b0.webp",
+          "height": 1184,
+          "id": "podstawa",
+          "width": 1920,
+          "x": 0,
+          "y": 0
+        },
+        {
+          "file": "virtual-studio-pl-rysunek.e029fae40d.webp",
+          "height": 298,
+          "id": "rysunek",
+          "width": 486,
+          "x": 337,
+          "y": 113
+        },
+        {
+          "file": "virtual-studio-pl-plan.d621110b23.webp",
+          "height": 300,
+          "id": "plan",
+          "width": 488,
+          "x": 336,
+          "y": 112
+        },
+        {
+          "file": "virtual-studio-pl-nastepna.84acb1b5c9.webp",
+          "height": 300,
+          "id": "nastepna",
+          "picture": [0.050898, 0.219444, 0.898204, 0.561111],
+          "width": 334,
+          "x": 840,
+          "y": 112
+        },
+        {
+          "file": "virtual-studio-pl-program.01c5e1ab5a.webp",
+          "height": 300,
+          "id": "program",
+          "picture": [0.053892, 0.220625, 0.892216, 0.55875],
+          "width": 334,
+          "x": 1190,
+          "y": 112
+        },
+        {
+          "file": "virtual-studio-pl-realizator.d4ccb235c0.webp",
+          "height": 251,
+          "id": "realizator",
+          "width": 1184,
+          "x": 338,
+          "y": 430
+        },
+        {
+          "file": "virtual-studio-pl-wyscig.841eda48b0.webp",
+          "height": 275,
+          "id": "wyscig",
+          "width": 1184,
+          "x": 338,
+          "y": 682
+        },
+        {
+          "file": "virtual-studio-pl-sygnaly.ae00e46565.webp",
+          "height": 180,
+          "id": "sygnaly",
+          "width": 1184,
+          "x": 338,
+          "y": 966
+        },
+        {
+          "file": "virtual-studio-pl-transmisja.96cef44ad1.webp",
+          "height": 48,
+          "id": "transmisja",
+          "width": 1204,
+          "x": 328,
+          "y": 56
+        },
+        {
+          "file": "virtual-studio-pl-lista.f9edc4c645.webp",
+          "height": 781,
+          "id": "lista",
+          "width": 319,
+          "x": 0,
+          "y": 48
+        },
+        {
+          "file": "virtual-studio-pl-panel.2df5045f31.webp",
+          "height": 1136,
+          "id": "panel",
+          "width": 379,
+          "x": 1541,
+          "y": 48
+        },
+        {
+          "file": "virtual-studio-pl-naglowek.23f00f1f08.webp",
+          "height": 48,
+          "id": "naglowek",
+          "width": 1920,
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    "width": 1920
   }
 }

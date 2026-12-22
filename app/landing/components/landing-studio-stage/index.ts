@@ -1,7 +1,11 @@
+import type { StudioStage } from '../../constants/studio';
+
 export interface LandingStudioStageProps {
+  /** The interface that comes apart. */
+  stage: StudioStage;
   /** What the picture shows. */
   alt: string;
-  /** Which of the four described parts stands in front, from 0. */
+  /** Which of the described parts stands in front, from 0. */
   active: number;
 }
 

@@ -5,7 +5,9 @@ import type {
   LandingFilmId,
   LandingPicture,
   LandingRocketMedia,
-  StudioLayer,
+  StudioLayerId,
+  StudioMedia,
+  VirtualStudioLayerId,
 } from '../models/landing-media.domain';
 
 /* None of these files is in git: scripts/media/landing.mjs puts them in .media and writes their names, with hashes. */
@@ -16,5 +18,5 @@ export const LANDING_FILMS = media.films as unknown as Record<LandingFilmId, Lan
 export const LANDING_MODELS = media.models as unknown as { rocket: LandingRocketMedia; engine: LandingEngineMedia };
 export const LANDING_PICTURES = media.pictures as Record<'commander', LandingPicture>;
 
-export const STUDIO_SIZE = { width: media.studio.width, height: media.studio.height };
-export const STUDIO_LAYERS = media.studio.layers as unknown as Record<'pl' | 'en', readonly StudioLayer[]>;
+export const EDITOR_MEDIA = media.studio as unknown as StudioMedia<StudioLayerId>;
+export const VIRTUAL_STUDIO_MEDIA = media.virtualStudio as unknown as StudioMedia<VirtualStudioLayerId>;

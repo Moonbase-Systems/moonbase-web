@@ -55,7 +55,7 @@ with a new manifest. The container reads the folder named by `MEDIA_DIR`.
 ### Front page
 
 `pnpm media:landing` makes the frames of the front page films, the 3D models with their still pictures, and
-the layers of the Studio interface from `$MOONBASE_LANDING_ASSETS` (default `../landing-assets`). It needs `ffmpeg`. It writes `.media/landing/` and
+the layers of the Studio interface (the editor and the virtual studio) from `$MOONBASE_LANDING_ASSETS` (default `../landing-assets`). It needs `ffmpeg`. It writes `.media/landing/` and
 `media/landing.json`, committed. `media:build` empties `.media/`, so run this after it and only then sync.
 
 `scripts/media/films.mjs` lists the sources of every film, the best first. A finished render replaces its preview with the
@@ -63,7 +63,7 @@ same command:
 
 ```sh
 pnpm media:landing                       # everything
-pnpm media:landing engine models         # only these: films, or studio, models, pictures
+pnpm media:landing engine models         # only these: films, or studio, virtualStudio, models, pictures
 pnpm media:landing launch=<folder>       # one film from this folder of PNG frames, a video or a picture
 pnpm media:landing launch=auto           # back to the best source of films.mjs
 ```

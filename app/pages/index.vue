@@ -15,6 +15,7 @@ import LandingReasons from '../landing/components/landing-sections/LandingReason
 import LandingSound from '../landing/components/landing-sections/LandingSound.vue';
 import LandingStudio from '../landing/components/landing-sections/LandingStudio.vue';
 import LandingSystem from '../landing/components/landing-sections/LandingSystem.vue';
+import LandingVirtualStudio from '../landing/components/landing-sections/LandingVirtualStudio.vue';
 
 const { t } = useI18n();
 
@@ -42,6 +43,7 @@ useHead({ titleTemplate: (title) => title ?? 'Moonbase' });
     <LandingReasons />
     <LandingSystem />
     <LandingStudio />
+    <LandingVirtualStudio />
     <LandingDirector />
     <LandingSound />
     <LandingBridge />

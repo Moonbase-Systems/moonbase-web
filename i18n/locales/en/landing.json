@@ -595,6 +595,55 @@
         }
       },
       "title": "From camera to viewer."
+    },
+    "virtualStudio": {
+      "alt": "The virtual studio in Moonbase Studio pulled apart into layers: the 3D plan, the monitors, the race of the scenes and the signals. A rocket lifts off in the Program monitor",
+      "details": {
+        "camera": {
+          "term": "Camera",
+          "value": "Position, field of view, shot type and priority from 1 to 5"
+        },
+        "keys": {
+          "term": "Keys",
+          "value": "1–9 for the director’s scenes, Shift and 1–9 for the others"
+        },
+        "layouts": {
+          "term": "Layouts",
+          "value": "“Live” with the monitors, or a large plan"
+        },
+        "needs": {
+          "term": "Requirements",
+          "value": "Moonbase Bridge, connected"
+        },
+        "room": {
+          "term": "Room",
+          "value": "Size in metres, a grid and view cones"
+        },
+        "target": {
+          "term": "Who it sees",
+          "value": "Follows from the cone, or you pick a person yourself"
+        }
+      },
+      "lead": "Place cameras, people and microphones on the plan just as they stand in the room. Then run the whole broadcast from here.",
+      "parts": {
+        "monitors": {
+          "text": "The scene waiting its turn, beside the one your viewers see.",
+          "title": "Next and Program"
+        },
+        "plan": {
+          "text": "Cameras, people and microphones in 3D or from above. A cone shows who each camera sees.",
+          "title": "Studio plan"
+        },
+        "race": {
+          "text": "Every rocket is a scene. The better its score, the closer it gets to Program. Click a rocket to put its scene on Program.",
+          "title": "The scene race"
+        },
+        "signals": {
+          "text": "See who is speaking and whether each lens is clear. The log gives the time and reason of the latest changes.",
+          "title": "Signals and change log"
+        }
+      },
+      "title": "A virtual studio on one screen."
     }
   }
 }

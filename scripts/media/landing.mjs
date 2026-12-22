@@ -3,7 +3,7 @@
  * layers of the Studio interface.
  *
  *   pnpm media:landing                       everything, from the best source there is (films.mjs)
- *   pnpm media:landing launch models         only the named films or parts: studio, models, pictures
+ *   pnpm media:landing launch models         only the named films or parts: studio, virtualStudio, models, pictures
  *   pnpm media:landing launch=<source>       one film from this folder of PNG frames, video or picture; the choice is
  *                                            kept in media/landing.json for the next runs
  *   pnpm media:landing launch=auto           back to the best source of films.mjs
@@ -15,16 +15,16 @@
  */
 import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { cp, mkdir, mkdtemp, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { cpus, tmpdir } from 'node:os';
-import { basename, dirname, join, relative, resolve } from 'node:path';
+import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 
 import prettier from 'prettier';
 import sharp from 'sharp';
 
-import { FILMS, MODELS, PICTURES, STUDIO } from './films.mjs';
+import { FILMS, MODELS, PICTURES, STUDIOS } from './films.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const ASSETS = resolve(process.env.MOONBASE_LANDING_ASSETS ?? join(ROOT, '../landing-assets'));
@@ -254,23 +254,38 @@ const buildFilm = async (name, given) => {
   }
 };
 
-const buildStudio = async () => {
-  const root = join(ASSETS, STUDIO.folder);
+const round = (value) => Number(value.toFixed(6));
+
+const buildStudio = async (name) => {
+  const { folder, skip, film } = STUDIOS[name];
+  const root = join(ASSETS, folder);
   const layout = JSON.parse(await readFile(join(root, 'uklad.json'), 'utf8'));
+  const prefix = name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
   const layers = {};
 
   for (const [locale, list] of Object.entries(layout.jezyki)) {
     layers[locale] = [];
-    for (const { id, plik, x, y, szerokosc: width, wysokosc: height } of list) {
-      if (STUDIO.skip.includes(id)) continue;
-      const source = join(root, plik.replace('.png', '.webp'));
-      const file = `studio-${locale}-${basename(source, '.webp')}.${hashOf([await readFile(source)])}.webp`;
-      await cp(source, join(OUT, file));
-      layers[locale].push({ id, file, x, y, width, height });
+    for (const { id, plik, ostry, x, y, szerokosc: width, wysokosc: height, obraz } of list) {
+      if (skip.includes(id)) continue;
+      const data = await readFile(join(root, (ostry ?? plik).replace('.png', '.webp')));
+      const file = await writeHashed(`${prefix}-${locale}-${id}`, 'webp', data);
+      // The place of the picture in a monitor, as shares of its layer: left, top, width and height
+      const picture = obraz && [
+        round((obraz.x - x) / width),
+        round((obraz.y - y) / height),
+        round(obraz.szerokosc / width),
+        round(obraz.wysokosc / height),
+      ];
+      layers[locale].push({ id, file, x, y, width, height, ...(picture && { picture }) });
     }
   }
-  console.log(`studio: ${Object.values(layers).flat().length} layers`);
-  return { width: layout.szerokosc, height: layout.wysokosc, layers };
+  console.log(`${name}: ${Object.values(layers).flat().length} layers`);
+  return {
+    width: layout.szerokosc,
+    height: layout.wysokosc,
+    layers,
+    ...(film && { film: await writeHashed(`${prefix}-film`, 'mp4', await readFile(join(root, film))) }),
+  };
 };
 
 const readLines = async (path) => {
@@ -383,7 +398,11 @@ const buildPictures = async () => {
 };
 
 /** Everything that is not a film. */
-const PARTS = { studio: buildStudio, models: buildModels, pictures: buildPictures };
+const PARTS = {
+  ...Object.fromEntries(Object.keys(STUDIOS).map((name) => [name, () => buildStudio(name)])),
+  models: buildModels,
+  pictures: buildPictures,
+};
 
 const wanted = process.argv.slice(2).map((argument) => {
   const [name, ...path] = argument.split('=');

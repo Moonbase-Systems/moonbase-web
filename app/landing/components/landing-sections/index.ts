@@ -11,3 +11,4 @@ export { default as LandingReasons } from './LandingReasons.vue';
 export { default as LandingSound } from './LandingSound.vue';
 export { default as LandingStudio } from './LandingStudio.vue';
 export { default as LandingSystem } from './LandingSystem.vue';
+export { default as LandingVirtualStudio } from './LandingVirtualStudio.vue';
