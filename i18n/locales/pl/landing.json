@@ -86,6 +86,7 @@
           "value": "483 mm"
         }
       },
+      "hint": "Obracaj pulpit, klikaj, przesuwaj suwaki",
       "keys": {
         "camera1": "CAM 1",
         "camera2": "CAM 2",
@@ -138,7 +139,8 @@
         }
       },
       "text": "Commander to modułowy pulpit do Studia. Moduły łączą się stykami, bez kabli między nimi. Prototyp jest w budowie, a jego model możesz już wypróbować.",
-      "title": "Pulpit, który składa się jak stacja."
+      "title": "Pulpit, który składa się jak stacja.",
+      "turn": "Model Commandera. Strzałki obracają pulpit, Home ustawia go z powrotem."
     },
     "common": {
       "comingSoon": "W przygotowaniu",

@@ -86,6 +86,7 @@
           "value": "483 mm"
         }
       },
+      "hint": "Turn it, click keys, slide faders",
       "keys": {
         "camera1": "CAM 1",
         "camera2": "CAM 2",
@@ -138,7 +139,8 @@
         }
       },
       "text": "Commander is a modular control desk for Studio. The modules connect through contacts, with no cables between them. The prototype is being built, and you can already try its model.",
-      "title": "A control desk assembled like a space station."
+      "title": "A control desk assembled like a space station.",
+      "turn": "Model of the Commander. The arrow keys turn it, Home puts it back."
     },
     "common": {
       "comingSoon": "Coming soon",

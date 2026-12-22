@@ -7,7 +7,7 @@ const STAGES: [string, StudioStage][] = [
   ['virtual studio', VIRTUAL_STUDIO_STAGE],
 ];
 
-describe.each(STAGES)('stage of the %s', (_, { media, moves, plates, parts, hero }) => {
+describe.each(STAGES)('stage of the %s', (_, { media, moves, plates, parts, views, hero }) => {
   const ids = media.layers.pl.map(({ id }) => id);
 
   it('has the same layers in both languages, in the same order', () => {
@@ -26,6 +26,11 @@ describe.each(STAGES)('stage of the %s', (_, { media, moves, plates, parts, hero
   it('has something to show for each of the four descriptions', () => {
     expect(parts).toHaveLength(4);
     expect(parts.every((part) => part.length > 0)).toBe(true);
+  });
+
+  it('brings exactly the described layers to the front of each view', () => {
+    expect(views).toHaveLength(parts.length);
+    views.forEach(({ front }, index) => expect(Object.keys(front).sort()).toEqual([...parts[index]!].sort()));
   });
 
   it('keeps every layer inside the interface', () => {

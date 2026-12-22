@@ -12,3 +12,13 @@ export const glide = (value: number, target: number, delta: number, seconds: num
   const next = target + (value - target) * Math.exp((-delta / seconds) * 4);
   return Math.abs(target - next) < 0.001 ? target : next;
 };
+
+/** A press that stays within this many pixels and this many milliseconds is a click. */
+export const DESK_CLICK = { mouse: 5, touch: 10, milliseconds: 700 } as const;
+
+/** Whether a press has moved so far that it turns the desk. */
+export const isDeskDrag = ([dx, dy]: Point, pointerType: string): boolean =>
+  Math.hypot(dx, dy) > (pointerType === 'mouse' ? DESK_CLICK.mouse : DESK_CLICK.touch);
+
+export const isDeskClick = (moved: boolean, milliseconds: number): boolean =>
+  !moved && milliseconds <= DESK_CLICK.milliseconds;
