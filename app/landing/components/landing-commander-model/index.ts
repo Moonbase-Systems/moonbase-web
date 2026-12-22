@@ -7,7 +7,16 @@ export interface LandingCommanderModelProps {
   toggles: boolean[];
   /** The faders move by themselves, so they glide instead of following a hand. */
   moving: boolean;
-  labels: { keys: string[]; faders: string[]; scenes: string[]; manual: string };
+  labels: {
+    keys: string[];
+    faders: string[];
+    scenes: string[];
+    manual: string;
+    /** What a hand can do with the 3D model. */
+    hint: string;
+    /** The name of the 3D model, with the keys that turn it. */
+    turn: string;
+  };
   alt: string;
 }
 

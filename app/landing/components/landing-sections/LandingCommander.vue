@@ -61,6 +61,8 @@ const labels = computed(() => ({
   faders: channels.value.map((channel) => `${channel}, Commander`),
   scenes: scenes.value,
   manual: t('landing.commander.manual'),
+  hint: t('landing.commander.hint'),
+  turn: t('landing.commander.turn'),
 }));
 const readout = computed(() => {
   const last = event.value;

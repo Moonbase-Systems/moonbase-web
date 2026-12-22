@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { faderValue, glide } from './desk.utils';
+import { DESK_CLICK, faderValue, glide, isDeskClick, isDeskDrag } from './desk.utils';
 
 describe('faderValue', () => {
   const line = [
@@ -28,5 +28,20 @@ describe('glide', () => {
     expect(once).toBeCloseTo(twice);
     expect(once).toBeLessThan(100);
     expect(glide(99.9999, 100, 1, 0.9)).toBe(100);
+  });
+});
+
+describe('a press on the desk', () => {
+  it('turns the desk only after a real movement; a finger is less steady than a mouse', () => {
+    expect(isDeskDrag([3, -3], 'mouse')).toBe(false);
+    expect(isDeskDrag([5, 5], 'mouse')).toBe(true);
+    expect(isDeskDrag([5, 5], 'touch')).toBe(false);
+    expect(isDeskDrag([0, 12], 'touch')).toBe(true);
+  });
+
+  it('is a click when it is short and does not move', () => {
+    expect(isDeskClick(false, 120)).toBe(true);
+    expect(isDeskClick(true, 120)).toBe(false);
+    expect(isDeskClick(false, DESK_CLICK.milliseconds + 1)).toBe(false);
   });
 });
