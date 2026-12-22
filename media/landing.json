@@ -5,9 +5,9 @@
       "flat": { "0": "#050004", "215": "#050004" },
       "frames": 216,
       "loop": [84, 179],
-      "sizes": [{ "bytes": 1119330, "folder": "anomaly-640.a0d136d298", "height": 360, "width": 640 }],
+      "sizes": [{ "bytes": 1885861, "folder": "anomaly-960.c6312b62f8", "height": 540, "width": 960 }],
       "span": [0, 1],
-      "still": "anomaly-still.0b358e5b32.webp"
+      "still": "anomaly-still.356b7b9d19.webp"
     },
     "astronaut": {
       "flat": {},
