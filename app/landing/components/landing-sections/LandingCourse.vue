@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { FILM_LENGTH } from '../../constants/motion';
 import type { ChapterBuild } from '../../models/journey.domain';
-import { drift, play, show, wipe } from '../../motion/beats';
+import { drift, play, reveal, show } from '../../motion/beats';
 import LandingChapter from '../landing-chapter/LandingChapter.vue';
 import LandingFilm from '../landing-film/LandingFilm.vue';
 import LandingWipe from '../landing-wipe/LandingWipe.vue';
@@ -9,6 +9,7 @@ import LandingWipe from '../landing-wipe/LandingWipe.vue';
 const { t } = useI18n();
 
 const LENGTH = FILM_LENGTH.course;
+const FADE = 0.25;
 
 const build: ChapterBuild = (context) => {
   const { film, find, timeline } = context;
@@ -21,9 +22,12 @@ const build: ChapterBuild = (context) => {
   ]);
   drift(context, moon, { scale: [1, 1.3], origin: '65% 40%' });
 
+  // Out before the finale comes in: two pictures never lie over each other here
+  timeline.to(find('[data-picture]'), { opacity: 0, duration: FADE }, LENGTH - FADE);
+
   const line = find('[data-line]');
   show(context, line, LENGTH * 0.22, LENGTH * 0.78);
-  wipe(context, line, LENGTH * 0.22);
+  reveal(context, line, LENGTH * 0.22);
 };
 </script>
 

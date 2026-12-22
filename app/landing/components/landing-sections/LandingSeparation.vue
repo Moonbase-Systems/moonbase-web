@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { FILM_LENGTH } from '../../constants/motion';
 import type { ChapterBuild } from '../../models/journey.domain';
-import { drift, play, show, wipe } from '../../motion/beats';
+import { drift, play, reveal, show } from '../../motion/beats';
 import LandingChapter from '../landing-chapter/LandingChapter.vue';
 import LandingFilm from '../landing-film/LandingFilm.vue';
 import LandingWipe from '../landing-wipe/LandingWipe.vue';
@@ -23,9 +23,9 @@ const build: ChapterBuild = (context) => {
   const studio = find('[data-studio]');
   const engine = find('[data-engine]');
   show(context, studio, LENGTH * 0.18, LENGTH * 0.96);
-  wipe(context, studio, LENGTH * 0.18);
+  reveal(context, studio, LENGTH * 0.18);
   show(context, engine, LENGTH * 0.46, LENGTH * 0.96);
-  wipe(context, engine, LENGTH * 0.46);
+  reveal(context, engine, LENGTH * 0.46);
 };
 </script>
 
@@ -46,7 +46,7 @@ const build: ChapterBuild = (context) => {
     </div>
     <h2
       id="separation-title"
-      class="px-xx-lg py-xx-lg lg:px-xxxx-lg lg:py-xxx-huge text-on-surface relative mx-auto w-full max-w-[120rem] text-landing-heading journey:mx-0 journey:w-auto journey:max-w-none journey:p-0 lg:text-landing-heading-xl"
+      class="px-xx-lg py-xx-lg lg:px-xxxx-lg lg:py-xxx-huge text-on-surface relative mx-auto w-full max-w-[120rem] text-landing-heading journey:mx-0 journey:w-auto journey:max-w-none journey:p-0 lg:text-landing-heading-lg"
     >
       <span
         data-studio

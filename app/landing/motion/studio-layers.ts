@@ -1,9 +1,17 @@
-/* The interface of Studio comes apart into its layers, each one is introduced, and then they all fly away. */
+/* The interface of Studio comes apart into its layers, each one is introduced, all of it steps aside for the title and then flies away. */
 import { STUDIO_LAYERS, STUDIO_SIZE } from '../constants/media';
 import { STUDIO_EXITS, STUDIO_MOVES, STUDIO_NOTE_PLACES, STUDIO_NOTES, STUDIO_PERSPECTIVE } from '../constants/studio';
 import type { ChapterContext } from '../models/journey.domain';
 
-type StudioTimes = { apart: number; notes: number; noteStep: number; away: number; end: number };
+type StudioTimes = {
+  apart: number;
+  notes: number;
+  noteStep: number;
+  aside: number;
+  title: number;
+  away: number;
+  end: number;
+};
 
 const GAP = 16;
 
@@ -43,9 +51,12 @@ export const playStudioLayers = (context: ChapterContext, locale: 'pl' | 'en', t
   // The camera walks slowly around the object while the notes come in
   timeline.to(
     object,
-    { rotationY: -22, rotationX: 12, duration: times.away - times.notes, ease: 'sine.inOut' },
+    { rotationY: -22, rotationX: 12, duration: times.aside - times.notes, ease: 'sine.inOut' },
     times.notes,
   );
+  timeline
+    .to(object, { ...at([900, 0, -2500]), duration: times.title - times.aside, ease: 'power2.inOut' }, times.aside)
+    .to(object, { rotationY: -30, rotationX: 16, duration: times.end - times.title, ease: 'sine.inOut' }, times.title);
 
   const notes = STUDIO_NOTES.map((id, index) => {
     const place = STUDIO_NOTE_PLACES[id];
@@ -62,9 +73,9 @@ export const playStudioLayers = (context: ChapterContext, locale: 'pl' | 'en', t
       .to(drawn, { length: 1, duration: 0.2, ease: 'power2.out' }, start)
       .fromTo(text, { opacity: 0 }, { opacity: 1, duration: 0.15 }, start + 0.14)
       // The layer in question steps towards the camera and back
-      .to(target, { z: z + 90 * scale, duration: 0.2, ease: 'sine.inOut' }, start + 0.1)
-      .to(target, { z, duration: 0.2, ease: 'sine.inOut' }, start + 0.5)
-      .to([text, line, point], { opacity: 0, duration: 0.15 }, times.away - 0.1);
+      .to(target, { z: z + 90 * scale, duration: 0.18, ease: 'sine.inOut' }, start + 0.05)
+      .to(target, { z, duration: 0.18, ease: 'sine.inOut' }, start + 0.42)
+      .to([text, line, point], { opacity: 0, duration: 0.15 }, times.aside - 0.1);
 
     const box = STUDIO_LAYERS[locale].find((item) => item.id === place.layer);
     if (!box) throw new Error(`Studio has no layer ${place.layer}.`);
@@ -109,7 +120,7 @@ export const playStudioLayers = (context: ChapterContext, locale: 'pl' | 'en', t
     }
   };
   onStep((time) => {
-    if (time > times.notes - 0.1 && time < times.end) drawLines();
+    if (time > times.notes - 0.1 && time < times.aside + 0.1) drawLines();
   });
 
   onEnd(() => {

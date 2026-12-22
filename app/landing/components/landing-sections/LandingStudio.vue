@@ -2,7 +2,7 @@
 import { STUDIO_APP_URL } from '../../constants/links';
 import { STUDIO_NOTES } from '../../constants/studio';
 import type { ChapterBuild } from '../../models/journey.domain';
-import { show, wipe } from '../../motion/beats';
+import { reveal, show } from '../../motion/beats';
 import { playStudioLayers } from '../../motion/studio-layers';
 import LandingButton from '../landing-button/LandingButton.vue';
 import LandingChapter from '../landing-chapter/LandingChapter.vue';
@@ -13,10 +13,13 @@ import LandingWipe from '../landing-wipe/LandingWipe.vue';
 
 const { t, locale } = useI18n();
 
-/* In heights of the window: the interface lights up, comes apart, is introduced and flies away from the title. */
-const TIMES = { apart: 0.5, notes: 1.7, noteStep: 0.55, away: 4.1, end: 5.1 } as const;
-const TITLE = 4.45;
-const LENGTH = 6.3;
+/*
+ * In heights of the window: the interface lights up, comes apart, is introduced, steps aside for the title and flies
+ * away.
+ */
+const TIMES = { apart: 0.4, notes: 1.5, noteStep: 0.45, aside: 3.5, title: 4.1, away: 5, end: 5.6 } as const;
+const TITLE = 3.8;
+const LENGTH = 5.6;
 
 const build: ChapterBuild = (context) => {
   const { timeline, find } = context;
@@ -25,8 +28,8 @@ const build: ChapterBuild = (context) => {
   playStudioLayers(context, locale.value, TIMES);
 
   const text = find('[data-text]');
-  show(context, text, TITLE, LENGTH);
-  wipe(context, text, TITLE);
+  show(context, text, TITLE, TIMES.away + 0.35);
+  reveal(context, text, TITLE);
 };
 </script>
 
@@ -34,7 +37,7 @@ const build: ChapterBuild = (context) => {
   <LandingChapter
     labelledby="studio-title"
     :length="LENGTH"
-    :anchors="[{ id: 'studio', at: TIMES.end + 0.2 }]"
+    :anchors="[{ id: 'studio', at: TIMES.title + 0.3 }]"
     :build="build"
   >
     <LandingContainer
@@ -44,11 +47,11 @@ const build: ChapterBuild = (context) => {
       <LandingLabel tone="bright">{{ t('landing.studio.label') }}</LandingLabel>
       <h2
         id="studio-title"
-        class="text-on-surface text-landing-heading journey:text-landing-giant lg:text-landing-heading-lg"
+        class="text-on-surface text-landing-heading journey:text-landing-heading-xl lg:text-landing-heading-lg"
       >
         <LandingWipe :text="t('landing.studio.title')" />
       </h2>
-      <p class="text-body-md text-on-surface-dim lg:max-w-[64rem] lg:text-landing-lead">
+      <p class="text-body-md text-on-surface-dim journey:max-w-[34vw] lg:max-w-[64rem] lg:text-landing-lead">
         {{ t('landing.studio.text') }}
       </p>
       <div>
@@ -61,7 +64,6 @@ const build: ChapterBuild = (context) => {
         </LandingButton>
       </div>
     </LandingContainer>
-    <!-- Over the title: the layers uncover it when they leave. -->
     <div
       data-interface
       class="relative journey:pointer-events-none journey:absolute journey:inset-0 journey:flex journey:items-center journey:justify-center"

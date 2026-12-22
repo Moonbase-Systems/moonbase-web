@@ -113,7 +113,6 @@
       "alt": "Commander, modułowy pulpit realizatora, na ciemnym tle",
       "label": "Wirtualne studio transmisji",
       "lead": "Moonbase łączy edytor scen w przeglądarce, lokalny silnik nadawczy i sprzętowy pulpit realizatora.",
-      "platform": "{platform} · {version}",
       "title": "Studio transmisji, które startuje z przeglądarki."
     },
     "launch": {

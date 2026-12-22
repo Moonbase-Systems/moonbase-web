@@ -2,7 +2,7 @@
 import { GITHUB_ORG_URL, STUDIO_APP_URL } from '../../constants/links';
 import { FILM_LENGTH } from '../../constants/motion';
 import type { ChapterBuild } from '../../models/journey.domain';
-import { drift, play, show, wipe } from '../../motion/beats';
+import { play, show, wipe } from '../../motion/beats';
 import LandingButton from '../landing-button/LandingButton.vue';
 import LandingChapter from '../landing-chapter/LandingChapter.vue';
 import LandingContainer from '../landing-container/LandingContainer.vue';
@@ -13,24 +13,41 @@ import LandingWipe from '../landing-wipe/LandingWipe.vue';
 
 const { t } = useI18n();
 
-const OVERLAP = 0.3;
 const PIN = FILM_LENGTH.finale;
+const FADE = 0.2;
+const TITLE = 0.42;
+
+/* Where the Earth stands in the still picture, in percent. */
+const EARTH = { x: 58.4, y: 22 } as const;
 
 const build: ChapterBuild = (context) => {
-  const { film, find, stage, timeline } = context;
+  const { film, find, timeline } = context;
   const astronaut = film('finale');
-  timeline.fromTo(stage, { opacity: 0 }, { opacity: 1, duration: OVERLAP }, 0);
-  // Not before the picture is half there: the jump off the ground comes first in the film
-  play(context, astronaut, [
-    [OVERLAP / 2, 0],
-    [PIN, 1],
-  ]);
-  if (astronaut.frames === 1) drift(context, astronaut, { scale: [1.12, 1], origin: '60% 100%' });
+  timeline.fromTo(find('[data-picture]'), { opacity: 0 }, { opacity: 1, duration: FADE }, 0);
+  if (astronaut.frames > 1) {
+    play(context, astronaut, [
+      [0, 0],
+      [PIN, 1],
+    ]);
+  } else {
+    // The move of the film to come: from the Earth in the middle of the window back to the whole picture
+    timeline.fromTo(
+      astronaut.element,
+      {
+        scale: 3.4,
+        xPercent: 50 - EARTH.x,
+        yPercent: 50 - EARTH.y,
+        transformOrigin: `${EARTH.x}% ${EARTH.y}%`,
+      },
+      { scale: 1, xPercent: 0, yPercent: 0, duration: PIN, ease: 'power2.inOut' },
+      0,
+    );
+  }
 
   // Early on purpose: nobody should have to scroll for the buttons
   const text = find('[data-text]');
-  show(context, text, 0.16, null);
-  wipe(context, text, 0.16);
+  show(context, text, TITLE, null);
+  wipe(context, text, TITLE);
 };
 </script>
 
@@ -39,13 +56,17 @@ const build: ChapterBuild = (context) => {
   <LandingChapter
     labelledby="finale-title"
     :length="PIN + 1"
-    :overlap="OVERLAP"
     :build="build"
   >
-    <LandingFilm
-      film="finale"
-      :alt="t('landing.finale.alt')"
-    />
+    <div
+      data-picture
+      class="journey:absolute journey:inset-0"
+    >
+      <LandingFilm
+        film="finale"
+        :alt="t('landing.finale.alt')"
+      />
+    </div>
     <LandingViewfinder />
     <LandingContainer
       data-text

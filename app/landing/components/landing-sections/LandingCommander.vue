@@ -2,7 +2,7 @@
 import { DOCKING_NOTES } from '../../constants/media';
 import { FILM_LENGTH } from '../../constants/motion';
 import type { ChapterBuild } from '../../models/journey.domain';
-import { play, show, wipe } from '../../motion/beats';
+import { play, reveal, show } from '../../motion/beats';
 import { landingButtonVariants } from '../landing-button';
 import LandingCallout from '../landing-callout/LandingCallout.vue';
 import LandingChapter from '../landing-chapter/LandingChapter.vue';
@@ -40,7 +40,7 @@ const build: ChapterBuild = (context) => {
 
   const text = find('[data-text]');
   show(context, text, ARRIVED - 0.35, LEAVES);
-  wipe(context, text, ARRIVED - 0.35);
+  reveal(context, text, ARRIVED - 0.35);
 
   stage.querySelectorAll<HTMLElement>('[data-callout]').forEach((callout, index) => {
     const start = ARRIVED + index * 0.2;

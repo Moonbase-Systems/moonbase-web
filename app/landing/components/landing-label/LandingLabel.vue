@@ -15,7 +15,7 @@ const TONES: Record<LandingLabelTone, string> = {
   <!-- No display class on purpose: the caller may hide the label per breakpoint. -->
   <component
     :is="props.as"
-    class="text-label font-mono uppercase"
+    class="text-label lg:text-label-lg font-mono uppercase"
     :class="TONES[props.tone]"
   >
     <slot />

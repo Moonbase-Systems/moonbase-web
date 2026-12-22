@@ -2,8 +2,9 @@
 import { useBridgeRelease } from '../../composables/useBridgeRelease';
 import { FILM_LENGTH } from '../../constants/motion';
 import type { ChapterBuild } from '../../models/journey.domain';
-import { drift, play, show, wipe } from '../../motion/beats';
+import { drift, play, reveal, show } from '../../motion/beats';
 import { clamp } from '../../utils/film.utils';
+import LandingButton from '../landing-button/LandingButton.vue';
 import LandingChapter from '../landing-chapter/LandingChapter.vue';
 import LandingContainer from '../landing-container/LandingContainer.vue';
 import LandingFilm from '../landing-film/LandingFilm.vue';
@@ -24,9 +25,9 @@ const ROWS = ['sourceLoss', 'studioClosed', 'encoder'] as const;
 const { flyOut: FLY_OUT, shutDown: SHUT_DOWN } = FILM_LENGTH.engine;
 const OVERLAP = 0.28;
 const TITLE = FLY_OUT - 0.1;
-const FACTS = TITLE + 1.35;
-const DOWNLOAD = FACTS + 1;
-const DARK = DOWNLOAD + 1.2;
+const FACTS = TITLE + 1.05;
+const DOWNLOAD = FACTS + 0.8;
+const DARK = DOWNLOAD + 0.9;
 const LENGTH = DARK + SHUT_DOWN;
 const FADE = 0.4;
 
@@ -48,9 +49,24 @@ const build: ChapterBuild = (context) => {
   }
   drift(context, engine, { scale: [1.12, 1], origin: '70% 60%' });
 
+  // The camera never stops: down to the nozzle for the facts, back up to the name for the download
+  const picture = find('[data-picture]');
+  timeline
+    .fromTo(
+      picture,
+      { scale: 1, xPercent: 0, yPercent: 0, transformOrigin: '40% 50%' },
+      { scale: 1.3, yPercent: -13, duration: DOWNLOAD - FLY_OUT - 0.3, ease: 'sine.inOut' },
+      FLY_OUT,
+    )
+    .to(
+      picture,
+      { scale: 1.14, xPercent: 4, yPercent: 5, duration: DARK - DOWNLOAD + 0.3, ease: 'sine.inOut' },
+      DOWNLOAD - 0.3,
+    );
+
   const title = find('[data-title]');
   show(context, title, TITLE, FACTS);
-  wipe(context, title, TITLE);
+  reveal(context, title, TITLE);
   onStep((time) => {
     readout.value = clamp((time - TITLE - 0.2) / 0.6);
   });
@@ -58,7 +74,7 @@ const build: ChapterBuild = (context) => {
   show(context, find('[data-download]'), DOWNLOAD, DARK + 0.1);
 
   // The engine goes out before the quiet flight
-  timeline.to(find('[data-picture]'), { opacity: 0, duration: FADE }, LENGTH - FADE);
+  timeline.to(picture, { opacity: 0, duration: FADE }, LENGTH - FADE);
 };
 
 onBeforeUnmount(() => {
@@ -72,7 +88,7 @@ onBeforeUnmount(() => {
     :length="LENGTH"
     :overlap="OVERLAP"
     :anchors="[
-      { id: 'bridge', at: TITLE + 0.85 },
+      { id: 'bridge', at: TITLE + 0.8 },
       { id: 'download', at: DOWNLOAD + 0.4 },
     ]"
     :build="build"
@@ -107,6 +123,9 @@ onBeforeUnmount(() => {
           class="bg-surface journey:max-w-[26vw]"
           :progress="readout"
         />
+        <div class="hidden lg:block">
+          <LandingButton href="#download">{{ t('landing.common.downloadBridge') }}</LandingButton>
+        </div>
       </div>
       <ul
         data-facts

@@ -113,7 +113,6 @@
       "alt": "Commander, a modular control surface, against a dark background",
       "label": "Virtual broadcast studio",
       "lead": "Moonbase combines a scene editor in the browser, a local broadcast engine and a hardware control surface.",
-      "platform": "{platform} · {version}",
       "title": "A broadcast studio that launches from your browser."
     },
     "launch": {
@@ -164,7 +163,7 @@
         }
       },
       "text": "Build scenes from layers, mix the sound and watch the program preview. Nothing to install.",
-      "title": "A control room\nin a browser tab."
+      "title": "A control\nroom in a\nbrowser tab."
     }
   }
 }
