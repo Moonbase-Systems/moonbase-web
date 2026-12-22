@@ -5,11 +5,12 @@
 import { mapRange } from '../utils/film.utils';
 
 /**
- * Times in heights of the window: 0 is the first section just before it leaves. The film stands over it already, so the
- * astronaut falls while it scrolls away. The heights are the ones in the styles of LandingAnomaly.vue.
+ * Times in heights of the window: 0 is the first section just before it leaves. The film lies between two sections and
+ * reaches 0.3 of a window over the first and 0.18 over the next: the anomaly opens at the lower edge of the first one, and he disappears at the upper
+ * edge of the next one. The heights are the ones in the styles of LandingAnomaly.vue.
  */
 export const ANOMALY = {
-  start: 'top 10%',
+  start: 'top 70%',
   /** On the way down: the anomaly opens, only the astronaut is left in the window, the scroll comes to rest. */
   opens: 0.14,
   alone: 0.96,
@@ -22,11 +23,11 @@ export const ANOMALY = {
   leavesUp: 1.05,
   aloneUp: 1.01,
   closesUp: 0.6,
-  /** The next section has come up under the film: he falls into it. */
+  /** The next section fills most of the window: he falls onto its upper edge. */
   passed: 1.85,
-  /** The stage no longer sticks. */
-  unpinned: 2.05,
-  length: 3.05,
+  /** Here the exit is over, however fast the wheel. */
+  over: 2.05,
+  length: 2.3,
   /** Into the scene from close by; out of it, in both directions, after one turn of the wheel. */
   stops: [
     { at: 0, up: 1.09 },
@@ -66,7 +67,7 @@ const SLOW = 52;
 const ALMOST_STILL = 66;
 
 /** Then the texts of the next section come up to the ones of the camera. */
-const OFF = EXIT + 9;
+const OFF = EXIT + 6;
 
 /**
  * A change of the camera, in seconds since it began: the old picture breaks, the screen is dark, the new picture lands.
@@ -109,7 +110,7 @@ export const advanceAnomaly = (place: number, scroll: AnomalyScroll, seconds: nu
   if (mustPass && (next - FRONT) * direction >= 0) return FRONT + direction;
   // The last shot is over before the section moves away, also under a fast wheel
   const floor =
-    direction > 0 && next >= EXIT ? mapRange(scroll.time, [ANOMALY.passed, ANOMALY.unpinned], [EXIT, END]) : next;
+    direction > 0 && next >= EXIT ? mapRange(scroll.time, [ANOMALY.passed, ANOMALY.over], [EXIT, END]) : next;
   const moved = direction > 0 ? Math.max(next, floor) : next;
   return direction > 0 ? Math.min(moved, goal) : Math.max(moved, goal);
 };
