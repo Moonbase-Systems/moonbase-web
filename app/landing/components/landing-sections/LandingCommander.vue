@@ -94,8 +94,9 @@ const rows = computed(() =>
       loading="lazy"
       decoding="async"
     />
+    <!-- Above the things that fly over the page (LandingSky): the asteroid passes behind the desk and its texts. -->
     <LandingContainer
-      class="gap-xxx-huge lg:pt-key relative flex flex-wrap items-center py-landing-deep lg:pb-landing-block"
+      class="gap-xxx-huge lg:pt-key relative z-10 flex flex-wrap items-center py-landing-deep lg:pb-landing-block"
     >
       <div class="gap-xx-lg flex min-w-0 flex-[1_1_32rem] flex-col items-start">
         <LandingLabel tone="warning">{{ t('landing.common.comingSoon') }}</LandingLabel>

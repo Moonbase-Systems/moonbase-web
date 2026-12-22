@@ -49,3 +49,21 @@ describe.each(STAGES)('stage of the %s', (_, { media, moves, plates, parts, view
     }
   });
 });
+
+it('keeps the caption of the editor whole inside its frame in every view', () => {
+  const { media, moves, views } = EDITOR_STAGE;
+  for (const list of Object.values(media.layers)) {
+    const [caption, frame] = ['napis', 'zaznaczenie'].map((id) => list.find((layer) => layer.id === id)!);
+    for (const places of [moves, ...views.map(({ front }) => ({ ...moves, ...front }))]) {
+      const [captionX, captionY, captionZ, captionScale = 1] = places.napis;
+      const [frameX, frameY, frameZ, frameScale = 1] = places.zaznaczenie;
+      expect(frameScale).toBe(captionScale);
+      expect(frameZ - captionZ).toBeGreaterThan(0);
+      expect(frameZ - captionZ).toBeLessThan(10);
+      // Both grow around their own middle, and still they have to stay one picture
+      const apart = frame!.x + frame!.width / 2 - (caption!.x + caption!.width / 2);
+      expect(frameX - captionX).toBeCloseTo(apart * (captionScale - 1));
+      expect(frameY).toBe(captionY);
+    }
+  }
+});

@@ -29,7 +29,8 @@ const number = computed(() => new Intl.NumberFormat(locale.value));
     class="border-line relative border-t"
     aria-labelledby="download-title"
   >
-    <LandingContainer class="gap-xx-lg lg:pb-key flex flex-wrap py-landing-deep lg:pt-landing-block">
+    <!-- Above the things that fly over the page (LandingSky). -->
+    <LandingContainer class="gap-xx-lg lg:pb-key relative z-10 flex flex-wrap py-landing-deep lg:pt-landing-block">
       <div class="gap-xxx-lg p-xx-lg sm:p-x-huge border-line relative flex min-w-0 flex-[1_1_48rem] flex-col border">
         <LandingBrackets size="small" />
         <h2
