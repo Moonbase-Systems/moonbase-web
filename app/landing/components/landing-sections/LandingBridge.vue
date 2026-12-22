@@ -2,7 +2,6 @@
 import { besideColumn } from '../../utils/stars.utils';
 import LandingButton from '../landing-button/LandingButton.vue';
 import LandingContainer from '../landing-container/LandingContainer.vue';
-import LandingDetails from '../landing-details/LandingDetails.vue';
 import LandingEngine from '../landing-engine/LandingEngine.vue';
 import LandingPoints from '../landing-points/LandingPoints.vue';
 import LandingStars from '../landing-stars/LandingStars.vue';
@@ -11,18 +10,11 @@ const { t } = useI18n();
 
 const STARS = { seed: 3, count: 30, width: 1440, height: 1100, avoid: besideColumn };
 const POINTS = ['encoders', 'recording', 'web'] as const;
-const DETAILS = ['sources', 'picture', 'encoders', 'output', 'recording', 'connection', 'updates', 'code'] as const;
 
 const points = computed(() =>
   POINTS.map((id) => ({
     title: t(`landing.bridge.points.${id}.title`),
     text: t(`landing.bridge.points.${id}.text`),
-  })),
-);
-const rows = computed(() =>
-  DETAILS.map((id) => ({
-    term: t(`landing.bridge.details.${id}.term`),
-    value: t(`landing.bridge.details.${id}.value`),
   })),
 );
 </script>
@@ -54,7 +46,6 @@ const rows = computed(() =>
     </LandingEngine>
     <LandingContainer class="relative flex flex-col gap-landing-gap pb-landing-deep lg:pb-landing-block">
       <LandingPoints :points="points" />
-      <LandingDetails :rows="rows" />
     </LandingContainer>
   </section>
 </template>

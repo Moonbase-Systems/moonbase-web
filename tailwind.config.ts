@@ -50,6 +50,8 @@ export default {
         'landing-subtitle': ['2rem', { lineHeight: '2.8rem' }],
         'landing-lead': ['1.8rem', { lineHeight: '2.8rem' }],
         'landing-metric': ['4rem', { lineHeight: '5.6rem', fontWeight: '300' }],
+        /** The readouts of the camera over the film. */
+        'landing-viewfinder': ['2rem', { lineHeight: '2.8rem', letterSpacing: '0.08em' }],
         'landing-label': ['1.4rem', { lineHeight: '2rem', letterSpacing: '0.06em' }],
       },
     },

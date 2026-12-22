@@ -55,7 +55,13 @@ const seek = (value: number) => {
   share = value;
   const frame = shareToFrame(share, film.frames, film.span);
   const wasLooping = isLooping.value;
-  isLooping.value = canMove.value && frame >= loopStart && frame <= loopEnd;
+  const isInLoop = canMove.value && frame >= loopStart && frame <= loopEnd;
+  // The caller has a clock for the repeating part too
+  if (props.loopSeconds === 0) {
+    player?.seek(frame, isInLoop);
+    return;
+  }
+  isLooping.value = isInLoop;
   // Into the repeating part at once, before its own clock starts: a cut must not come one picture late
   if (!isLooping.value || !wasLooping) player?.seek(frame, isLooping.value);
 };

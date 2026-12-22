@@ -3,51 +3,31 @@
     "anomaly": {
       "alt": "An astronaut drifts in space and reaches both hands towards the camera, with an explosion reflected in the visor",
       "reply": "But it will get the shot.",
-      "title": "The director won’t save you."
+      "title": "The director won’t save you.",
+      "viewfinder": {
+        "cameras": {
+          "1": "Cam 1 · side",
+          "2": "Cam 2 · front"
+        },
+        "director": "Director: automatic",
+        "format": "4K · 24 fps",
+        "lenses": {
+          "1": "35 mm · f/2.8 · ISO 800",
+          "2": "85 mm · f/1.8 · ISO 800"
+        },
+        "recording": "Rec",
+        "sound": "Sound: none, vacuum"
+      }
     },
     "bridge": {
       "alt": "A rocket engine marked BRIDGE",
-      "details": {
-        "code": {
-          "term": "Code",
-          "value": "Rust, open source: MIT or Apache-2.0"
-        },
-        "connection": {
-          "term": "Connection",
-          "value": "Only from this computer and from allowed sites"
-        },
-        "encoders": {
-          "term": "Encoders",
-          "value": "H.264: NVENC, Quick Sync, AMF and x264"
-        },
-        "output": {
-          "term": "Output",
-          "value": "RTMP and RTMPS"
-        },
-        "picture": {
-          "term": "Picture",
-          "value": "Composed on the graphics card, Direct3D 12"
-        },
-        "recording": {
-          "term": "Recording",
-          "value": "MKV, H.264 and AAC 192 kb/s"
-        },
-        "sources": {
-          "term": "Sources",
-          "value": "Display, window, camera, microphone, system audio, files and web pages"
-        },
-        "updates": {
-          "term": "Updates",
-          "value": "One click, never during a stream"
-        }
-      },
       "points": {
         "encoders": {
-          "text": "At startup it runs a trial and uses the ones that work.",
+          "text": "At start it tries NVENC, Quick Sync, AMF and x264, then uses the ones that work.",
           "title": "Tests encoders itself"
         },
         "recording": {
-          "text": "Recording is a separate process, so it doesn’t depend on your connection.",
+          "text": "The MKV recording is a separate process, so it does not depend on the connection.",
           "title": "Records beside the stream"
         },
         "web": {
@@ -55,7 +35,7 @@
           "title": "A web page as a layer"
         }
       },
-      "text": "Bridge runs in the background next to Studio. It opens cameras, microphones and screens, composes one picture and sends it on.",
+      "text": "Bridge works in the background next to Studio. It opens cameras, microphones and screens, composes one picture and sends it to YouTube, Twitch or your own RTMP address.",
       "title": "The engine that carries your program."
     },
     "commander": {
@@ -64,32 +44,6 @@
         "guest": "Guest",
         "master": "Master",
         "mic": "Microphone"
-      },
-      "details": {
-        "faders": {
-          "term": "Faders",
-          "value": "100 mm, motorised, with touch sensing"
-        },
-        "keys": {
-          "term": "Screen keys",
-          "value": "0.85-inch, 128×128"
-        },
-        "ports": {
-          "term": "Ports",
-          "value": "Two USB-C: data and power"
-        },
-        "screen": {
-          "term": "Screen",
-          "value": "7-inch, 1024×600, touch"
-        },
-        "set": {
-          "term": "Example set-up",
-          "value": "3 faders, 10 encoders, 9 screen keys and 11 mechanical ones"
-        },
-        "width": {
-          "term": "Width",
-          "value": "483 mm"
-        }
       },
       "hint": "Turn it, click keys, slide faders",
       "keys": {
@@ -117,7 +71,7 @@
         },
         "strip": {
           "name": "Strip",
-          "text": "A motorised fader: change the sound in Studio and it moves to the new level by itself."
+          "text": "A 100 mm motorised fader: when you change the sound in Studio, it moves to the new level by itself."
         }
       },
       "onAir": "On air: {scene}",
@@ -149,7 +103,6 @@
     },
     "common": {
       "comingSoon": "Coming soon",
-      "details": "Technical details",
       "downloadBridge": "Download Bridge",
       "openStudio": "Open Studio",
       "simulation": "Simulation"
@@ -209,50 +162,16 @@
         "camera4": "Camera 4, from below",
         "camera5": "Camera 5, close up"
       },
-      "details": {
-        "faces": {
-          "term": "Faces",
-          "value": "An extra download, analysed on your computer"
-        },
-        "needs": {
-          "term": "Requirements",
-          "value": "Windows and Bridge 0.2.0 or newer"
-        },
-        "plan": {
-          "term": "Preparation",
-          "value": "A 3D studio plan: cameras, people and microphones"
-        },
-        "score": {
-          "term": "Scene score",
-          "value": "Speaker, shot type, camera priority, covered lens and face"
-        },
-        "signals": {
-          "term": "Signals",
-          "value": "Microphone levels, covered lens, face in frame"
-        },
-        "stop": {
-          "term": "If it stops",
-          "value": "The stream goes on and the operator picks the scenes"
-        },
-        "tempo": {
-          "term": "Pace",
-          "value": "Shortest shot 3 s by default"
-        },
-        "weights": {
-          "term": "Weights",
-          "value": "From 0 to 5 for every rule"
-        }
-      },
-      "lead": "It listens to the microphones, watches the cameras and cuts the Program to the best shot. It runs in Bridge, on your computer.",
+      "lead": "It listens to the microphones, watches the cameras and switches Program to the best shot. It runs on your computer, in Bridge 0.2.0 or newer.",
       "onAir": "Camera {number}",
       "plantAlt": "A small flowering cactus in a white pot with the Moonbase logo",
       "points": {
         "bad": {
-          "text": "A covered lens or a missing face lowers a camera’s score.",
+          "text": "A covered lens or a missing face lowers the score of a camera. Faces need an extra package to download.",
           "title": "Avoids bad shots"
         },
         "control": {
-          "text": "Choose a scene yourself at any moment, or switch the automation off.",
+          "text": "You can pick a scene yourself at any moment. If the automation stops, the broadcast goes on.",
           "title": "You stay in charge"
         },
         "why": {
@@ -457,40 +376,6 @@
     "sound": {
       "after": "Green: after",
       "before": "Grey: before",
-      "details": {
-        "channel": {
-          "term": "Channel",
-          "value": "Gain, fader up to +12 dB, pan, mute, solo and monitoring"
-        },
-        "compressor": {
-          "term": "Compressor",
-          "value": "Threshold from −100 to 0 dB, ratio from 1 to 20"
-        },
-        "equalizer": {
-          "term": "Equalizer",
-          "value": "20 Hz–20 kHz, ±18 dB"
-        },
-        "gate": {
-          "term": "Gate",
-          "value": "Threshold from −80 to 0 dB"
-        },
-        "limiter": {
-          "term": "Limiter",
-          "value": "Ceiling from −24 to 0 dB, lookahead 1–20 ms"
-        },
-        "match": {
-          "term": "Parity",
-          "value": "In tests, Bridge and Chrome differ by less than 0.0001 dB"
-        },
-        "microphone": {
-          "term": "Microphone",
-          "value": "Push to talk or push to mute"
-        },
-        "sounds": {
-          "term": "Sounds",
-          "value": "Up to 16 at once, speed from 0.25× to 4×"
-        }
-      },
       "effects": {
         "compressor": {
           "name": "Compressor",
@@ -514,7 +399,7 @@
         }
       },
       "initial": "Switch on the compressor and the limiter, and the loudest words stop sticking out.",
-      "lead": "Switch the effects on and watch what they do to the signal. Every channel has its own chain, and the same one then runs in Bridge.",
+      "lead": "Switch the effects on and see what they do to the signal. The same chain then runs in Bridge: in tests the difference was below 0.0001 dB.",
       "off": "Off",
       "on": "On",
       "sample": "Sample wave",
@@ -523,43 +408,10 @@
     },
     "studio": {
       "alt": "The Moonbase Studio editor pulled apart into layers: scenes, preview, mixer and properties",
-      "details": {
-        "elements": {
-          "term": "Scene items",
-          "value": "Screen or window, camera, audio, text, shape, image, web page, animation or video"
-        },
-        "formats": {
-          "term": "Formats",
-          "value": "1920×1080, 1080×1920, 1080×1080, 1080×1350"
-        },
-        "layers": {
-          "term": "Layers",
-          "value": "Groups, locking, cropping, rotation and snapping"
-        },
-        "offline": {
-          "term": "Without Bridge",
-          "value": "Editing, saving and WebM or MP4 recording"
-        },
-        "pace": {
-          "term": "Speed of work",
-          "value": "Over 30 shortcuts and 100 undo steps"
-        },
-        "project": {
-          "term": "Project",
-          "value": "Saved in the browser, ZIP export and import"
-        },
-        "setup": {
-          "term": "Settings",
-          "value": "A wizard suggests size, frame rate, bitrate and encoder"
-        },
-        "transitions": {
-          "term": "Transitions",
-          "value": "Cut and crossfade: 300, 500 or 1000 ms"
-        }
-      },
+      "lead": "The project stays in your browser. You can edit and record even without Bridge.",
       "parts": {
         "broadcast": {
-          "text": "Start, stop and time on air in one place.",
+          "text": "Start, stop and time on air in one place. The wizard suggests the quality.",
           "title": "Broadcasting"
         },
         "mixer": {
@@ -567,11 +419,11 @@
           "title": "Mixer"
         },
         "preview": {
-          "text": "Arrange a scene and see at once what will go on air.",
+          "text": "Arrange the scene and see at once what goes on air. Landscape, portrait or square.",
           "title": "Scene preview"
         },
         "sources": {
-          "text": "Picture, caption, camera and sound. Each on a layer of its own.",
+          "text": "A camera, screen, image, title, sound, video or web page. Each on its own layer.",
           "title": "Scenes and sources"
         }
       },
@@ -601,33 +453,7 @@
     },
     "virtualStudio": {
       "alt": "The virtual studio in Moonbase Studio pulled apart into layers: the 3D plan, the monitors, the race of the scenes and the signals. A rocket lifts off in the Program monitor",
-      "details": {
-        "camera": {
-          "term": "Camera",
-          "value": "Position, field of view, shot type and priority from 1 to 5"
-        },
-        "keys": {
-          "term": "Keys",
-          "value": "1–9 for the director’s scenes, Shift and 1–9 for the others"
-        },
-        "layouts": {
-          "term": "Layouts",
-          "value": "“Live” with the monitors, or a large plan"
-        },
-        "needs": {
-          "term": "Requirements",
-          "value": "Moonbase Bridge, connected"
-        },
-        "room": {
-          "term": "Room",
-          "value": "Size in metres, a grid and view cones"
-        },
-        "target": {
-          "term": "Who it sees",
-          "value": "Follows from the cone, or you pick a person yourself"
-        }
-      },
-      "lead": "Place cameras, people and microphones on the plan just as they stand in the room. Then run the whole broadcast from here.",
+      "lead": "Place cameras, people and microphones on the plan just as they stand in the room. Then connect Bridge and run the whole broadcast from here.",
       "parts": {
         "monitors": {
           "text": "The scene waiting its turn, beside the one your viewers see.",

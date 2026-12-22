@@ -39,8 +39,7 @@ useScrollScene(root, {
   start: 'top top',
   end: 'bottom bottom',
   length: ENGINE.length,
-  stops: [ENGINE.length],
-  reach: 0.6,
+  stops: ENGINE.stops,
   onMove: (value) => {
     time = value;
     isMoving.value = true;
@@ -144,7 +143,7 @@ useGlitches(
 /* The same condition as MOTION_QUERY. */
 @media (width >= 1024px) and (height >= 600px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   .engine {
-    height: 200svh;
+    height: 150svh;
   }
 
   .engine-stage {
@@ -169,7 +168,7 @@ useGlitches(
 
   /* A link to the section leads to its text, not into the nozzle */
   :global(section:has(> .engine)) {
-    scroll-margin-top: -100svh;
+    scroll-margin-top: -50svh;
   }
 }
 </style>

@@ -1,26 +1,18 @@
 <script setup lang="ts">
 import { VIRTUAL_STUDIO_STAGE } from '../../constants/studio';
 import LandingContainer from '../landing-container/LandingContainer.vue';
-import LandingDetails from '../landing-details/LandingDetails.vue';
 import LandingStudioTour from '../landing-studio-tour/LandingStudioTour.vue';
 
 const { t } = useI18n();
 
 /* In the order of the parts of the stage. */
 const PARTS = ['plan', 'monitors', 'race', 'signals'] as const;
-const DETAILS = ['room', 'camera', 'target', 'layouts', 'keys', 'needs'] as const;
 
 const active = ref(1);
 const parts = computed(() =>
   PARTS.map((id) => ({
     title: t(`landing.virtualStudio.parts.${id}.title`),
     text: t(`landing.virtualStudio.parts.${id}.text`),
-  })),
-);
-const rows = computed(() =>
-  DETAILS.map((id) => ({
-    term: t(`landing.virtualStudio.details.${id}.term`),
-    value: t(`landing.virtualStudio.details.${id}.value`),
   })),
 );
 </script>
@@ -51,7 +43,6 @@ const rows = computed(() =>
         :alt="t('landing.virtualStudio.alt')"
         mirrored
       />
-      <LandingDetails :rows="rows" />
     </LandingContainer>
   </section>
 </template>
