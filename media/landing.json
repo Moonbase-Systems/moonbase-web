@@ -14,20 +14,23 @@
     },
     "astronaut": {
       "flat": {},
-      "frames": 72,
-      "loop": null,
-      "sizes": [{ "bytes": 1208295, "folder": "astronaut-960.74431bca62", "height": 540, "width": 960 }],
+      "frames": 168,
+      "loop": [72, 167],
+      "sizes": [
+        { "bytes": 5043499, "folder": "astronaut-1280.f3abf39137", "height": 720, "width": 1280 },
+        { "bytes": 9538432, "folder": "astronaut-1920.f6e6649593", "height": 1080, "width": 1920 }
+      ],
       "span": [0, 1],
-      "still": "astronaut-still.8982289781.webp"
+      "still": "astronaut-still.105bff0eab.webp"
     },
     "astronautHologram": {
-      "box": [0.620833, 0.251852, 0.366667, 0.459259],
+      "box": [0.616667, 0.237037, 0.370833, 0.474074],
       "flat": {},
-      "frames": 72,
-      "loop": null,
+      "frames": 168,
+      "loop": [72, 167],
       "sizes": [
-        { "bytes": 563045, "folder": "astronautHologram-1280.5146819160", "height": 330, "width": 469 },
-        { "bytes": 862655, "folder": "astronautHologram-1920.5b233277f7", "height": 496, "width": 704 }
+        { "bytes": 1316105, "folder": "astronautHologram-1280.eb8271bea0", "height": 342, "width": 475 },
+        { "bytes": 2037132, "folder": "astronautHologram-1920.21e9ee0c80", "height": 512, "width": 712 }
       ],
       "span": [0, 1],
       "still": null
