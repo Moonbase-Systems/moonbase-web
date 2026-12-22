@@ -8,7 +8,7 @@ import { mapRange } from '../utils/film.utils';
 export const LEAP = { from: 0.37, to: 1 } as const;
 
 /** Seconds that he trails behind the scroll, one turn of the hovering, and its end for a visitor who leaves. */
-const SECONDS = { trail: 0.1, hover: 16, settle: 1.6 } as const;
+const SECONDS = { trail: 0.1, hover: 4.9, settle: 0.6 } as const;
 
 /** Frames of the finished render, counted from 1: the leap, then the hovering, whose end meets its beginning. */
 const FRAMES = { top: 72, last: 168 } as const;
