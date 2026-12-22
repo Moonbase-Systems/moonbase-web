@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import { GITHUB_ORG_URL, STUDIO_APP_URL } from '../../constants/links';
-import { FINALE_MAX_LENGTH } from '../../constants/motion';
+import { FILM_LENGTH } from '../../constants/motion';
 import type { ChapterBuild } from '../../models/journey.domain';
 import { drift, play, show, wipe } from '../../motion/beats';
-import { filmLength } from '../../utils/chapter.utils';
 import LandingButton from '../landing-button/LandingButton.vue';
 import LandingChapter from '../landing-chapter/LandingChapter.vue';
 import LandingContainer from '../landing-container/LandingContainer.vue';
@@ -15,14 +14,15 @@ import LandingWipe from '../landing-wipe/LandingWipe.vue';
 const { t } = useI18n();
 
 const OVERLAP = 0.3;
-const PIN = Math.min(filmLength('finale'), FINALE_MAX_LENGTH);
+const PIN = FILM_LENGTH.finale;
 
 const build: ChapterBuild = (context) => {
   const { film, find, stage, timeline } = context;
   const astronaut = film('finale');
   timeline.fromTo(stage, { opacity: 0 }, { opacity: 1, duration: OVERLAP }, 0);
+  // Not before the picture is half there: the jump off the ground comes first in the film
   play(context, astronaut, [
-    [0, 0],
+    [OVERLAP / 2, 0],
     [PIN, 1],
   ]);
   if (astronaut.frames === 1) drift(context, astronaut, { scale: [1.12, 1], origin: '60% 100%' });

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { DOCKING_NOTES } from '../../constants/media';
+import { FILM_LENGTH } from '../../constants/motion';
 import type { ChapterBuild } from '../../models/journey.domain';
 import { play, show, wipe } from '../../motion/beats';
-import { filmLength } from '../../utils/chapter.utils';
 import { landingButtonVariants } from '../landing-button';
 import LandingCallout from '../landing-callout/LandingCallout.vue';
 import LandingChapter from '../landing-chapter/LandingChapter.vue';
@@ -23,7 +23,7 @@ const MODULES = [
 
 /* The camera stands still for the texts, much longer than those few frames would take. */
 const PAUSE = 1.7;
-const FILM = filmLength('docking');
+const FILM = FILM_LENGTH.docking;
 const [holdFrom, holdTo] = DOCKING_NOTES.hold;
 const ARRIVED = FILM * holdFrom;
 const LEAVES = ARRIVED + PAUSE;

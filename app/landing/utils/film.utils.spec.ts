@@ -58,7 +58,7 @@ describe('pickSize', () => {
 describe('loopFrame', () => {
   it('starts at the first frame of the part and comes back to it after the last', () => {
     expect(loopFrame(0, [24, 71])).toBe(24);
-    expect(loopFrame(47.9, [24, 71])).toBe(71);
-    expect(loopFrame(48, [24, 71])).toBe(24);
+    expect(loopFrame(0.99, [24, 71])).toBe(71);
+    expect(loopFrame(1, [24, 71])).toBe(24);
   });
 });
