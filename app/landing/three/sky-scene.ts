@@ -13,9 +13,11 @@ import {
   Scene,
 } from 'three';
 
-import { ASTEROID_FLIGHT, CAR_PLACE, FLYBYS, SATELLITE_FLIGHT, type SkyFlight } from '../constants/sky';
+import { ASTEROID_FLIGHT, FLYBYS, SATELLITE_FLIGHT, type SkyFlight } from '../constants/sky';
+import { CAR_PAUSE, type CarFlight, carPause, planCarFlight } from '../motion/car-visit';
 import { along, follow, passage, type Point, sway } from '../motion/flight';
 import type { GlitchShape } from '../motion/glitch';
+import { spaceAt } from '../utils/space.utils';
 import { type CarVisit, createCarVisit } from './car';
 import { createGlitchMask } from './glitch-mask';
 import { createRock } from './rock';
@@ -29,8 +31,6 @@ const LENS = 26;
 const LAG = 5.5;
 /** A calm scene in the window does not need the full sharpness of a screen. */
 const MAX_PIXEL_RATIO = 1.5;
-/** The car does not come for a visitor who scrolls faster than this, in pixels in a second. */
-const HURRY = 2200;
 /** The satellite is this wide in its own units. */
 const SATELLITE_WIDTH = 6.2;
 
@@ -49,12 +49,7 @@ type Flyer = {
   seen: { x: number; y: number; size: number };
 };
 
-type SkyOptions = StageOptions & {
-  /** The car lies over the lines between the questions, but never over an answer that is open. */
-  onFront: (isInFront: boolean) => void;
-};
-
-export const createSkyScene = async (options: SkyOptions) => {
+export const createSkyScene = async (options: StageOptions) => {
   const scene = new Scene();
   const camera = new PerspectiveCamera(LENS, 1, 10, 10000);
   const look: Look = { width: 1, height: 1, scale: 1 };
@@ -71,7 +66,7 @@ export const createSkyScene = async (options: SkyOptions) => {
   /* The page: where its sections are, read again only when its height changes. */
   const tops = new Map<string, number>();
   const measure = () => {
-    for (const id of [...flyers.map(({ flight }) => flight.section), CAR_PLACE.section]) {
+    for (const id of flyers.map(({ flight }) => flight.section)) {
       const section = document.getElementById(id);
       if (section) tops.set(id, section.getBoundingClientRect().top + window.scrollY);
     }
@@ -160,69 +155,53 @@ export const createSkyScene = async (options: SkyOptions) => {
   };
 
   let isDisposed = false;
+  /* The car comes by chance: a timer, not the scroll, decides when, and the free places in the window decide where. */
   let car: CarVisit | null = null;
-  let carState: 'none' | 'loading' | 'failed' | 'ready' = 'none';
-  let carBegan: number | null = null;
-  /** Once per pass: it comes again only after the visitor has gone well away. */
-  let isCarDue = true;
-
-  const loadCar = async () => {
-    carState = 'loading';
-    try {
-      const loaded = await createCarVisit();
-      if (isDisposed) return disposeScene(loaded.object);
-      loaded.move(1.4, 1);
-      scene.add(loaded.object);
-      loaded.object.position.set(0, 0, -20000);
-      await warmUp(stage.renderer, scene, camera, loaded.object);
-      loaded.object.visible = false;
-      car = loaded;
-      carState = 'ready';
-      stage.invalidate();
-    } catch (error) {
-      carState = 'failed';
-      console.warn('The car of the front page does not come', error);
-    }
+  /** Its flight in pixels of the page, so it goes with the page. */
+  let visit: (CarFlight & { began: number | null; scrolled: number }) | null = null;
+  let carTimer = 0;
+  const callCar = (pause: readonly [number, number]) => {
+    window.clearTimeout(carTimer);
+    if (!isDisposed) carTimer = window.setTimeout(() => void startCar(), carPause(Math.random, pause));
   };
 
-  let lastScroll = 0;
-  let lastLook = 0;
-  /** Pixels in a second. */
-  const readSpeed = (seconds: number) => {
-    const speed = Math.abs(window.scrollY - lastScroll) / Math.max(seconds - lastLook, 1e-3);
-    lastScroll = window.scrollY;
-    lastLook = seconds;
-    return speed;
+  const loadCar = async () => {
+    const loaded = await createCarVisit();
+    if (isDisposed) return disposeScene(loaded.object);
+    // Every part of it once, far away
+    loaded.move(3, 1, { x: 0, y: 0, direction: 1, across: 450, down: 80, seconds: 3 });
+    scene.add(loaded.object);
+    loaded.object.position.set(0, 0, -20000);
+    await warmUp(stage.renderer, scene, camera, loaded.object);
+    loaded.object.visible = false;
+    car = loaded;
+  };
+  const startCar = async () => {
+    try {
+      if (!car) await loadCar();
+    } catch (error) {
+      console.warn('The car of the front page does not come', error);
+      return;
+    }
+    const flight = document.hidden ? null : planCarFlight(Math.random, look, spaceAt);
+    if (!flight || isDisposed) return callCar(CAR_PAUSE.again);
+    visit = { ...flight, began: null, scrolled: window.scrollY };
+    stage.invalidate();
   };
 
   const driveCar = (seconds: number): boolean => {
-    const speed = readSpeed(seconds);
-    const { width, height, scale } = look;
-    const y = topOf(CAR_PLACE.section) + CAR_PLACE.y * scale;
-    const middle = y / height;
-    if (!Number.isFinite(y)) return false;
-    if (carState === 'none' && middle < 3 && middle > -2) void loadCar();
-    if (Math.abs(middle - 0.5) > CAR_PLACE.away) isCarDue = true;
-    if (!car) return false;
-    if (carBegan === null) {
-      const [from, to] = CAR_PLACE.window;
-      if (!isCarDue || middle < from || middle > to) return false;
-      // Whoever only rushes past would miss it
-      if (speed > HURRY) return true;
-      carBegan = seconds;
-      isCarDue = false;
-    }
-    const time = seconds - carBegan;
-    if (time >= car.length || middle < -0.6 || middle > 1.6) {
-      carBegan = null;
+    if (!car || !visit) return false;
+    visit.began ??= seconds;
+    const y = visit.y + visit.scrolled - window.scrollY;
+    const isInWindow = y > -100 && y - visit.down < look.height + 100;
+    if (!isInWindow || !car.move(seconds - visit.began, look.scale, visit)) {
       car.object.visible = false;
-      options.onFront(false);
+      visit = null;
+      callCar(CAR_PAUSE.next);
       return false;
     }
-    options.onFront(!document.querySelector(`#${CAR_PLACE.section} [open]`));
-    car.move(time, scale);
-    // On whole pixels, so its thin lines stay sharp
-    car.object.position.set(Math.round(CAR_PLACE.x * width) - width / 2, height / 2 - Math.round(y), 0);
+    // On whole pixels, so the thin lines of the hole stay sharp
+    car.object.position.set(Math.round(visit.x) - look.width / 2, look.height / 2 - Math.round(y), 0);
     return true;
   };
 
@@ -265,6 +244,7 @@ export const createSkyScene = async (options: SkyOptions) => {
     wake();
   });
   observer.observe(document.body);
+  callCar(CAR_PAUSE.first);
 
   const [flyingSatellite] = flyers;
   return {
@@ -288,6 +268,7 @@ export const createSkyScene = async (options: SkyOptions) => {
     },
     dispose: () => {
       isDisposed = true;
+      window.clearTimeout(carTimer);
       window.removeEventListener('scroll', wake);
       observer.disconnect();
       scene.environment?.dispose();

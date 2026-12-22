@@ -100,14 +100,3 @@ export const FLYBYS: readonly SkyFlyby[] = [
     ],
   },
 ];
-
-/** The car hangs in the empty right side of the questions. */
-export const CAR_PLACE = {
-  section: 'pytania',
-  x: 0.755,
-  y: 330,
-  /** It comes when this part of the window has the middle of its place. */
-  window: [0.3, 0.66] as const,
-  /** It may come again once its place is this many windows away. */
-  away: 1.6,
-};
