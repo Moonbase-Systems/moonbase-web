@@ -19,13 +19,23 @@ export type GlitchLook = {
 
 /** All times in milliseconds. */
 export const GLITCH_TIMES = {
-  /** The quiet between two glitches. */
-  quiet: [3600, 7800],
+  /** The quiet between two glitches: mostly a few seconds, now and then so long that it seems to be over. */
+  quiet: [900, 15000],
+  /**
+   * Or the next one comes right after the last one, as when something does not work. Never sooner: three flashes within a
+   * second are the limit.
+   */
+  again: [400, 900],
   /** How long one set of shapes stays. */
-  look: [150, 260],
-  /** Sets of shapes in one glitch. Three changes within a second are the limit for flashing content. */
-  looks: [1, 2],
+  look: [70, 280],
+  /** Now and then the picture hangs. */
+  stuck: [650, 1300],
 } as const;
+
+/** How often things happen, as shares of all glitches. */
+const CHANCE = { again: 0.45, twoLooks: 0.4, stuck: 0.1 } as const;
+/** One glitch is a few cells, the next one covers half of the figure. */
+const SIZE = [0.35, 1.7] as const;
 
 const TRIES = 13;
 const SQUARES = 0.55;
@@ -63,13 +73,22 @@ export const makeGlitchShapes = (random: Random, { area, aspect, cell, clusters 
 
 export type GlitchPlan = { wait: number; looks: { duration: number; shapes: GlitchShape[] }[] };
 
-export const planGlitch = (random: Random, look: GlitchLook): GlitchPlan => ({
-  wait: between(random, GLITCH_TIMES.quiet),
-  looks: Array.from(
-    { length: GLITCH_TIMES.looks[0] + Math.floor(random() * (GLITCH_TIMES.looks[1] - GLITCH_TIMES.looks[0] + 1)) },
-    () => ({ duration: between(random, GLITCH_TIMES.look), shapes: makeGlitchShapes(random, look) }),
-  ),
-});
+/** Without a rhythm: each glitch draws its own quiet, length and size. */
+export const planGlitch = (random: Random, look: GlitchLook): GlitchPlan => {
+  const isAgain = random() < CHANCE.again;
+  const [shortest, longest] = GLITCH_TIMES.quiet;
+  // Raised to a power, long quiets get rare
+  const wait = isAgain ? between(random, GLITCH_TIMES.again) : shortest + random() ** 2.2 * (longest - shortest);
+  const clusters = Math.max(1, Math.round(look.clusters * between(random, SIZE)));
+  const makeLook = (times: readonly [number, number]) => ({
+    duration: between(random, times),
+    shapes: makeGlitchShapes(random, { ...look, clusters }),
+  });
+  if (random() < CHANCE.stuck) return { wait, looks: [makeLook(GLITCH_TIMES.stuck)] };
+  const looks = [makeLook(GLITCH_TIMES.look)];
+  if (random() < CHANCE.twoLooks) looks.push(makeLook(GLITCH_TIMES.look));
+  return { wait, looks };
+};
 
 /** For `clip-path`: one path through all shapes, joined at a corner of the box by lines without a surface. */
 export const glitchClipPath = (shapes: readonly GlitchShape[]): string => {

@@ -44,17 +44,27 @@ describe('makeGlitchShapes', () => {
 });
 
 describe('planGlitch', () => {
-  it('stays rare, short and below three changes a second', () => {
-    const random = seeded(11);
-    for (let index = 0; index < 500; index += 1) {
-      const { wait, looks } = planGlitch(random, LOOK);
-      expect(wait).toBeGreaterThanOrEqual(GLITCH_TIMES.quiet[0]);
-      expect(looks.length).toBeGreaterThanOrEqual(1);
-      // Every look and the return to the picture is a change
-      expect(looks.length + 1).toBeLessThanOrEqual(3);
-      expect(looks.reduce((sum, { duration }) => sum + duration, 0)).toBeLessThanOrEqual(520);
+  const random = seeded(11);
+  const plans = Array.from({ length: 2000 }, () => planGlitch(random, LOOK));
+
+  it('has no rhythm: some come one after another, others after a long quiet', () => {
+    const waits = plans.map(({ wait }) => wait);
+    const share = (test: (wait: number) => boolean) => waits.filter(test).length / waits.length;
+    expect(share((wait) => wait <= GLITCH_TIMES.again[1])).toBeGreaterThan(0.35);
+    expect(share((wait) => wait > 8000)).toBeGreaterThan(0.08);
+    const sizes = plans.map(({ looks }) => looks[0]!.shapes.length);
+    expect(Math.max(...sizes)).toBeGreaterThan(Math.min(...sizes) * 3);
+  });
+
+  it('never flashes more than three times within a second', () => {
+    const starts: number[] = [];
+    let now = 0;
+    for (const { wait, looks } of plans) {
+      now += wait;
+      starts.push(now);
+      now += looks.reduce((sum, { duration }) => sum + duration, 0);
     }
-    expect(GLITCH_TIMES.quiet[0]).toBeGreaterThan(1000);
+    starts.slice(3).forEach((start, index) => expect(start - starts[index]!).toBeGreaterThan(1000));
   });
 });
 
@@ -83,9 +93,8 @@ describe('createGlitches', () => {
       seeded(5),
     );
     glitches.start();
-    vi.advanceTimersByTime(3000);
     expect(log).toEqual([]);
-    vi.advanceTimersByTime(20000);
+    vi.advanceTimersByTime(60000);
     expect(log).toContain(true);
     glitches.stop();
     expect(log.at(-1)).toBe(false);
