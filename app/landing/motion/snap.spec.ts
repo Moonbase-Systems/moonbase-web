@@ -34,9 +34,10 @@ describe('snapAhead', () => {
 
 describe('the scenes', () => {
   it('let go of the visitor after one notch of the wheel', () => {
-    const { rest, passed, stops } = ANOMALY;
-    expect(snapAhead(rest + NOTCH, 1, stops)).toBe(passed);
-    expect(snapAhead(rest - NOTCH, -1, stops)).toBe(0);
+    const { rest, stops } = ANOMALY;
+    // The film stays where the visitor stops
+    expect(snapAhead(rest + NOTCH, 1, stops)).toBe(rest + NOTCH);
+    expect(snapAhead(rest - NOTCH, -1, stops)).toBe(rest - NOTCH);
     // The scene of the engine is half a window long
     expect(snapAhead(NOTCH * 2, 1, ENGINE.stops)).toBe(1);
     expect(snapAhead(1 - NOTCH * 2, -1, ENGINE.stops)).toBe(0);

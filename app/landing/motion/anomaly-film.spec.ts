@@ -5,8 +5,7 @@ import {
   advanceAnomaly,
   ANOMALY,
   ANOMALY_PLACES,
-  anomalyGoal,
-  type AnomalyScroll,
+  anomalyTarget,
   anomalyView,
   CUT,
   cutStage,
@@ -16,120 +15,113 @@ import {
 
 const TICK = 1 / 60;
 const FRAMES = SHOTS.exit[1];
-const { before, front, after } = ANOMALY_PLACES;
-const down = (time: number): AnomalyScroll => ({ time, direction: 1 });
-const up = (time: number): AnomalyScroll => ({ time, direction: -1 });
-const frameOf = (place: number, scroll: AnomalyScroll) => 1 + shareToFrame(anomalyView(place, scroll).share, FRAMES);
+const { before, fall, front, exit, after } = ANOMALY_PLACES;
+const { opens, rest, closes, passed } = ANOMALY;
+const frameOf = (place: number, time: number) => 1 + shareToFrame(anomalyView(place, time).share, FRAMES);
 
-/** Lets the clock run until the scene has arrived: the frames that were shown, and how long it took. */
-const play = (from: number, scroll: AnomalyScroll) => {
-  const goal = ANOMALY_PLACES[anomalyGoal(scroll)];
-  const frames = [frameOf(from, scroll)];
+/** Lets the picture follow a scroll that rests at `time`: the frames that were shown, and how long it took. */
+const play = (from: number, time: number) => {
+  const frames = [frameOf(from, time)];
   let place = from;
   let ticks = 0;
-  while (place !== goal && ticks < 1000) {
-    place = advanceAnomaly(place, scroll, TICK);
-    frames.push(frameOf(place, scroll));
+  while (place !== anomalyTarget(time) && ticks < 1000) {
+    place = advanceAnomaly(place, time, TICK);
+    frames.push(frameOf(place, time));
     ticks += 1;
   }
-  return { frames, seconds: ticks * TICK };
+  return { place, frames, seconds: ticks * TICK };
 };
 
-describe('anomalyGoal', () => {
-  it('goes through the scene in both directions and turns back at once', () => {
-    expect([0, 0.5, ANOMALY.rest, 1.5, 3].map((time) => anomalyGoal(down(time)))).toEqual([
-      'before',
-      'fall',
-      'front',
-      'after',
-      'after',
+describe('anomalyTarget', () => {
+  it('leads the fall and the way out with the scroll and stands at the helmet between them', () => {
+    expect([0, opens, ANOMALY.front, rest, closes, passed, ANOMALY.length].map(anomalyTarget)).toEqual([
+      before,
+      before,
+      front,
+      front,
+      exit,
+      after,
+      after,
     ]);
-    expect([3, 1.7, 0.8, 0.5, 0].map((time) => anomalyGoal(up(time)))).toEqual([
-      'after',
-      'front',
-      'fall',
-      'before',
-      'before',
-    ]);
+    expect(anomalyTarget((opens + ANOMALY.front) / 2)).toBeCloseTo(fall / 2);
+    expect(anomalyTarget((closes + passed) / 2)).toBeCloseTo((exit + after) / 2);
   });
 });
 
 describe('advanceAnomaly', () => {
-  it('falls in as filmed, frame by frame, and then cuts to the front view', () => {
-    const { frames, seconds } = play(before, down(ANOMALY.alone));
-    expect(seconds).toBeCloseTo(4.04, 1);
-    expect([...new Set(frames)]).toEqual(Array.from({ length: SHOTS.front[0] }, (_, index) => index + 1));
+  it('stops where the scroll stops, soon after it, in both directions', () => {
+    for (const [from, time] of [
+      [before, 0.8],
+      [fall, 0.6],
+      [exit, 1.9],
+      [after, 1.7],
+    ] as const) {
+      const { place, seconds } = play(from, time);
+      expect(place).toBe(anomalyTarget(time));
+      expect(seconds).toBeLessThan(0.4);
+    }
   });
 
-  it('hangs still over the first section and cuts only when nothing else is in the window', () => {
-    expect(play(before, down(0.5)).frames.at(-1)).toBe(SHOTS.fall[1]);
-    expect(play(ANOMALY_PLACES.fall, down(ANOMALY.alone)).frames.at(-1)).toBe(SHOTS.front[0]);
+  it('shows every frame of the fall and of the way out to a visitor who scrolls slowly', () => {
+    const frames = new Set<number>();
+    let place: number = before;
+    for (let time = 0; time < passed + 0.1; time += 0.002) {
+      place = advanceAnomaly(place, time, TICK);
+      frames.add(frameOf(place, time));
+    }
+    for (const [first, last] of [SHOTS.fall, SHOTS.exit]) {
+      for (let frame = first; frame <= last; frame += 1) expect(frames).toContain(frame);
+    }
   });
 
-  it('shortens the fall only for a visitor who scrolls on past the stop', () => {
-    expect(play(before, down(ANOMALY.closes - 0.01)).seconds).toBeLessThan(1.3);
-  });
-
-  it('cuts to the exit with the first step and ends on the last frame', () => {
-    const { frames } = play(front, down(ANOMALY.closes));
-    expect(frames[1]).toBe(SHOTS.exit[0]);
-    expect(frames.at(-1)).toBe(SHOTS.exit[1]);
-  });
-
-  it('is over when the section moves away, however fast the wheel', () => {
-    const first = advanceAnomaly(front, down(ANOMALY.over), TICK);
-    expect(advanceAnomaly(first, down(ANOMALY.over), TICK)).toBe(after);
-  });
-
-  it('comes back the same way', () => {
-    const back = play(after, up(1.7)).frames;
-    expect(back[0]).toBe(SHOTS.exit[1]);
-    expect(back.at(-2)).toBe(SHOTS.exit[0]);
+  it('cuts to the helmet from both sides without a wait', () => {
+    expect(play(fall, rest).frames.at(-1)).toBe(SHOTS.front[0]);
+    expect(play(fall, rest).seconds).toBeLessThan(0.3);
+    const back = play(after, rest).frames;
+    expect(back.at(-2)).toBeGreaterThanOrEqual(SHOTS.exit[0]);
     expect(back.at(-1)).toBe(SHOTS.front[0]);
-    const away = play(front, up(0.4)).frames;
-    expect(away[1]).toBe(SHOTS.fall[1]);
-    expect(away.at(-1)).toBe(1);
   });
 
-  it('hurries to the exit and never shows the front view when the visitor has already passed it', () => {
-    const { frames, seconds } = play(before + 20, down(ANOMALY.closes));
-    expect(frames.some((frame) => frame >= SHOTS.front[0] && frame <= SHOTS.front[1])).toBe(false);
-    expect(seconds).toBeLessThan(1.9);
-    expect(play(after, up(0.4)).frames).not.toContain(SHOTS.front[0]);
+  it('leaves the helmet with the first step', () => {
+    expect(frameOf(advanceAnomaly(front, closes, TICK), closes)).toBe(SHOTS.exit[0]);
+    expect(frameOf(advanceAnomaly(front, 1.2, TICK), 1.2)).toBe(SHOTS.fall[1]);
+  });
+
+  it('never shows the helmet to a visitor who has already passed it', () => {
+    const isFront = (frame: number) => frame >= SHOTS.front[0] && frame <= SHOTS.front[1];
+    expect(play(before + 20, passed).frames.some(isFront)).toBe(false);
+    expect(play(after, 0.4).frames.some(isFront)).toBe(false);
   });
 });
 
 describe('anomalyView', () => {
-  it('draws the camera frame, then the first line, and the second one only with the front view', () => {
-    const parts = (place: number, scroll: AnomalyScroll) => {
-      const { hasFrame, hasTitle, hasReply } = anomalyView(place, scroll);
+  it('draws the camera frame, then the first line, and the second one only with the helmet', () => {
+    const parts = (place: number, time: number) => {
+      const { hasFrame, hasTitle, hasReply } = anomalyView(place, time);
       return [hasFrame, hasTitle, hasReply];
     };
-    const rest = down(ANOMALY.rest);
-    expect(parts(40, rest)).toEqual([false, false, false]);
-    expect(parts(56, rest)).toEqual([true, false, false]);
-    expect(parts(front - 1, rest)).toEqual([true, true, false]);
+    expect(parts(40, 1)).toEqual([false, false, false]);
+    expect(parts(56, 1)).toEqual([true, false, false]);
+    expect(parts(front - 1, 1.2)).toEqual([true, true, false]);
     expect(parts(front, rest)).toEqual([true, true, true]);
     // The second line waits until the new picture has been seen
     expect(anomalyView(front, rest, REPLY - 0.1).hasReply).toBe(false);
     expect(anomalyView(front, rest, REPLY).hasReply).toBe(true);
   });
 
-  it('takes the texts away just before a cut, in both directions', () => {
-    for (const scroll of [down(1.14), up(1.03)]) {
-      expect(anomalyGoal(scroll)).toBe('front');
-      expect(anomalyView(front, scroll)).toMatchObject({ shot: 'front', hasTitle: false });
-    }
+  it('takes the texts away just before the cut to the way out', () => {
+    expect(anomalyTarget(1.528)).toBe(front);
+    expect(anomalyView(front, 1.528)).toMatchObject({ shot: 'front', hasTitle: false, hasReply: false });
   });
 
   it('films only him, not the first section', () => {
-    expect(anomalyView(ANOMALY_PLACES.fall, down(0.5))).toMatchObject({ hasFrame: false, hasTitle: false });
-    expect(anomalyView(ANOMALY_PLACES.fall, down(ANOMALY.alone))).toMatchObject({ hasFrame: true, hasTitle: true });
+    expect(anomalyView(fall, 0.9)).toMatchObject({ hasFrame: false, hasTitle: false });
+    expect(anomalyView(fall, ANOMALY.alone)).toMatchObject({ hasFrame: true, hasTitle: true });
   });
 
   it('films the beginning of the way out', () => {
-    expect(anomalyView(front + 1, down(1.2))).toMatchObject({ shot: 'exit', hasFrame: true });
-    expect(anomalyView(after, down(3)).hasFrame).toBe(false);
+    expect(anomalyView(exit, closes)).toMatchObject({ shot: 'exit', hasFrame: true });
+    expect(anomalyView(after, passed)).toMatchObject({ hasFrame: false, isIdle: true });
   });
 });
 
