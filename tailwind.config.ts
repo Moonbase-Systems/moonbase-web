@@ -1,7 +1,10 @@
 import type { Config } from 'tailwindcss';
-import plugin from 'tailwindcss/plugin';
 
-import { JOURNEY_QUERY } from './app/landing/constants/motion';
+/* A heading of the front page: thin, tight and close set. */
+const heading = (size: string): [string, Record<string, string>] => [
+  size,
+  { lineHeight: '1.06', letterSpacing: '-0.02em', fontWeight: '300' },
+];
 
 /**
  * Fonts, colors and scales come from the moonbase-core layer (Orbit design system).
@@ -10,39 +13,44 @@ import { JOURNEY_QUERY } from './app/landing/constants/motion';
 export default {
   // The front page keeps its code in app/landing, which the default content paths do not cover.
   content: ['./app/landing/**/*.{vue,ts}'],
-  plugins: [
-    // Styles of the scroll journey; without it the front page is a plain one. See useJourney.ts.
-    plugin(({ addVariant }) => {
-      addVariant('journey', `@media ${JOURNEY_QUERY} { [data-landing-page]:not([data-journey-off]) & }`);
-    }),
-  ],
   future: {
     hoverOnlyWhenSupported: true,
   },
   theme: {
     extend: {
-      /* Marketing sizes of the front page only; everything else comes from the core. */
+      /* Marketing sizes and greys of the front page only; everything else comes from the core. */
+      colors: {
+        /** Mono labels and switched-off states. */
+        'landing-muted': '#9a9a9a',
+        /** The lines between the rows of the technical details. */
+        'landing-line-soft': '#1c1c1c',
+        /** The signal before the effects. */
+        'landing-wave': '#4a4a4a',
+        /** The glass of the hologram. */
+        'landing-holo': '#07100c',
+      },
+      spacing: {
+        'landing-gap': '5.6rem',
+        'landing-wide': '6.4rem',
+        'landing-block': '11.2rem',
+        'landing-deep': '7.2rem',
+      },
       fontSize: {
-        'landing-hero': ['4.4rem', { lineHeight: '4.6rem', letterSpacing: '-0.03em', fontWeight: '300' }],
-        'landing-hero-lg': [
-          'clamp(4.8rem, 5vw, 9.6rem)',
-          { lineHeight: '1', letterSpacing: '-0.035em', fontWeight: '300' },
+        'landing-hero': [
+          'clamp(4.4rem, 5.6vw, 8rem)',
+          { lineHeight: '1', letterSpacing: '-0.03em', fontWeight: '300' },
         ],
-        'landing-heading': ['3.4rem', { lineHeight: '3.8rem', letterSpacing: '-0.02em', fontWeight: '300' }],
-        'landing-heading-lg': [
-          'clamp(4rem, 4.6vw, 8.8rem)',
-          { lineHeight: '1.02', letterSpacing: '-0.03em', fontWeight: '300' },
-        ],
-        'landing-heading-xl': [
-          'clamp(5.2rem, 6.4vw, 12.4rem)',
-          { lineHeight: '1', letterSpacing: '-0.04em', fontWeight: '300' },
-        ],
-        'landing-giant': [
-          'clamp(6.4rem, 8.4vw, 16rem)',
-          { lineHeight: '0.98', letterSpacing: '-0.045em', fontWeight: '300' },
-        ],
-        'landing-lead': ['clamp(1.6rem, 1.3vw, 2.4rem)', { lineHeight: '1.5' }],
-        'landing-metric': ['3.2rem', { lineHeight: '3.6rem', fontWeight: '300' }],
+        'landing-heading': heading('clamp(3.6rem, 4.4vw, 6.4rem)'),
+        'landing-heading-bridge': heading('clamp(3.6rem, 3.9vw, 5.6rem)'),
+        'landing-heading-director': heading('clamp(3.6rem, 3.6vw, 5.2rem)'),
+        'landing-heading-commander': heading('clamp(3.6rem, 3.3vw, 4.8rem)'),
+        'landing-reason': ['3.6rem', { lineHeight: '4.4rem', letterSpacing: '-0.01em', fontWeight: '300' }],
+        'landing-card': ['2.4rem', { lineHeight: '3.2rem', fontWeight: '300' }],
+        'landing-intro': ['2rem', { lineHeight: '3rem' }],
+        'landing-subtitle': ['2rem', { lineHeight: '2.8rem' }],
+        'landing-lead': ['1.8rem', { lineHeight: '2.8rem' }],
+        'landing-metric': ['4rem', { lineHeight: '5.6rem', fontWeight: '300' }],
+        'landing-label': ['1.4rem', { lineHeight: '2rem', letterSpacing: '0.06em' }],
       },
     },
   },

@@ -4,34 +4,120 @@
   color-scheme: dark;
 }
 
+/* Long marketing texts stand a shade lighter than the labels of Studio. */
+[data-landing-page] {
+  --color-on-surface-dim: 166 166 166;
+}
+
 [data-landing-page] a:focus-visible,
-[data-landing-page] button:focus-visible {
+[data-landing-page] button:focus-visible,
+[data-landing-page] input:focus-visible,
+[data-landing-page] summary:focus-visible,
+[data-landing-page] [tabindex='0']:focus-visible {
   outline: 2px solid rgb(var(--color-accent));
   outline-offset: 2px;
 }
 
-/*
- * The letters of the title rise from behind the line, one after another. A clip-path hides them:
- * `overflow: hidden` would move the baseline and cut the descenders. Without motion the spans stay
- * inline, so the title keeps its kerning.
- */
+/* The shots of the director fly in and out; see LandingDirector.vue. */
+.landing-shot {
+  transition:
+    transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.28s,
+    opacity 0.08s;
+}
+
+.landing-scanlines {
+  background: repeating-linear-gradient(to bottom, rgb(var(--color-surface) / 28%) 0 1px, transparent 1px 4px);
+}
+
+/* The few things of this page that move by themselves, all of them slowly. */
 @media (prefers-reduced-motion: no-preference) {
-  .landing-word {
-    display: inline-block;
-    white-space: nowrap;
-    clip-path: inset(-0.1em -0.1em -0.22em);
+  .landing-star {
+    animation: landing-twinkle 7s ease-in-out infinite;
   }
 
-  .landing-letter {
-    display: inline-block;
-    margin-right: -0.003em; /* about what the lost kerning took, so the lines break where they did */
-    animation: landing-letter-in 800ms cubic-bezier(0.16, 1, 0.3, 1) both;
-    animation-delay: calc(var(--letter) * 18ms);
+  .landing-drift {
+    animation: landing-drift 24s ease-in-out infinite;
+  }
+
+  .landing-orbit {
+    animation: landing-orbit 30s ease-in-out infinite;
+  }
+
+  .landing-beam {
+    animation: landing-beam 5s linear infinite;
+  }
+
+  .landing-hover {
+    animation: landing-hover 9s ease-in-out infinite;
   }
 }
 
-@keyframes landing-letter-in {
-  from {
-    transform: translateY(130%);
+@media (prefers-reduced-motion: reduce) {
+  .landing-shot {
+    transition: none;
+  }
+}
+
+@keyframes landing-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes landing-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-3deg);
+  }
+
+  50% {
+    transform: translate(-26px, 16px) rotate(4deg);
+  }
+}
+
+@keyframes landing-orbit {
+  0%,
+  100% {
+    transform: translate(18px, -8px) rotate(-6deg);
+  }
+
+  50% {
+    transform: translate(-30px, 14px) rotate(10deg);
+  }
+}
+
+@keyframes landing-beam {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  47% {
+    opacity: 0.6;
+  }
+
+  49% {
+    opacity: 0.2;
+  }
+
+  51% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes landing-hover {
+  0%,
+  100% {
+    transform: translateY(-8px) rotate(-2.5deg);
+  }
+
+  50% {
+    transform: translateY(10px) rotate(2.5deg);
   }
 }

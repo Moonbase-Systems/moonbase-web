@@ -25,6 +25,7 @@
     "fix": "pnpm lint:fix",
     "media:build": "node scripts/media/build.mjs",
     "media:landing": "node scripts/media/landing.mjs",
+    "media:pictures": "node scripts/landing-pictures.mjs",
     "qa:stills": "node scripts/qa/stills.mjs",
     "test": "vitest run",
     "test:watch": "vitest"

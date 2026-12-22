@@ -27,6 +27,7 @@ needs no token.
 | `pnpm build`                    | Production build with prerendered pages                  |
 | `pnpm media:build`              | Web media from the renders, see below                    |
 | `pnpm media:landing`            | Films and pictures of the front page, see below          |
+| `pnpm media:pictures`           | Pictures of the front page sections, into `public/`      |
 | `pnpm qa:stills --out <folder>` | Stills of every page, in both languages and at two sizes |
 
 ## Content
@@ -53,8 +54,8 @@ with a new manifest. The container reads the folder named by `MEDIA_DIR`.
 
 ### Front page
 
-`pnpm media:landing` makes the frames of the front page films and the layers of the Studio interface from
-`$MOONBASE_LANDING_ASSETS` (default `../landing-assets`). It needs `ffmpeg`. It writes `.media/landing/` and
+`pnpm media:landing` makes the frames of the front page films, the 3D models with their still pictures, and
+the layers of the Studio interface from `$MOONBASE_LANDING_ASSETS` (default `../landing-assets`). It needs `ffmpeg`. It writes `.media/landing/` and
 `media/landing.json`, committed. `media:build` empties `.media/`, so run this after it and only then sync.
 
 `scripts/media/films.mjs` lists the sources of every film, the best first. A finished render replaces its preview with the
@@ -62,14 +63,17 @@ same command:
 
 ```sh
 pnpm media:landing                       # everything
-pnpm media:landing commander docking     # only these films
+pnpm media:landing engine models         # only these: films, or studio, models, pictures
 pnpm media:landing launch=<folder>       # one film from this folder of PNG frames, a video or a picture
 pnpm media:landing launch=auto           # back to the best source of films.mjs
 ```
 
-A source may have any size and number of frames, also only every second one: the scroll that a chapter takes is set in
-`app/landing/constants/motion.ts` (`FILM_LENGTH`). A chosen source stays in `media/landing.json` for the next runs. The page
-plays the films by scroll only on a computer (`JOURNEY_QUERY` in the same file). Elsewhere it shows one still per film.
+A source may have any size. It may also hold only every second, third or fourth frame: a film is played by the moment and
+not by the number of a frame. A chosen source stays in `media/landing.json` for the next runs. The page moves only on a
+computer (`MOTION_QUERY` in `app/landing/constants/motion.ts`). Elsewhere it shows one still per film.
+
+three.js is used only in `app/landing/three/` and loads when the visitor comes near a model. The model of the Commander
+is the one of the Commander page, from `pnpm media:build`.
 
 ## Step panels
 

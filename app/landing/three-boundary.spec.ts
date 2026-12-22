@@ -1,11 +1,12 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { dirname, join, relative, resolve } from 'node:path';
+import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { describe, expect, it } from 'vitest';
 
 const appDir = dirname(fileURLToPath(import.meta.url));
 const gsapEntry = join(appDir, 'motion', 'gsap');
+const threeDir = join(appDir, 'three') + sep;
 
 /* Static imports and re-exports that survive the build: `import type` and `export type` do not. */
 const STATIC_IMPORT = /^\s*(?:import|export)\s+(?!type\b)(?:[^'"();=]*?\bfrom\s+)?['"]([^'"]+)['"]/gm;
@@ -32,8 +33,18 @@ const offendersWhere = (test: (file: string, source: string) => boolean) =>
   files.filter((file) => test(file, readFileSync(file, 'utf8'))).map((file) => relative(appDir, file));
 
 describe('landing lazy chunk boundaries', () => {
-  it('does not use three: the front page has no 3D scene', () => {
-    expect(offendersWhere((_file, source) => THREE_IMPORT.test(source))).toEqual([]);
+  it('uses three only in the folder three, not even on demand anywhere else', () => {
+    expect(offendersWhere((file, source) => !file.startsWith(threeDir) && THREE_IMPORT.test(source))).toEqual([]);
+  });
+
+  it('loads the folder three only on demand', () => {
+    const offenders = offendersWhere(
+      (file, source) =>
+        !file.startsWith(threeDir) &&
+        staticImportsOf(source).some((specifier) => targetOf(file, specifier)?.startsWith(threeDir)),
+    );
+    expect(offenders).toEqual([]);
+    expect(offendersWhere((file) => file.startsWith(threeDir))).not.toEqual([]);
   });
 
   it('imports GSAP statically only in motion/gsap.ts, and that file only on demand', () => {

@@ -2,49 +2,32 @@
 import { STUDIO_APP_URL } from '../../constants/links';
 import LandingButton from '../landing-button/LandingButton.vue';
 import LandingContainer from '../landing-container/LandingContainer.vue';
-import { LANDING_NAV_LINK, LANDING_NAV_SECTIONS } from '.';
+import { LANDING_NAV_LINK } from '.';
 import LandingLanguageLink from './LandingLanguageLink.vue';
 
 const { t } = useI18n();
 
-/* In the journey the header leaves the picture alone on the way down and comes back on the way up. */
-const TOP = 80;
-const NOISE = 6;
-const place = ref<'top' | 'away' | 'back'>('top');
-let last = 0;
-
-useEventListener(
-  'scroll',
-  () => {
-    const { scrollY } = window;
-    if (scrollY < TOP) place.value = 'top';
-    else if (Math.abs(scrollY - last) < NOISE) return;
-    else place.value = scrollY > last ? 'away' : 'back';
-    last = scrollY;
-  },
-  { passive: true },
-);
+const SECTIONS = [
+  { id: 'studio', anchor: 'studio' },
+  { id: 'bridge', anchor: 'bridge' },
+  { id: 'commander', anchor: 'commander' },
+  { id: 'questions', anchor: 'pytania' },
+] as const;
 </script>
 
 <template>
-  <div
-    id="top"
-    class="journey:duration-short relative z-30 journey:fixed journey:inset-x-0 journey:top-0 journey:transition-transform journey:focus-within:translate-y-0"
-    :class="[place === 'away' ? 'journey:-translate-y-full' : '', place === 'back' ? 'journey:bg-surface' : '']"
-  >
-    <LandingContainer
-      as="header"
-      class="journey:max-w-none"
-    >
+  <!-- On a computer it lies over the first picture; narrower, it wraps and takes its own room. -->
+  <div class="relative z-30 lg:absolute lg:inset-x-0 lg:top-0">
+    <LandingContainer as="header">
       <a
         href="#main"
-        class="focus:left-xx-lg focus:top-xxx-sm focus:bg-surface focus:p-xxx-sm focus:text-body-md sr-only focus:not-sr-only focus:absolute focus:z-10"
+        class="focus:left-xx-lg focus:top-xxx-sm focus:p-xxx-sm bg-surface focus:text-body-md sr-only focus:not-sr-only focus:absolute focus:z-10"
       >
         {{ t('landing.nav.skip') }}
       </a>
       <nav
         :aria-label="t('landing.nav.label')"
-        class="gap-xxx-sm py-xxx-sm lg:gap-x-xxxx-lg lg:py-md flex flex-wrap items-center"
+        class="gap-x-xx-lg gap-y-xxx-sm py-md lg:gap-x-xxxx-lg flex flex-wrap items-center"
       >
         <a
           href="#top"
@@ -53,26 +36,19 @@ useEventListener(
           <BrandLogo />
         </a>
         <a
-          v-for="section in LANDING_NAV_SECTIONS"
-          :key="section"
-          :href="`#${section}`"
-          class="text-on-surface hidden lg:inline-flex"
+          v-for="{ id, anchor } in SECTIONS"
+          :key="id"
+          :href="`#${anchor}`"
+          class="text-on-surface"
           :class="LANDING_NAV_LINK"
         >
-          {{ t(`landing.nav.${section}`) }}
+          {{ t(`landing.nav.${id}`) }}
         </a>
-        <LandingLanguageLink class="text-on-surface inline-flex" />
-        <a
-          href="#menu"
-          class="text-on-surface inline-flex lg:hidden"
-          :class="LANDING_NAV_LINK"
-        >
-          {{ t('landing.nav.menu') }}
-        </a>
+        <!-- The two letters get a target of full size without pushing their neighbours away. -->
+        <LandingLanguageLink class="-mx-x-sm text-on-surface min-w-[4.4rem]" />
         <LandingButton
           :href="STUDIO_APP_URL"
           variant="primary"
-          visibility="desktop"
         >
           {{ t('landing.common.openStudio') }}
         </LandingButton>

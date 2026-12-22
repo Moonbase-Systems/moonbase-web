@@ -1,134 +1,180 @@
 <script setup lang="ts">
-import { DOCKING_NOTES } from '../../constants/media';
-import { FILM_LENGTH } from '../../constants/motion';
-import type { ChapterBuild } from '../../models/journey.domain';
-import { play, reveal, show } from '../../motion/beats';
+import { useActiveInterval } from '../../composables/useActiveInterval';
+import {
+  COMMANDER_CHANNELS,
+  COMMANDER_INTERVAL_MS,
+  COMMANDER_LEVELS,
+  COMMANDER_SCENES,
+  COMMANDER_START_SCENE,
+  COMMANDER_SWITCHES,
+} from '../../constants/commander';
+import { applyStep, type DeskEvent, pressKey, setLevel } from '../../utils/commander.utils';
+import { besideColumn } from '../../utils/stars.utils';
+import LandingBrackets from '../landing-brackets/LandingBrackets.vue';
 import { landingButtonVariants } from '../landing-button';
-import LandingCallout from '../landing-callout/LandingCallout.vue';
-import LandingChapter from '../landing-chapter/LandingChapter.vue';
+import LandingCommanderModel from '../landing-commander-model/LandingCommanderModel.vue';
 import LandingContainer from '../landing-container/LandingContainer.vue';
-import LandingFilm from '../landing-film/LandingFilm.vue';
+import LandingDetails from '../landing-details/LandingDetails.vue';
 import LandingLabel from '../landing-label/LandingLabel.vue';
-import LandingWipe from '../landing-wipe/LandingWipe.vue';
+import LandingStars from '../landing-stars/LandingStars.vue';
 
 const { t } = useI18n();
 const localePath = useLocalePath();
 
-/* The points come with the film; the lines are as long as the picture leaves room for the texts. */
-const MODULES = [
-  { id: 'strip', point: DOCKING_NOTES.points['1-channel'] ?? [], rise: 0.2, side: 'right' },
-  { id: 'core', point: DOCKING_NOTES.points['3-core'] ?? [], rise: 0.22, side: 'right' },
-  { id: 'deck', point: DOCKING_NOTES.points['4-encoder-deck'] ?? [], rise: 0.24, side: 'left' },
-] as const;
+const STARS = { seed: 4, count: 26, width: 1440, height: 860, avoid: besideColumn };
+const MODULES = ['core', 'strip', 'deck'] as const;
+const DETAILS = ['set', 'width', 'faders', 'screen', 'keys', 'ports'] as const;
 
-/* The camera stands still for the texts, much longer than those few frames would take. */
-const PAUSE = 1.7;
-const FILM = FILM_LENGTH.docking;
-const [holdFrom, holdTo] = DOCKING_NOTES.hold;
-const ARRIVED = FILM * holdFrom;
-const LEAVES = ARRIVED + PAUSE;
-const LENGTH = LEAVES + FILM * (1 - holdTo);
+const levels = ref([...COMMANDER_LEVELS]);
+const desk = ref({ scene: COMMANDER_START_SCENE, switches: COMMANDER_SWITCHES.map(() => false) });
+const event = ref<DeskEvent>({ kind: 'scene', index: COMMANDER_START_SCENE });
 
-const build: ChapterBuild = (context) => {
-  const { film, find, stage, timeline } = context;
-  play(context, film('docking'), [
-    [0, 0],
-    [ARRIVED, holdFrom],
-    [LEAVES, holdTo],
-    [LENGTH, 1],
-  ]);
+/* The desk plays by itself until the visitor touches it. */
+const untouched = ref(true);
+let step = 0;
+const root = useTemplateRef<HTMLElement>('root');
+const { running } = useActiveInterval(
+  root,
+  () => {
+    levels.value = applyStep(levels.value, step++);
+  },
+  COMMANDER_INTERVAL_MS,
+  { enabled: untouched },
+);
 
-  const text = find('[data-text]');
-  show(context, text, ARRIVED - 0.35, LEAVES);
-  reveal(context, text, ARRIVED - 0.35);
-
-  stage.querySelectorAll<HTMLElement>('[data-callout]').forEach((callout, index) => {
-    const start = ARRIVED + index * 0.2;
-    timeline
-      .fromTo(callout.querySelector('[data-callout-point]'), { scale: 0 }, { scale: 1, duration: 0.08 }, start)
-      .fromTo(
-        callout.querySelector('[data-callout-line]'),
-        { scaleY: 0 },
-        { scaleY: 1, duration: 0.2, ease: 'power2.out' },
-        start,
-      )
-      .fromTo(
-        callout.querySelector('[data-callout-text]'),
-        { opacity: 0 },
-        { opacity: 1, duration: 0.15 },
-        start + 0.15,
-      )
-      .to(callout, { opacity: 0, duration: 0.14 }, LEAVES - 0.14);
-  });
+const move = (index: number, value: number) => {
+  untouched.value = false;
+  levels.value = setLevel(levels.value, index, value);
 };
+const press = (key: number) => {
+  untouched.value = false;
+  const result = pressKey(desk.value, key);
+  desk.value = result.desk;
+  event.value = result.event;
+};
+
+const scenes = computed(() => COMMANDER_SCENES.map((id) => t(`landing.commander.scenes.${id}`)));
+const channels = computed(() => COMMANDER_CHANNELS.map((id) => t(`landing.commander.channels.${id}`)));
+const labels = computed(() => ({
+  keys: [...COMMANDER_SCENES, ...COMMANDER_SWITCHES].map((id) => t(`landing.commander.keys.${id}`)),
+  // Not the same names as in the mixer below the picture: a screen reader meets both
+  faders: channels.value.map((channel) => `${channel}, Commander`),
+  scenes: scenes.value,
+  manual: t('landing.commander.manual'),
+}));
+const readout = computed(() => {
+  const last = event.value;
+  if (last.kind === 'scene') return t('landing.commander.onAir', { scene: scenes.value[last.index]! });
+  return t(`landing.commander.switches.${COMMANDER_SWITCHES[last.index]!}.${last.on ? 'on' : 'off'}`);
+});
+const rows = computed(() =>
+  DETAILS.map((id) => ({
+    term: t(`landing.commander.details.${id}.term`),
+    value: t(`landing.commander.details.${id}.value`),
+  })),
+);
 </script>
 
 <template>
-  <LandingChapter
-    labelledby="commander-title"
-    :length="LENGTH"
-    :anchors="[{ id: 'commander', at: ARRIVED + 0.75 }]"
-    :build="build"
+  <section
+    id="commander"
+    class="border-line relative border-t"
+    aria-labelledby="commander-title"
   >
-    <LandingFilm
-      film="docking"
-      :alt="t('landing.commander.alt')"
-    >
-      <LandingCallout
-        v-for="{ id, point, rise, side } in MODULES"
-        :key="id"
-        :label="t(`landing.commander.modules.${id}.label`)"
-        :title="t(`landing.commander.modules.${id}.title`)"
-        :point="point"
-        :rise="rise"
-        :side="side"
-        aria-hidden="true"
-      />
-    </LandingFilm>
+    <LandingStars :field="STARS" />
+    <img
+      class="landing-orbit pointer-events-none absolute left-[calc(50%+33rem)] top-[-11.8rem] z-10 hidden w-[23rem] lg:block"
+      src="/landing/asteroid.webp"
+      width="460"
+      height="460"
+      alt=""
+      loading="lazy"
+      decoding="async"
+    />
     <LandingContainer
-      data-text
-      class="gap-xx-lg py-xx-lg lg:py-xxx-huge relative flex flex-col journey:absolute journey:inset-0 journey:max-w-none journey:justify-end journey:pb-[max(4.8rem,8svh)]"
+      class="gap-xxx-huge lg:pt-key relative flex flex-wrap items-center py-landing-deep lg:pb-landing-block"
     >
-      <div class="gap-x-xx-lg gap-y-xxx-sm flex flex-wrap">
-        <LandingLabel tone="bright">{{ t('landing.commander.label') }}</LandingLabel>
+      <div class="gap-xx-lg flex min-w-0 flex-[1_1_32rem] flex-col items-start">
         <LandingLabel tone="warning">{{ t('landing.common.comingSoon') }}</LandingLabel>
-      </div>
-      <h2
-        id="commander-title"
-        class="text-on-surface text-landing-heading lg:text-landing-heading-lg"
-      >
-        <LandingWipe :text="t('landing.commander.title')" />
-      </h2>
-      <p class="text-body-md text-on-surface-dim lg:text-body-lg journey:max-w-[30vw] lg:max-w-[52rem]">
-        {{ t('landing.commander.text') }}
-      </p>
-      <!-- In the journey the same words stand next to the modules, but only for the eye. -->
-      <ul class="gap-x-xxxx-lg gap-y-xxx-sm flex flex-wrap journey:sr-only">
-        <li
-          v-for="{ id } in MODULES"
-          :key="id"
+        <h2
+          id="commander-title"
+          class="text-on-surface text-balance text-landing-heading-commander"
         >
-          <LandingLabel>{{ t(`landing.commander.modules.${id}.label`) }}</LandingLabel>
-          {{ ' ' }}
-          <span class="text-body-md block">{{ t(`landing.commander.modules.${id}.title`) }}</span>
-        </li>
-      </ul>
-      <div class="gap-md lg:gap-x-xx-lg flex flex-col lg:flex-row lg:items-center">
+          {{ t('landing.commander.title') }}
+        </h2>
+        <p class="text-on-surface-dim text-pretty text-landing-lead">{{ t('landing.commander.text') }}</p>
+        <div class="self-stretch">
+          <div
+            v-for="module in MODULES"
+            :key="module"
+            class="gap-md py-x-sm border-line text-body-md flex border-t"
+          >
+            <h3 class="text-on-surface shrink-0 basis-[7.2rem]">{{ t(`landing.commander.modules.${module}.name`) }}</h3>
+            <p class="text-on-surface-dim">{{ t(`landing.commander.modules.${module}.text`) }}</p>
+          </div>
+        </div>
         <!-- Prefetched on pointer or focus only: the Commander page brings GSAP, which this page loads on demand. -->
         <NuxtLink
           :to="localePath('/commander')"
           prefetch-on="interaction"
-          :class="landingButtonVariants({ variant: 'secondary', visibility: 'always', fullWidthOnMobile: true })"
+          :class="landingButtonVariants({ variant: 'secondary' })"
         >
           {{ t('landing.commander.link') }}
         </NuxtLink>
-        <LandingLabel
-          as="p"
-          class="lg:max-w-[32rem]"
-        >
-          {{ t('landing.commander.render') }}
-        </LandingLabel>
+      </div>
+      <div
+        ref="root"
+        class="border-line bg-surface relative min-w-0 flex-[999_1_64rem] border max-lg:basis-full"
+      >
+        <LandingBrackets />
+        <div class="relative aspect-[1080/590] w-full overflow-hidden">
+          <LandingCommanderModel
+            :levels="levels"
+            :scene="desk.scene"
+            :toggles="desk.switches"
+            :moving="running"
+            :labels="labels"
+            :alt="t('landing.commander.alt')"
+            @level="move"
+            @key="press"
+          />
+        </div>
+        <div class="gap-x-sm px-xx-lg pb-x-sm pt-x-lg border-line flex flex-col border-t">
+          <div class="gap-x-xx-lg gap-y-tiny flex flex-wrap justify-between">
+            <LandingLabel>{{ t('landing.commander.mixer') }}</LandingLabel>
+            <LandingLabel
+              as="p"
+              tone="accent"
+              aria-live="polite"
+              >{{ readout }}</LandingLabel
+            >
+          </div>
+          <div class="gap-x-xxxx-lg gap-y-xxx-sm flex flex-wrap">
+            <label
+              v-for="(channel, index) in channels"
+              :key="index"
+              class="text-body-md text-on-surface-dim flex min-w-0 flex-[1_1_15rem] flex-col"
+            >
+              <span class="gap-xxx-sm flex justify-between">
+                <span>{{ channel }}</span>
+                <span class="text-on-surface tabular-nums">{{ levels[index] }}</span>
+              </span>
+              <input
+                type="range"
+                class="h-xx-huge accent-accent w-full cursor-pointer"
+                min="0"
+                max="100"
+                step="1"
+                :value="levels[index]"
+                @input="move(index, Number(($event.target as HTMLInputElement).value))"
+              />
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="basis-full">
+        <LandingDetails :rows="rows" />
       </div>
     </LandingContainer>
-  </LandingChapter>
+  </section>
 </template>

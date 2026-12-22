@@ -21,3 +21,4 @@ live-css/**
 .nvmrc
 *.sh
 pnpm-lock.yaml
+public/landing

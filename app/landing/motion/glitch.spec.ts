@@ -1,0 +1,96 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import {
+  createGlitches,
+  GLITCH_TIMES,
+  glitchClipPath,
+  type GlitchLook,
+  makeGlitchShapes,
+  planGlitch,
+  type Random,
+} from './glitch';
+
+const seeded = (seed: number): Random => {
+  let state = seed;
+  return () => {
+    state = (state * 16807) % 2147483647;
+    return state / 2147483647;
+  };
+};
+
+const LOOK: GlitchLook = { area: [0.2, 0.1, 0.8, 0.9], aspect: 16 / 9, cell: 0.02, clusters: 8 };
+
+describe('makeGlitchShapes', () => {
+  it('makes squares and triangles near their area, the same ones for the same numbers', () => {
+    const shapes = makeGlitchShapes(seeded(7), LOOK);
+    expect(shapes).toEqual(makeGlitchShapes(seeded(7), LOOK));
+    expect(new Set(shapes.map(({ length }) => length))).toEqual(new Set([3, 4]));
+    for (const [x, y] of shapes.flat()) {
+      expect(x).toBeGreaterThanOrEqual(LOOK.area[0] - LOOK.cell - 1e-9);
+      expect(x).toBeLessThanOrEqual(LOOK.area[2] + LOOK.cell + 1e-9);
+      expect(y).toBeGreaterThanOrEqual(LOOK.area[1] - LOOK.cell * LOOK.aspect - 1e-9);
+      expect(y).toBeLessThanOrEqual(LOOK.area[3] + LOOK.cell * LOOK.aspect + 1e-9);
+    }
+  });
+
+  it('never covers a cell twice, because an even number of layers would open it again', () => {
+    const cells = makeGlitchShapes(seeded(3), LOOK).map((shape) => {
+      const left = Math.min(...shape.map(([x]) => x));
+      const top = Math.min(...shape.map(([, y]) => y));
+      return `${left.toFixed(4)} ${top.toFixed(4)}`;
+    });
+    expect(new Set(cells).size).toBe(cells.length);
+  });
+});
+
+describe('planGlitch', () => {
+  it('stays rare, short and below three changes a second', () => {
+    const random = seeded(11);
+    for (let index = 0; index < 500; index += 1) {
+      const { wait, looks } = planGlitch(random, LOOK);
+      expect(wait).toBeGreaterThanOrEqual(GLITCH_TIMES.quiet[0]);
+      expect(looks.length).toBeGreaterThanOrEqual(1);
+      // Every look and the return to the picture is a change
+      expect(looks.length + 1).toBeLessThanOrEqual(3);
+      expect(looks.reduce((sum, { duration }) => sum + duration, 0)).toBeLessThanOrEqual(520);
+    }
+    expect(GLITCH_TIMES.quiet[0]).toBeGreaterThan(1000);
+  });
+});
+
+describe('glitchClipPath', () => {
+  it('closes every shape and goes back to the corner', () => {
+    const path = glitchClipPath([
+      [
+        [0.1, 0.1],
+        [0.2, 0.1],
+        [0.2, 0.2],
+      ],
+    ]);
+    expect(path).toBe('polygon(0% 0%, 10.00% 10.00%, 20.00% 10.00%, 20.00% 20.00%, 10.00% 10.00%, 0.00% 0.00%)');
+  });
+});
+
+describe('createGlitches', () => {
+  beforeEach(() => void vi.useFakeTimers());
+  afterEach(() => void vi.useRealTimers());
+
+  it('alternates between shapes and quiet, and ends with the plain picture', () => {
+    const log: boolean[] = [];
+    const glitches = createGlitches(
+      () => LOOK,
+      (shapes) => log.push(shapes !== null),
+      seeded(5),
+    );
+    glitches.start();
+    vi.advanceTimersByTime(3000);
+    expect(log).toEqual([]);
+    vi.advanceTimersByTime(20000);
+    expect(log).toContain(true);
+    glitches.stop();
+    expect(log.at(-1)).toBe(false);
+    const { length } = log;
+    vi.advanceTimersByTime(60000);
+    expect(log).toHaveLength(length);
+  });
+});

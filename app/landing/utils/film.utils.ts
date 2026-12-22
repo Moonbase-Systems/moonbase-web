@@ -3,8 +3,20 @@ import type { LandingFilmSize } from '../models/landing-media.domain';
 export const clamp = (value: number, min = 0, max = 1): number =>
   Number.isNaN(value) ? min : Math.min(Math.max(value, min), max);
 
-/** The frame for a share of 0..1 of the film, from the first to the last one. */
-export const shareToFrame = (share: number, frames: number): number => Math.round(clamp(share) * (frames - 1));
+/** The frame that shows the moment `share` (0..1 of the finished render), for a film whose frames cover `span` of it. */
+export const shareToFrame = (share: number, frames: number, [from, to]: readonly [number, number] = [0, 1]): number =>
+  frames < 2 ? 0 : Math.round(clamp((share - from) / (to - from)) * (frames - 1));
+
+/** The moment that a frame shows. */
+export const frameToShare = (frame: number, frames: number, [from, to]: readonly [number, number]): number =>
+  frames < 2 ? from : from + (frame / (frames - 1)) * (to - from);
+
+/** `value` moved from one range to another and kept inside of it. */
+export const mapRange = (
+  value: number,
+  [from, to]: readonly [number, number],
+  [start, end]: readonly [number, number] = [0, 1],
+): number => start + clamp((value - from) / (to - from)) * (end - start);
 
 /**
  * Frames in the order of loading: first a sparse grid over the whole film, then the gaps. This way a quick jump always
@@ -34,18 +46,27 @@ export const nearestFrame = (target: number, frames: number, isReady: (index: nu
   return -1;
 };
 
-/** Which frames to keep decoded around `center`, the most urgent first: a few ahead of the scroll, fewer behind it. */
+/**
+ * Which frames to keep decoded around `center`, the most urgent first: a few ahead of the scroll, fewer behind it. While
+ * a part of the film repeats, its first frame follows its last one.
+ */
 export const decodeWindow = (
   center: number,
   direction: 1 | -1,
   frames: number,
   isReady: (index: number) => boolean,
   { ahead, behind }: { ahead: number; behind: number },
+  loop: readonly [number, number] | null = null,
 ): number[] => {
   const walk = (step: 1 | -1, count: number) => {
     const found: number[] = [];
-    for (let index = center + step; index >= 0 && index < frames && found.length < count; index += step) {
-      if (isReady(index)) found.push(index);
+    let index = center;
+    // Never more steps than frames: a center outside of the repeating part is not met again
+    for (let steps = 1; steps < frames && found.length < count; steps += 1) {
+      index += step;
+      if (loop && step > 0 && index > loop[1]) index = loop[0];
+      if (index < 0 || index >= frames || index === center) break;
+      if (isReady(index) && !found.includes(index)) found.push(index);
     }
     return found;
   };

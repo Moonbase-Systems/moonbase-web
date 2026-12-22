@@ -1,169 +1,600 @@
 {
   "landing": {
     "bridge": {
-      "alt": "Glowing engine nozzle marked Bridge, in space",
-      "download": {
-        "allReleases": "All releases on GitHub",
-        "asset": "{platform} · {kind}",
-        "kind": {
-          "archive": "ZIP",
-          "installer": "installer",
-          "tarball": "tar.gz"
+      "alt": "A rocket engine marked BRIDGE",
+      "details": {
+        "code": {
+          "term": "Code",
+          "value": "Rust, open source: MIT or Apache-2.0"
         },
-        "label": "Download Bridge",
-        "mobileNote": "Bridge runs on a computer. Open this page on Windows to download it.",
-        "note": "The version number and files load automatically from the latest GitHub release.",
-        "version": "{version} · latest release"
-      },
-      "label": "Bridge · engine",
-      "metrics": {
-        "bitrate": {
-          "label": "Bitrate",
-          "unit": "kb/s",
-          "value": "6,000"
+        "connection": {
+          "term": "Connection",
+          "value": "Only from this computer and from allowed sites"
         },
-        "cpu": {
-          "label": "CPU",
-          "unit": "%",
-          "value": "18"
+        "encoders": {
+          "term": "Encoders",
+          "value": "H.264: NVENC, Quick Sync, AMF and x264"
         },
-        "frames": {
-          "label": "Frames",
-          "unit": "fps",
-          "value": "60"
+        "output": {
+          "term": "Output",
+          "value": "RTMP and RTMPS"
         },
-        "latency": {
-          "label": "Latency",
-          "unit": "s",
-          "value": "2.4"
+        "picture": {
+          "term": "Picture",
+          "value": "Composed on the graphics card, Direct3D 12"
+        },
+        "recording": {
+          "term": "Recording",
+          "value": "MKV, H.264 and AAC 192 kb/s"
+        },
+        "sources": {
+          "term": "Sources",
+          "value": "Display, window, camera, microphone, system audio, files and web pages"
+        },
+        "updates": {
+          "term": "Updates",
+          "value": "One click, never during a stream"
         }
       },
+      "points": {
+        "encoders": {
+          "text": "At startup it runs a trial and uses the ones that work.",
+          "title": "Tests encoders itself"
+        },
+        "recording": {
+          "text": "Recording is a separate process, so it doesn’t depend on your connection.",
+          "title": "Records beside the stream"
+        },
+        "web": {
+          "text": "A counter, scoreboard or graphic straight from a URL.",
+          "title": "A web page as a layer"
+        }
+      },
+      "text": "Bridge runs in the background next to Studio. It opens cameras, microphones and screens, composes one picture and sends it on.",
+      "title": "The engine that carries your program."
+    },
+    "commander": {
+      "alt": "Commander: faders, a screen and keys with displays",
+      "channels": {
+        "guest": "Guest",
+        "master": "Master",
+        "mic": "Microphone"
+      },
+      "details": {
+        "faders": {
+          "term": "Faders",
+          "value": "100 mm, motorised, with touch sensing"
+        },
+        "keys": {
+          "term": "Screen keys",
+          "value": "0.85-inch, 128×128"
+        },
+        "ports": {
+          "term": "Ports",
+          "value": "Two USB-C: data and power"
+        },
+        "screen": {
+          "term": "Screen",
+          "value": "7-inch, 1024×600, touch"
+        },
+        "set": {
+          "term": "Example set-up",
+          "value": "3 faders, 10 encoders, 9 screen keys and 11 mechanical ones"
+        },
+        "width": {
+          "term": "Width",
+          "value": "483 mm"
+        }
+      },
+      "keys": {
+        "camera1": "CAM 1",
+        "camera2": "CAM 2",
+        "camera3": "CAM 3",
+        "card": "CARD",
+        "graphic": "GRAPHIC",
+        "media": "MEDIA",
+        "mic": "MIC",
+        "pause": "PAUSE",
+        "wide": "WIDE"
+      },
+      "link": "See the Commander",
+      "manual": "Manual",
+      "mixer": "The mixer in Studio",
+      "modules": {
+        "core": {
+          "name": "Core",
+          "text": "A 7-inch touch screen and eight keys."
+        },
+        "deck": {
+          "name": "Deck",
+          "text": "Nine keys, each with its own display."
+        },
+        "strip": {
+          "name": "Strip",
+          "text": "A motorised fader: change the sound in Studio and it moves to the new level by itself."
+        }
+      },
+      "onAir": "On air: {scene}",
+      "scenes": {
+        "camera1": "Camera 1",
+        "camera2": "Camera 2",
+        "camera3": "Camera 3",
+        "card": "Title card",
+        "graphic": "Graphic",
+        "wide": "Wide"
+      },
+      "switches": {
+        "media": {
+          "off": "Media stopped",
+          "on": "Media playing"
+        },
+        "mic": {
+          "off": "Microphone on",
+          "on": "Microphone muted"
+        },
+        "pause": {
+          "off": "Program resumed",
+          "on": "Program paused"
+        }
+      },
+      "text": "Commander is a modular control desk for Studio. The modules connect through contacts, with no cables between them. The prototype is being built, and you can already try its model.",
+      "title": "A control desk assembled like a space station."
+    },
+    "common": {
+      "comingSoon": "Coming soon",
+      "details": "Technical details",
+      "downloadBridge": "Download Bridge",
+      "openStudio": "Open Studio",
+      "simulation": "Simulation"
+    },
+    "comparison": {
+      "columns": {
+        "cloud": "Cloud studio",
+        "desktop": "Desktop software",
+        "moonbase": "Moonbase"
+      },
+      "region": "Comparison table",
+      "rows": {
+        "account": {
+          "cloud": "Usually needed",
+          "desktop": "Usually not needed",
+          "moonbase": "Not needed",
+          "name": "Account"
+        },
+        "closing": {
+          "cloud": "Depends on the service",
+          "desktop": "Usually ends the stream",
+          "moonbase": "The program keeps going",
+          "name": "Closing the editor"
+        },
+        "composer": {
+          "cloud": "Usually the service’s server",
+          "desktop": "Your computer",
+          "moonbase": "Your graphics card",
+          "name": "Who composes the picture"
+        },
+        "editor": {
+          "cloud": "In the browser",
+          "desktop": "Has to be installed",
+          "moonbase": "In the browser, nothing to install",
+          "name": "Editor"
+        },
+        "projects": {
+          "cloud": "Usually on a server",
+          "desktop": "Stay with you",
+          "moonbase": "Stay with you",
+          "name": "Projects"
+        },
+        "system": {
+          "cloud": "Anything with a browser",
+          "desktop": "Often also macOS and Linux",
+          "moonbase": "Windows x64",
+          "name": "Broadcasts from"
+        }
+      },
+      "title": "Three ways to stream."
+    },
+    "director": {
+      "cameras": {
+        "camera1": "Camera 1, wide",
+        "camera2": "Camera 2, flower",
+        "camera3": "Camera 3, from above",
+        "camera4": "Camera 4, from below",
+        "camera5": "Camera 5, close up"
+      },
+      "details": {
+        "faces": {
+          "term": "Faces",
+          "value": "An extra download, analysed on your computer"
+        },
+        "needs": {
+          "term": "Requirements",
+          "value": "Windows and Bridge 0.2.0 or newer"
+        },
+        "plan": {
+          "term": "Preparation",
+          "value": "A 3D studio plan: cameras, people and microphones"
+        },
+        "score": {
+          "term": "Scene score",
+          "value": "Speaker, shot type, camera priority, covered lens and face"
+        },
+        "signals": {
+          "term": "Signals",
+          "value": "Microphone levels, covered lens, face in frame"
+        },
+        "stop": {
+          "term": "If it stops",
+          "value": "The stream goes on and the operator picks the scenes"
+        },
+        "tempo": {
+          "term": "Pace",
+          "value": "Shortest shot 3 s by default"
+        },
+        "weights": {
+          "term": "Weights",
+          "value": "From 0 to 5 for every rule"
+        }
+      },
+      "lead": "It listens to the microphones, watches the cameras and cuts the Program to the best shot. It runs in Bridge, on your computer.",
+      "onAir": "Camera {number}",
+      "plantAlt": "A small flowering cactus in a white pot with the Moonbase logo",
+      "points": {
+        "bad": {
+          "text": "A covered lens or a missing face lowers a camera’s score.",
+          "title": "Avoids bad shots"
+        },
+        "control": {
+          "text": "Choose a scene yourself at any moment, or switch the automation off.",
+          "title": "You stay in charge"
+        },
+        "why": {
+          "text": "With every cut, Studio shows what decided it.",
+          "title": "You see the reason"
+        }
+      },
+      "reasons": {
+        "close": "Reason: Cactus is talking, camera: Camera 5.",
+        "covered": "Reason: covered lens, camera: Camera 2.",
+        "faceless": "Reason: Camera 4 can’t see a face.",
+        "flower": "Reason: Cactus is talking, camera: Camera 2.",
+        "manual": "The operator chose the scene. The automation may change it in a moment.",
+        "silence": "Reason: nobody is talking, so the wide shot."
+      },
+      "shotAlt": "{camera}: the potted cactus, with the camera circling it",
+      "title": "A director that picks the shot by itself."
+    },
+    "download": {
+      "allReleases": "All releases",
+      "asset": "{kind}, {platform}",
+      "kind": {
+        "archive": "ZIP",
+        "installer": "Installer",
+        "tarball": "tar.gz"
+      },
+      "note": "Always the latest release from GitHub. Installs without administrator rights.",
       "os": {
         "linux": "Linux",
         "macos": "macOS",
         "windows": "Windows"
       },
-      "rows": {
-        "encoder": {
-          "text": "It tests the hardware encoders on your system and uses the ones that work.",
-          "title": "Picks the encoder itself"
+      "run": {
+        "cpu": {
+          "label": "CPU",
+          "unit": "of a core"
         },
-        "sourceLoss": {
-          "text": "One camera goes dark, the stream keeps going.",
-          "title": "Losing a source doesn't stop the program"
+        "late": {
+          "label": "Late",
+          "unit": "frames"
         },
-        "studioClosed": {
-          "text": "The program keeps running, and editing works without Bridge too.",
-          "title": "Closing Studio doesn't end the stream"
-        }
+        "memory": {
+          "label": "Memory",
+          "unit": "MB"
+        },
+        "text": "Screen, window, camera and animation at 1080p, 30 fps. Measured in December 2026 on a computer with a Radeon RX 9070 XT.",
+        "title": "Two hours live"
       },
-      "sample": "Sample readout",
-      "text": "Bridge runs locally next to Studio. It opens cameras, microphones, screens and files, composes one program picture and sends it over RTMP.",
-      "title": "The engine\nthat carries\nthe program."
-    },
-    "commander": {
-      "alt": "Commander built from modules: faders, a screen and keys",
-      "label": "Commander · cockpit",
-      "link": "See the Commander",
-      "modules": {
-        "core": {
-          "label": "Core",
-          "title": "7-inch touch screen"
-        },
-        "deck": {
-          "label": "Deck",
-          "title": "Keys with displays"
-        },
-        "strip": {
-          "label": "Strip",
-          "title": "Faders and encoders"
-        }
-      },
-      "render": "Prototype in development. The Commander picture is a render.",
-      "text": "A modular control surface for Studio. Modules join through contacts, with no cables between them, so you arrange it the way you work.",
-      "title": "A control\nsurface\nthat docks\nlike a station."
-    },
-    "common": {
-      "comingSoon": "Coming soon",
-      "downloadBridge": "Download Bridge",
-      "github": "GitHub",
-      "openStudio": "Open Studio"
-    },
-    "course": {
-      "alt": "A spacecraft on its way to the Moon",
-      "line": "Course set\nfor the Moon."
+      "title": "Download Bridge"
     },
     "finale": {
-      "alt": "An astronaut leaping on the Moon with a Moonbase flag, Earth in the sky",
-      "camera": {
-        "format": "1080p60",
-        "live": "Live",
-        "place": "Camera 1 · Moon",
-        "unit": "MB-01"
-      },
-      "license": "Open source · MIT or Apache-2.0",
-      "title": "The base is ready.\nGo live."
+      "alt": "An astronaut with the Moonbase flag leaping over the surface of the Moon, with the Earth in the sky",
+      "title": "The base is ready. Start broadcasting."
     },
     "footer": {
-      "credit": "Maps and models: NASA",
-      "disclaimer": "Moonbase is not affiliated with or endorsed by NASA.",
-      "label": "Footer navigation"
+      "note": "Bridge is open source: MIT or Apache-2.0. Models and maps: NASA. Moonbase is not affiliated with NASA."
     },
     "hero": {
-      "alt": "Commander, a modular control surface, against a dark background",
-      "label": "Virtual broadcast studio",
-      "lead": "Moonbase combines a scene editor in the browser, a local broadcast engine and a hardware control surface.",
-      "title": "A broadcast studio that launches from your browser."
+      "alt": "A hologram of the Moonbase rocket drawn in green lines",
+      "cards": {
+        "bridge": {
+          "name": "Bridge",
+          "status": "Free download",
+          "text": "The local engine that broadcasts your program."
+        },
+        "commander": {
+          "name": "Commander",
+          "status": "Coming soon",
+          "text": "A modular control desk."
+        },
+        "studio": {
+          "name": "Studio",
+          "status": "In the browser",
+          "text": "Scene editor and control room."
+        }
+      },
+      "lead": "Moonbase brings together a scene editor in the browser, a local broadcast engine and a hardware control desk.",
+      "platform": "Windows x64",
+      "title": "A streaming studio that starts in your browser."
     },
     "launch": {
-      "alt": "The Moonbase rocket lifts off at night in clouds of smoke",
-      "countdown": "T− 00:{seconds}",
-      "line": "Three, two, one.",
-      "text": "Studio describes what goes on air. Bridge runs it on your computer. Commander puts all of it under your fingers.",
-      "title": "Three parts,\none picture\non air."
+      "alt": "The Moonbase rocket lifts off the pad in clouds of smoke",
+      "title": "One key and you’re on air."
     },
     "meta": {
-      "description": "Moonbase combines a scene editor in the browser, a local broadcast engine and a hardware control surface.",
-      "title": "Moonbase – virtual broadcast studio"
+      "description": "Moonbase brings together a scene editor in the browser, a local broadcast engine and a hardware control desk.",
+      "title": "Moonbase – virtual live streaming studio"
     },
     "nav": {
       "bridge": "Bridge",
       "commander": "Commander",
-      "label": "Main navigation",
-      "menu": "Menu",
+      "credits": "Licences and credits",
+      "footer": "Footer",
+      "github": "GitHub",
+      "label": "Main",
       "otherLanguage": "PL",
       "otherLanguageLabel": "Wersja polska",
+      "questions": "Questions",
       "skip": "Skip to content",
       "studio": "Studio"
     },
-    "separation": {
-      "alt": "The first stage of the Moonbase rocket falls away above Earth",
-      "engine": "The engine\nflies on.",
-      "studio": "Studio stays\nin the browser."
+    "outage": {
+      "banner": "Mission start: T+ 00:12",
+      "broadcasting": "Bridge: broadcasting",
+      "cameraAlt": "Camera picture",
+      "closed": "Studio: closed",
+      "connected": "Studio: connected",
+      "initial": "Everything works. Try switching off the Studio tab.",
+      "items": {
+        "camera": {
+          "name": "Camera",
+          "off": "The camera is gone. The rest of the picture stays on air.",
+          "on": "The camera picture came back by itself."
+        },
+        "microphone": {
+          "name": "Microphone",
+          "off": "The microphone is silent. The other channels keep playing.",
+          "on": "The microphone is back."
+        },
+        "tab": {
+          "name": "Studio tab",
+          "off": "Studio is closed, and Bridge is still broadcasting.",
+          "on": "Studio is back and has read the state of the stream."
+        },
+        "web": {
+          "name": "Web page",
+          "off": "The web page crashed. Only its layer disappears.",
+          "on": "The web page is back in its place."
+        }
+      },
+      "lead": "Switch off whatever you like. The stream clock won’t stop.",
+      "off": "Off",
+      "onAir": "On air",
+      "programAlt": "Program: a rocket launch",
+      "title": "Something broke? The program keeps going.",
+      "works": "Running"
+    },
+    "questions": {
+      "items": {
+        "account": {
+          "answer": "No. Open Studio and get to work.",
+          "question": "Do I need an account?"
+        },
+        "commander": {
+          "answer": "It’s in preparation. We’re not giving a date yet.",
+          "question": "When is Commander coming?"
+        },
+        "destinations": {
+          "answer": "To YouTube, Twitch or your own RTMP address.",
+          "question": "Where can I stream?"
+        },
+        "install": {
+          "answer": "Nothing for editing. To broadcast you need Bridge on a Windows x64 computer.",
+          "question": "What do I need to install?"
+        },
+        "projects": {
+          "answer": "In your browser. When Bridge is running, the files it needs go to it too, on the same computer. You can save a project as a ZIP.",
+          "question": "Where are my projects?"
+        },
+        "systems": {
+          "answer": "For now Bridge is released only for Windows x64, so broadcasting needs that system.",
+          "question": "What about macOS and Linux?"
+        },
+        "warning": {
+          "answer": "The installer isn’t digitally signed yet. The release has a SHA-256 checksum next to the file, which you can verify.",
+          "question": "Why does Windows warn me during installation?"
+        }
+      },
+      "title": "Before you start."
+    },
+    "reasons": {
+      "items": {
+        "autoShot": {
+          "link": "Meet the director",
+          "text": "The auto director switches cameras by who is talking and what is in view.",
+          "title": "The shot picks itself."
+        },
+        "closeTab": {
+          "link": "Try it yourself",
+          "text": "Bridge broadcasts from your computer. The browser tab only controls it.",
+          "title": "Close the tab. The program keeps going."
+        },
+        "measured": {
+          "link": "See how it works",
+          "text": "Bridge measures your computer, and Studio suggests a quality with headroom.",
+          "title": "Settings from measurement."
+        },
+        "noInstall": {
+          "link": "See the editor",
+          "text": "The editor needs no installation and no account.",
+          "title": "Open it and work."
+        },
+        "noServer": {
+          "link": "How Bridge works",
+          "text": "Your graphics card composes the picture, and your projects stay with you.",
+          "title": "No server in the middle."
+        },
+        "sameSound": {
+          "link": "Switch on the effects",
+          "text": "Effects sound the same in the editor as they do in the stream.",
+          "title": "The same sound on air."
+        }
+      },
+      "title": "A browser to work in, your computer to broadcast."
+    },
+    "sound": {
+      "after": "Green: after",
+      "before": "Grey: before",
+      "details": {
+        "channel": {
+          "term": "Channel",
+          "value": "Gain, fader up to +12 dB, pan, mute, solo and monitoring"
+        },
+        "compressor": {
+          "term": "Compressor",
+          "value": "Threshold from −100 to 0 dB, ratio from 1 to 20"
+        },
+        "equalizer": {
+          "term": "Equalizer",
+          "value": "20 Hz–20 kHz, ±18 dB"
+        },
+        "gate": {
+          "term": "Gate",
+          "value": "Threshold from −80 to 0 dB"
+        },
+        "limiter": {
+          "term": "Limiter",
+          "value": "Ceiling from −24 to 0 dB, lookahead 1–20 ms"
+        },
+        "match": {
+          "term": "Parity",
+          "value": "In tests, Bridge and Chrome differ by less than 0.0001 dB"
+        },
+        "microphone": {
+          "term": "Microphone",
+          "value": "Push to talk or push to mute"
+        },
+        "sounds": {
+          "term": "Sounds",
+          "value": "Up to 16 at once, speed from 0.25× to 4×"
+        }
+      },
+      "effects": {
+        "compressor": {
+          "name": "Compressor",
+          "off": "Loud words stick out from quiet ones.",
+          "on": "The compressor evens out loud and quiet words."
+        },
+        "equalizer": {
+          "name": "Equalizer",
+          "off": "The low rumble lifts the whole signal.",
+          "on": "The equalizer removes the low rumble."
+        },
+        "gate": {
+          "name": "Noise gate",
+          "off": "You hear the noise in every pause.",
+          "on": "The gate cuts the noise when nobody is talking."
+        },
+        "limiter": {
+          "name": "Limiter",
+          "off": "The loudest peaks have no ceiling.",
+          "on": "The limiter makes sure nothing goes over the ceiling."
+        }
+      },
+      "initial": "Switch on the compressor and the limiter, and the loudest words stop sticking out.",
+      "lead": "Switch the effects on and watch what they do to the signal. Every channel has its own chain, and the same one then runs in Bridge.",
+      "off": "Off",
+      "on": "On",
+      "sample": "Sample wave",
+      "title": "A clean voice before it goes on air.",
+      "waveAlt": "The sound wave before and after the effects"
     },
     "studio": {
-      "alt": "The Studio interface: scene preview, sources, mixer and broadcast controls",
-      "label": "Studio · mission control",
-      "notes": {
+      "alt": "The Moonbase Studio editor pulled apart into layers: scenes, preview, mixer and properties",
+      "details": {
+        "elements": {
+          "term": "Scene items",
+          "value": "Screen or window, camera, audio, text, shape, image, web page, animation or video"
+        },
+        "formats": {
+          "term": "Formats",
+          "value": "1920×1080, 1080×1920, 1080×1080, 1080×1350"
+        },
+        "layers": {
+          "term": "Layers",
+          "value": "Groups, locking, cropping, rotation and snapping"
+        },
+        "offline": {
+          "term": "Without Bridge",
+          "value": "Editing, saving and WebM or MP4 recording"
+        },
+        "pace": {
+          "term": "Speed of work",
+          "value": "Over 30 shortcuts and 100 undo steps"
+        },
+        "project": {
+          "term": "Project",
+          "value": "Saved in the browser, ZIP export and import"
+        },
+        "setup": {
+          "term": "Settings",
+          "value": "A wizard suggests size, frame rate, bitrate and encoder"
+        },
+        "transitions": {
+          "term": "Transitions",
+          "value": "Cut and crossfade: 300, 500 or 1000 ms"
+        }
+      },
+      "parts": {
         "broadcast": {
           "text": "Start, stop and time on air in one place.",
-          "title": "Broadcast"
+          "title": "Broadcasting"
         },
         "mixer": {
-          "text": "The level of every channel, live.",
+          "text": "Level and effects of every channel, live.",
           "title": "Mixer"
         },
         "preview": {
-          "text": "Arrange the scene and see it right away.",
+          "text": "Arrange a scene and see at once what will go on air.",
           "title": "Scene preview"
         },
         "sources": {
-          "text": "Picture, title, camera, sound. Each on its own.",
+          "text": "Picture, caption, camera and sound. Each on a layer of its own.",
           "title": "Scenes and sources"
         }
       },
-      "text": "Build scenes from layers, mix the sound and watch the program preview. Nothing to install.",
-      "title": "A control\nroom in a\nbrowser tab."
+      "title": "A control room in a browser tab."
+    },
+    "system": {
+      "lead": "This is how you work with Moonbase, from an empty project to a live stream.",
+      "steps": {
+        "broadcast": {
+          "text": "YouTube, Twitch or your own RTMP server. You can also record the program to disk.",
+          "title": "Go live"
+        },
+        "quality": {
+          "text": "Bridge measures the computer and suggests an encoder, resolution, frame rate and bitrate.",
+          "title": "Choose the quality"
+        },
+        "scenes": {
+          "text": "Camera, screen or window, images, animations, web pages, text and shapes. Every scene has its own layers.",
+          "title": "Build your scenes"
+        },
+        "sound": {
+          "text": "A separate channel for every source, each with an equalizer, compressor, limiter and noise gate.",
+          "title": "Set up the sound"
+        }
+      },
+      "title": "From camera to viewer."
     }
   }
 }

@@ -1,10 +1,10 @@
 import { landingMediaUrl } from '../constants/media';
 import type { LandingFilm, LandingFilmSize } from '../models/landing-media.domain';
-import { clamp, decodeWindow, loadingOrder, nearestFrame } from '../utils/film.utils';
+import { clamp, decodeWindow, frameToShare, loadingOrder, nearestFrame } from '../utils/film.utils';
 import { drawGrain } from './film-grain';
 import type { FilmDownload } from './film-loader';
 
-/** Decoded frames of the film on the screen: 9 of 1920×1080 are about 75 MB. The others hold only the files. */
+/** Decoded frames of a film on the screen: 9 of 1920×1080 are about 75 MB. The others hold only the files. */
 const WINDOW = { ahead: 6, behind: 2 } as const;
 const CONCURRENT_DECODES = 3;
 const PASSES = [12, 4, 2, 1] as const;
@@ -16,14 +16,27 @@ export type FilmPlayerOptions = {
   distance: () => number;
   /** Data saving: every fourth frame is enough. */
   sparse: boolean;
+  /** A film with transparent parts, laid over another picture. */
+  transparent?: boolean;
   /** Whether the canvas has a picture; without one the still stays on the screen. */
-  onPicture: (shown: boolean) => void;
+  onPicture?: (shown: boolean) => void;
+  /** The moment that has just been drawn, 0..1 of the finished render. */
+  onFrame?: (share: number) => void;
 };
 
-export const createFilmPlayer = ({ canvas, film, size, distance, sparse, onPicture }: FilmPlayerOptions) => {
+export const createFilmPlayer = ({
+  canvas,
+  film,
+  size,
+  distance,
+  sparse,
+  transparent = false,
+  onPicture,
+  onFrame,
+}: FilmPlayerOptions) => {
   canvas.width = size.width;
   canvas.height = size.height;
-  const context = canvas.getContext('2d', { alpha: false });
+  const context = canvas.getContext('2d', { alpha: transparent });
   const aborter = new AbortController();
 
   const files = new Map<number, Blob>();
@@ -32,6 +45,7 @@ export const createFilmPlayer = ({ canvas, film, size, distance, sparse, onPictu
   let target = 0;
   let direction: 1 | -1 = 1;
   let drawn = -1;
+  let isLooping = false;
   let active = false;
   let broken = context === null;
 
@@ -44,7 +58,7 @@ export const createFilmPlayer = ({ canvas, film, size, distance, sparse, onPictu
     download.passes.length = 0;
     release();
     files.clear();
-    onPicture(false);
+    onPicture?.(false);
   };
 
   const release = () => {
@@ -60,8 +74,9 @@ export const createFilmPlayer = ({ canvas, film, size, distance, sparse, onPictu
         context.fillStyle = color;
         context.fillRect(0, 0, canvas.width, canvas.height);
         drawn = target;
+        onFrame?.(frameToShare(target, film.frames, film.span));
       }
-      onPicture(true);
+      onPicture?.(true);
       return;
     }
 
@@ -69,15 +84,17 @@ export const createFilmPlayer = ({ canvas, film, size, distance, sparse, onPictu
     const bitmap = bitmaps.get(best);
     if (!bitmap) {
       // Nothing decoded yet: the last picture of this film stays, unless there has never been one.
-      if (drawn < 0) onPicture(false);
+      if (drawn < 0) onPicture?.(false);
       return;
     }
     if (best !== drawn) {
+      if (transparent) context.clearRect(0, 0, canvas.width, canvas.height);
       context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-      drawGrain(context, best);
+      if (!transparent) drawGrain(context, best);
       drawn = best;
+      onFrame?.(frameToShare(best, film.frames, film.span));
     }
-    onPicture(true);
+    onPicture?.(true);
   };
 
   const decode = () => {
@@ -85,7 +102,7 @@ export const createFilmPlayer = ({ canvas, film, size, distance, sparse, onPictu
     const center = nearestFrame(target, film.frames, isLoaded);
     if (center < 0) return;
 
-    const wanted = decodeWindow(center, direction, film.frames, isLoaded, WINDOW);
+    const wanted = decodeWindow(center, direction, film.frames, isLoaded, WINDOW, isLooping ? film.loop : null);
     for (const [index, bitmap] of bitmaps) {
       if (wanted.includes(index)) continue;
       bitmap.close();
@@ -140,10 +157,12 @@ export const createFilmPlayer = ({ canvas, film, size, distance, sparse, onPictu
 
   return {
     download,
-    seek: (frame: number) => {
+    /** `looping`: the film plays by itself, always forward. */
+    seek: (frame: number, looping = false) => {
       const next = Math.round(clamp(frame, 0, film.frames - 1));
+      isLooping = looping;
       if (next === target && drawn === target) return;
-      if (next !== target) direction = next > target ? 1 : -1;
+      if (next !== target) direction = looping || next > target ? 1 : -1;
       target = next;
       draw();
       decode();
