@@ -163,7 +163,7 @@ useScrollScene(root, {
 /* The same condition as MOTION_QUERY. */
 @media (width >= 1024px) and (height >= 600px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   .anomaly {
-    height: 350svh;
+    height: 300svh;
   }
 
   .anomaly-stage {

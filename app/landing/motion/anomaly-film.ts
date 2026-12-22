@@ -13,12 +13,12 @@ export const ANOMALY = {
   leaves: 1.75,
   closes: 1.85,
   /** On the way up the same things happen while the section still stands: he comes back, the frame leaves, he is gone. */
-  returns: 2.5,
+  returns: 2.1,
   leavesUp: 0.72,
   closesUp: 0.62,
   /** The stage no longer sticks. */
-  unpinned: 2.8,
-  length: 3.8,
+  unpinned: 2.3,
+  length: 3.3,
 } as const;
 
 /** The three shots in the frames of the finished render, counted from 1. */
