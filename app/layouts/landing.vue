@@ -20,6 +20,7 @@ import LandingHeader from '../landing/components/landing-header/LandingHeader.vu
     >
       <slot />
     </main>
-    <LandingFooter />
+    <!-- In the journey the footer slides over the last picture. -->
+    <LandingFooter class="bg-surface relative z-20" />
   </div>
 </template>

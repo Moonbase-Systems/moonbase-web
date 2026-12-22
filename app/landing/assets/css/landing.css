@@ -10,11 +10,6 @@
   outline-offset: 2px;
 }
 
-/* A live 3D scene replaces the static drawing of its anchor. */
-[data-landing-scene][data-scene-live] [data-scene-static] {
-  visibility: hidden;
-}
-
 /*
  * The letters of the title rise from behind the line, one after another. A clip-path hides them:
  * `overflow: hidden` would move the baseline and cut the descenders. Without motion the spans stay

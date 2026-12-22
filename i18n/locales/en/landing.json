@@ -1,6 +1,7 @@
 {
   "landing": {
     "bridge": {
+      "alt": "Glowing engine nozzle marked Bridge, in space",
       "download": {
         "allReleases": "All releases on GitHub",
         "asset": "{platform} · {kind}",
@@ -14,8 +15,7 @@
         "note": "The version number and files load automatically from the latest GitHub release.",
         "version": "{version} · latest release"
       },
-      "engineAlt": "Rocket engine firing on a test stand",
-      "label": "02 · Bridge · engine",
+      "label": "Bridge · engine",
       "metrics": {
         "bitrate": {
           "label": "Bitrate",
@@ -59,10 +59,11 @@
       },
       "sample": "Sample readout",
       "text": "Bridge runs locally next to Studio. It opens cameras, microphones, screens and files, composes one program picture and sends it over RTMP.",
-      "title": "The engine that carries the program."
+      "title": "The engine\nthat carries\nthe program."
     },
     "commander": {
-      "label": "03 · Commander · cockpit",
+      "alt": "Commander built from modules: faders, a screen and keys",
+      "label": "Commander · cockpit",
       "link": "See the Commander",
       "modules": {
         "core": {
@@ -80,7 +81,7 @@
       },
       "render": "Prototype in development. The Commander picture is a render.",
       "text": "A modular control surface for Studio. Modules join through contacts, with no cables between them, so you arrange it the way you work.",
-      "title": "A control surface that docks like a station."
+      "title": "A control surface\nthat docks\nlike a station."
     },
     "common": {
       "comingSoon": "Coming soon",
@@ -88,47 +89,43 @@
       "github": "GitHub",
       "openStudio": "Open Studio"
     },
+    "course": {
+      "alt": "A spacecraft on its way to the Moon",
+      "line": "Course set\nfor the Moon."
+    },
     "finale": {
-      "alt": "Earth above the Moon's horizon",
-      "label": "Landing",
+      "alt": "An astronaut leaping on the Moon with a Moonbase flag, Earth in the sky",
+      "camera": {
+        "format": "1080p60",
+        "live": "Live",
+        "place": "Camera 1 · Moon",
+        "unit": "MB-01"
+      },
       "license": "Open source · MIT or Apache-2.0",
-      "title": "The base is ready. Go live."
+      "title": "The base is ready.\nGo live."
     },
     "footer": {
-      "credit": "Video and photos: NASA",
-      "disclaimer": "MoonBase is not affiliated with or endorsed by NASA.",
+      "credit": "Video, maps and models: NASA",
+      "disclaimer": "Moonbase is not affiliated with or endorsed by NASA.",
       "label": "Footer navigation"
     },
     "hero": {
-      "hologram": "Hologram · Saturn V",
+      "alt": "Commander, a modular control surface, against a dark background",
       "label": "Virtual broadcast studio",
-      "lead": "MoonBase combines a scene editor in the browser, a local broadcast engine and a hardware control surface.",
-      "modules": {
-        "bridge": {
-          "state": "Download",
-          "title": "Local engine that sends the program"
-        },
-        "commander": {
-          "title": "Modular control surface"
-        },
-        "studio": {
-          "state": "In the browser",
-          "title": "Scene editor and control room in the browser"
-        }
-      },
+      "lead": "Moonbase combines a scene editor in the browser, a local broadcast engine and a hardware control surface.",
       "platform": "{platform} · {version}",
       "title": "A broadcast studio that launches from your browser."
     },
     "launch": {
-      "countdown": "T− 00:03",
-      "drawing": "Hologram of a rocket lifting off",
-      "label": "Transition · ignition and liftoff",
+      "alt": "The Moonbase rocket lifts off at night in clouds of smoke",
+      "countdown": "T− 00:{seconds}",
       "line": "Three, two, one.",
-      "progress": "Scroll progress"
+      "text": "Studio describes what goes on air. Bridge runs it on your computer. Commander puts all of it under your fingers.",
+      "title": "Three parts,\none picture\non air."
     },
     "meta": {
-      "description": "MoonBase combines a scene editor in the browser, a local broadcast engine and a hardware control surface.",
-      "title": "MoonBase – virtual broadcast studio"
+      "description": "Moonbase combines a scene editor in the browser, a local broadcast engine and a hardware control surface.",
+      "title": "Moonbase – virtual broadcast studio"
     },
     "nav": {
       "bridge": "Bridge",
@@ -140,91 +137,34 @@
       "skip": "Skip to content",
       "studio": "Studio"
     },
-    "products": {
-      "bridge": {
-        "label": "02 · Bridge"
-      },
-      "commander": {
-        "label": "03 · Commander"
-      },
-      "studio": {
-        "label": "01 · Studio"
-      }
-    },
     "separation": {
-      "alt": "Earth seen from an onboard camera after stage separation",
-      "label": "Transition · stage separation",
-      "line": "Studio stays in the browser. The engine flies on."
+      "alt": "The first stage of the Moonbase rocket falls away above Earth",
+      "engine": "The engine\nflies on.",
+      "studio": "Studio stays\nin the browser."
     },
     "studio": {
-      "caption": {
-        "layer": "Layer 01 · preview",
-        "layers": "Layers: scene · sources · mixer"
-      },
-      "label": "01 · Studio · mission control",
-      "mock": {
-        "camera": "Camera {number}",
-        "label": "Studio screenshot",
-        "levels": "Levels",
-        "live": "Live",
-        "plan": "Studio plan",
-        "program": "Program",
-        "project": "Podcast, episode 12",
-        "scenes": "Scenes"
-      },
-      "rows": {
+      "alt": "The Studio interface: scene preview, sources, mixer and broadcast controls",
+      "label": "Studio · mission control",
+      "notes": {
+        "broadcast": {
+          "text": "Start, stop and time on air in one place.",
+          "title": "Broadcast"
+        },
         "mixer": {
-          "text": "Levels for every channel and effects in one place.",
-          "title": "Audio mixer"
+          "text": "The level of every channel, live.",
+          "title": "Mixer"
         },
         "preview": {
-          "text": "What you see on the canvas goes on air.",
-          "title": "Program preview"
+          "text": "Arrange the scene and see it right away.",
+          "title": "Scene preview"
         },
-        "scenes": {
-          "text": "Cameras, screens, images, text and web pages in one scene.",
-          "title": "Scenes and layers"
-        },
-        "standalone": {
-          "text": "Editing and saving a project don't need Bridge.",
-          "title": "Works on its own"
+        "sources": {
+          "text": "Picture, title, camera, sound. Each on its own.",
+          "title": "Scenes and sources"
         }
       },
       "text": "Build scenes from layers, mix the sound and watch the program preview. Nothing to install.",
-      "title": "A control room in a browser tab."
-    },
-    "system": {
-      "label": "Mission plan",
-      "nodes": {
-        "bridge": "Composes picture and sound, sends the stream",
-        "commander": "Physical keys, faders and a screen",
-        "studio": "Builds scenes and controls the program"
-      },
-      "output": {
-        "label": "Live",
-        "protocol": "RTMP",
-        "title": "One program picture"
-      },
-      "rocket": {
-        "cockpit": "Commander · cockpit",
-        "control": "Studio · mission control",
-        "engine": "Bridge · engine",
-        "label": "3D model · Saturn V"
-      },
-      "sources": {
-        "cameras": "Cameras",
-        "files": "Video files",
-        "label": "Sources",
-        "microphones": "Microphones",
-        "screens": "Screens"
-      },
-      "text": "Studio describes what goes on air. Bridge runs it on your computer. Commander puts all of it under your fingers.",
-      "title": "Three parts, one picture on air."
-    },
-    "translunar": {
-      "alt": "Spacecraft, the Moon and a small Earth in the distance",
-      "label": "Transition · flight to the Moon",
-      "line": "Course set for the Moon."
+      "title": "A control room\nin a browser\ntab."
     }
   }
 }

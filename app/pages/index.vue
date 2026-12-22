@@ -3,12 +3,12 @@ import { usePageMeta } from '~/composables/usePageMeta';
 
 import LandingBridge from '../landing/components/landing-sections/LandingBridge.vue';
 import LandingCommander from '../landing/components/landing-sections/LandingCommander.vue';
+import LandingCourse from '../landing/components/landing-sections/LandingCourse.vue';
 import LandingFinale from '../landing/components/landing-sections/LandingFinale.vue';
-import LandingHero from '../landing/components/landing-sections/LandingHero.vue';
-import LandingLaunch from '../landing/components/landing-sections/LandingLaunch.vue';
+import LandingOpening from '../landing/components/landing-sections/LandingOpening.vue';
+import LandingSeparation from '../landing/components/landing-sections/LandingSeparation.vue';
 import LandingStudio from '../landing/components/landing-sections/LandingStudio.vue';
-import LandingSystem from '../landing/components/landing-sections/LandingSystem.vue';
-import LandingTransition from '../landing/components/landing-sections/LandingTransition.vue';
+import { useJourney } from '../landing/composables/useJourney';
 
 const { t } = useI18n();
 
@@ -25,30 +25,19 @@ usePageMeta({
 
 // The title already names the site, so the template of app.vue must not add the name again.
 useHead({ titleTemplate: (title) => title ?? 'Moonbase' });
+
+const root = useTemplateRef<HTMLElement>('root');
+useJourney(root);
 </script>
 
 <template>
-  <div>
-    <LandingHero />
-    <LandingLaunch />
-    <LandingSystem />
-    <LandingStudio />
-    <LandingTransition
-      media="separation"
-      scene="separation"
-      :label="t('landing.separation.label')"
-      :line="t('landing.separation.line')"
-      :alt="t('landing.separation.alt')"
-    />
-    <LandingBridge />
-    <LandingTransition
-      media="translunar"
-      scene="translunar"
-      :label="t('landing.translunar.label')"
-      :line="t('landing.translunar.line')"
-      :alt="t('landing.translunar.alt')"
-    />
+  <div ref="root">
+    <LandingOpening />
     <LandingCommander />
+    <LandingStudio />
+    <LandingSeparation />
+    <LandingBridge />
+    <LandingCourse />
     <LandingFinale />
   </div>
 </template>

@@ -1,6 +1,7 @@
 {
   "landing": {
     "bridge": {
+      "alt": "Rozgrzana dysza silnika z napisem Bridge w próżni",
       "download": {
         "allReleases": "Wszystkie wydania na GitHubie",
         "asset": "{platform} · {kind}",
@@ -14,8 +15,7 @@
         "note": "Numer wersji i pliki pobierają się automatycznie z ostatniego wydania na GitHubie.",
         "version": "{version} · ostatnie wydanie"
       },
-      "engineAlt": "Pracujący silnik rakietowy na stanowisku testowym",
-      "label": "02 · Bridge · silnik",
+      "label": "Bridge · silnik",
       "metrics": {
         "bitrate": {
           "label": "Bitrate",
@@ -59,10 +59,11 @@
       },
       "sample": "Przykładowy odczyt",
       "text": "Bridge działa lokalnie obok Studia. Otwiera kamery, mikrofony, ekrany i pliki, składa jeden obraz programu i wysyła go przez RTMP.",
-      "title": "Silnik, który niesie program."
+      "title": "Silnik,\nktóry niesie\nprogram."
     },
     "commander": {
-      "label": "03 · Commander · kokpit",
+      "alt": "Commander złożony z modułów: suwaki, ekran i klawisze",
+      "label": "Commander · kokpit",
       "link": "Zobacz Commandera",
       "modules": {
         "core": {
@@ -71,7 +72,7 @@
         },
         "deck": {
           "label": "Deck",
-          "title": "Klawisze z wyświetlaczami"
+          "title": "Klawisze z wyświetlaczami"
         },
         "strip": {
           "label": "Strip",
@@ -80,7 +81,7 @@
       },
       "render": "Prototyp w budowie. Obraz Commandera to render.",
       "text": "Modułowy pulpit realizatora dla Studia. Moduły łączą się stykami, bez kabli między nimi, więc układasz go tak, jak pracujesz.",
-      "title": "Pulpit, który składa się jak stacja."
+      "title": "Pulpit, który\nskłada się\njak stacja."
     },
     "common": {
       "comingSoon": "W przygotowaniu",
@@ -88,47 +89,43 @@
       "github": "GitHub",
       "openStudio": "Otwórz Studio"
     },
+    "course": {
+      "alt": "Statek kosmiczny w drodze na Księżyc",
+      "line": "Kurs\nna Księżyc."
+    },
     "finale": {
-      "alt": "Ziemia nad horyzontem Księżyca",
-      "label": "Lądowanie",
+      "alt": "Astronauta w skoku na Księżycu z flagą Moonbase, na niebie Ziemia",
+      "camera": {
+        "format": "1080p60",
+        "live": "Na żywo",
+        "place": "Kamera 1 · Księżyc",
+        "unit": "MB-01"
+      },
       "license": "Otwarty kod · MIT lub Apache-2.0",
-      "title": "Baza gotowa. Zacznij nadawać."
+      "title": "Baza gotowa.\nZacznij nadawać."
     },
     "footer": {
-      "credit": "Filmy i zdjęcia: NASA",
-      "disclaimer": "MoonBase nie jest powiązany z NASA ani przez nią wspierany.",
+      "credit": "Filmy, mapy i modele: NASA",
+      "disclaimer": "Moonbase nie jest powiązany z NASA ani przez nią wspierany.",
       "label": "Nawigacja w stopce"
     },
     "hero": {
-      "hologram": "Hologram · Saturn V",
+      "alt": "Commander, modułowy pulpit realizatora, na ciemnym tle",
       "label": "Wirtualne studio transmisji",
-      "lead": "MoonBase łączy edytor scen w przeglądarce, lokalny silnik nadawczy i sprzętowy pulpit realizatora.",
-      "modules": {
-        "bridge": {
-          "state": "Do pobrania",
-          "title": "Lokalny silnik, który nadaje program"
-        },
-        "commander": {
-          "title": "Modułowy pulpit realizatora"
-        },
-        "studio": {
-          "state": "W przeglądarce",
-          "title": "Edytor scen i reżyserka w przeglądarce"
-        }
-      },
+      "lead": "Moonbase łączy edytor scen w przeglądarce, lokalny silnik nadawczy i sprzętowy pulpit realizatora.",
       "platform": "{platform} · {version}",
-      "title": "Studio transmisji, które startuje z przeglądarki."
+      "title": "Studio transmisji, które startuje z przeglądarki."
     },
     "launch": {
-      "countdown": "T− 00:03",
-      "drawing": "Hologram startującej rakiety",
-      "label": "Przejście · zapłon i start",
+      "alt": "Rakieta Moonbase startuje nocą w kłębach dymu",
+      "countdown": "T− 00:{seconds}",
       "line": "Trzy, dwa, jeden.",
-      "progress": "Postęp przewijania"
+      "text": "Studio opisuje, co ma być na antenie. Bridge to wykonuje na Twoim komputerze. Commander daje to wszystko pod palce.",
+      "title": "Trzy elementy,\njeden obraz\nna antenie."
     },
     "meta": {
-      "description": "MoonBase łączy edytor scen w przeglądarce, lokalny silnik nadawczy i sprzętowy pulpit realizatora.",
-      "title": "MoonBase – wirtualne studio transmisji"
+      "description": "Moonbase łączy edytor scen w przeglądarce, lokalny silnik nadawczy i sprzętowy pulpit realizatora.",
+      "title": "Moonbase – wirtualne studio transmisji"
     },
     "nav": {
       "bridge": "Bridge",
@@ -140,91 +137,34 @@
       "skip": "Przejdź do treści",
       "studio": "Studio"
     },
-    "products": {
-      "bridge": {
-        "label": "02 · Bridge"
-      },
-      "commander": {
-        "label": "03 · Commander"
-      },
-      "studio": {
-        "label": "01 · Studio"
-      }
-    },
     "separation": {
-      "alt": "Ziemia widziana z kamery pokładowej po odłączeniu członu",
-      "label": "Przejście · odłączenie członu",
-      "line": "Studio zostaje w przeglądarce. Dalej leci silnik."
+      "alt": "Pierwszy człon rakiety Moonbase odpada nad Ziemią",
+      "engine": "Dalej leci\nsilnik.",
+      "studio": "Studio zostaje\nw przeglądarce."
     },
     "studio": {
-      "caption": {
-        "layer": "Warstwa 01 · podgląd",
-        "layers": "Warstwy: scena · źródła · mikser"
-      },
-      "label": "01 · Studio · centrum kontroli",
-      "mock": {
-        "camera": "Kamera {number}",
-        "label": "Zrzut ekranu Studio",
-        "levels": "Poziomy",
-        "live": "Na żywo",
-        "plan": "Plan studia",
-        "program": "Program",
-        "project": "Podcast, odcinek 12",
-        "scenes": "Sceny"
-      },
-      "rows": {
+      "alt": "Interfejs Studia: podgląd sceny, źródła, mikser i sterowanie nadawaniem",
+      "label": "Studio · centrum kontroli",
+      "notes": {
+        "broadcast": {
+          "text": "Start, stop i czas na antenie w jednym miejscu.",
+          "title": "Nadawanie"
+        },
         "mixer": {
-          "text": "Poziomy każdego kanału i efekty w jednym miejscu.",
-          "title": "Mikser dźwięku"
+          "text": "Poziom każdego kanału na żywo.",
+          "title": "Mikser"
         },
         "preview": {
-          "text": "To, co widzisz na płótnie, idzie na antenę.",
-          "title": "Podgląd programu"
+          "text": "Układasz scenę i od razu ją widzisz.",
+          "title": "Podgląd sceny"
         },
-        "scenes": {
-          "text": "Kamery, ekrany, obrazy, tekst i strony WWW w jednej scenie.",
-          "title": "Sceny i warstwy"
-        },
-        "standalone": {
-          "text": "Edycja i zapis projektu nie wymagają Bridge'a.",
-          "title": "Działa też samo"
+        "sources": {
+          "text": "Obraz, napis, kamera, dźwięk. Każde osobno.",
+          "title": "Sceny i źródła"
         }
       },
       "text": "Układasz sceny z warstw, miksujesz dźwięk i widzisz podgląd programu. Bez instalacji.",
-      "title": "Reżyserka w karcie przeglądarki."
-    },
-    "system": {
-      "label": "Plan misji",
-      "nodes": {
-        "bridge": "Składa obraz i dźwięk, wysyła transmisję",
-        "commander": "Fizyczne klawisze, suwaki i ekran",
-        "studio": "Układa sceny i steruje programem"
-      },
-      "output": {
-        "label": "Na żywo",
-        "protocol": "RTMP",
-        "title": "Jeden obraz programu"
-      },
-      "rocket": {
-        "cockpit": "Commander · kokpit",
-        "control": "Studio · kontrola lotów",
-        "engine": "Bridge · silnik",
-        "label": "Model 3D · Saturn V"
-      },
-      "sources": {
-        "cameras": "Kamery",
-        "files": "Pliki wideo",
-        "label": "Źródła",
-        "microphones": "Mikrofony",
-        "screens": "Ekrany"
-      },
-      "text": "Studio opisuje, co ma być na antenie. Bridge to wykonuje na Twoim komputerze. Commander daje to wszystko pod palce.",
-      "title": "Trzy elementy, jeden obraz na antenie."
-    },
-    "translunar": {
-      "alt": "Statek kosmiczny, Księżyc i mała Ziemia w oddali",
-      "label": "Przejście · lot w stronę Księżyca",
-      "line": "Kurs na Księżyc."
+      "title": "Reżyserka\nw karcie\nprzeglądarki."
     }
   }
 }
