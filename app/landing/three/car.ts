@@ -1,28 +1,24 @@
-/* The visit of the car: a hole in space lets it out, it hangs there and turns, and another hole takes it back. */
+/* The visit of the car: small, on its way downhill, until a hole in front of it takes it. */
 import { Group, MathUtils, Mesh, MeshStandardMaterial, PointLight } from 'three';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 import { LANDING_MODELS, landingMediaUrl } from '../constants/media';
 import { makeAnomaly } from '../motion/anomaly';
-import {
-  type AnomalyStep,
-  carHeight,
-  FIRST_HOLE,
-  glowOf,
-  isCarThere,
-  SECOND_HOLE,
-  stepAt,
-  VISIT_SECONDS,
-} from '../motion/car-visit';
+import { type CarFlight, carShare, glowOf, HOLE, stepAt, visitLength } from '../motion/car-visit';
 import { sway } from '../motion/flight';
 import type { Random } from '../motion/glitch';
 import { AS_LINES, createAnomalyMesh } from './anomaly-mesh';
 import { showWhere } from './glitch-mask';
 import { HOLOGRAM_COLOR, linesOf, loadSegments, makeLines } from './lines';
 
-/** All lengths in pixels of a window 1440 wide. */
-const LOOK = { cell: 26, line: 1.5, half: 9, meter: 92, /** From the middle of the car to a cut. */ cut: 118 };
+/** All lengths in pixels of a window 1440 wide. The car is four metres long. */
+const LOOK = { cell: 8, line: 1, half: 5, meter: 16 } as const;
+/** Behind the cut by this much, nothing of it is left to see. */
+const GONE = 60;
+
+/** The nose of the model is at -z. It goes first, turned a little to the visitor, in degrees. */
+const YAW = { [1]: -108, [-1]: 108 } as const;
 
 const { degToRad } = MathUtils;
 
@@ -48,53 +44,46 @@ const loadCar = async () => {
 
 export const createCarVisit = async (random: Random = Math.random) => {
   const car = await loadCar();
+  /** Its middle is the middle of the cut. */
   const event = new Group();
-  const body = new Group();
-  body.add(car);
-  const lights = [1, -1].map((side) => {
-    const light = new PointLight(HOLOGRAM_COLOR, 0, 0, 0);
-    light.position.set(0, side * 260, 120);
-    event.add(light);
-    return light;
-  });
-  event.add(body);
+  const hole = new Group();
+  /** The slope of the way, and in it the car that sways. */
+  const slope = new Group();
+  slope.add(car);
+  const light = new PointLight(HOLOGRAM_COLOR, 0, 0, 0);
+  event.add(hole, slope, light);
   event.visible = false;
 
-  const makeHole = (steps: readonly AnomalyStep[], up: 1 | -1) =>
-    steps.map(([, size]) => {
-      const mesh = createAnomalyMesh(makeAnomaly(random, LOOK.half, size), { cell: LOOK.cell, line: LOOK.line, up });
-      mesh.position.y = up * LOOK.cut;
-      mesh.visible = false;
-      event.add(mesh);
-      return mesh;
-    });
-  const holes = [
-    { steps: FIRST_HOLE, meshes: makeHole(FIRST_HOLE, 1) },
-    { steps: SECOND_HOLE, meshes: makeHole(SECOND_HOLE, -1) },
-  ];
+  const meshes = HOLE.map(([, size]) => {
+    const mesh = createAnomalyMesh(makeAnomaly(random, LOOK.half, size), { cell: LOOK.cell, line: LOOK.line, up: -1 });
+    mesh.visible = false;
+    hole.add(mesh);
+    return mesh;
+  });
 
   return {
     object: event,
-    length: VISIT_SECONDS,
-    /** `seconds` since it began, `scale` in pixels of this window for one of `LOOK`. */
-    move: (seconds: number, scale: number) => {
-      event.visible = seconds < VISIT_SECONDS;
-      event.scale.setScalar(scale);
-      holes.forEach(({ steps, meshes }, index) => {
-        const step = stepAt(steps, seconds);
-        meshes.forEach((mesh, position) => (mesh.visible = position === step));
-        lights[index]!.intensity = 2.4 * glowOf(steps, seconds);
-      });
-      body.visible = isCarThere(seconds);
-      // Far enough to be gone behind the cut with all its length
-      const way = LOOK.cut + LOOK.meter * 1.7;
-      body.position.set(5 * sway(seconds, 4.1), -carHeight(seconds) * way + 7 * sway(seconds, 2.9, 4.3), 0);
-      body.scale.setScalar(LOOK.meter);
-      body.rotation.set(
-        degToRad(14 + 5 * sway(seconds, 3.7)),
-        degToRad(150 + 34 * seconds),
-        degToRad(-9 + 7 * sway(seconds, 5.3) - 3 * carHeight(seconds)),
-      );
+    /** `seconds` since it began, `scale` in pixels of this window for one of `LOOK`. False when it is over. */
+    move: (seconds: number, scale: number, flight: CarFlight): boolean => {
+      const { direction, across, down } = flight;
+      const share = carShare(seconds, flight.seconds);
+      const step = stepAt(HOLE, seconds - flight.seconds);
+      event.visible = seconds < visitLength(flight);
+      meshes.forEach((mesh, position) => (mesh.visible = position === step));
+      // Made to open downwards, turned so that it opens where the car goes
+      hole.rotation.z = (direction * Math.PI) / 2;
+      hole.scale.setScalar(scale);
+      light.position.set(direction * 60 * scale, 0, 90 * scale);
+      // Only on the car, not on what flies elsewhere
+      light.distance = 260 * scale;
+      light.intensity = 2.4 * glowOf(HOLE, seconds - flight.seconds);
+
+      slope.visible = (share - 1) * across < GONE * scale;
+      slope.position.set((share - 1) * across * direction, (1 - share) * down + 3 * scale * sway(seconds, 2.9, 4.3), 0);
+      slope.rotation.z = -direction * Math.atan2(down, across) + degToRad(3 * sway(seconds, 3.1));
+      car.scale.setScalar(LOOK.meter * scale);
+      car.rotation.set(degToRad(16 + 6 * sway(seconds, 3.7)), degToRad(YAW[direction] + 9 * sway(seconds, 4.7)), 0);
+      return event.visible;
     },
   };
 };

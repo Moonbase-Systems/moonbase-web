@@ -11,14 +11,13 @@ const FIRST_VIEW = 0.25;
 const { y } = useWindowScroll();
 const whenScrolled = () => until(y).toMatch((value) => value > window.innerHeight * FIRST_VIEW);
 
-const isInFront = ref(false);
 const { scene, isReady, isVisible } = useModel(host, {
   query: MOTION_QUERY,
   load: async (options) => {
     await whenScrolled();
     await whenIdle();
     const { createSkyScene } = await import('../../three/sky-scene');
-    return createSkyScene({ ...options, onFront: (value) => (isInFront.value = value) });
+    return createSkyScene(options);
   },
 });
 
@@ -34,8 +33,7 @@ useGlitches(
   <!-- Over the lines and the stars of the sections, under their texts and panels. -->
   <div
     ref="host"
-    class="pointer-events-none fixed inset-0"
-    :class="isInFront ? 'z-20' : 'z-[5]'"
+    class="pointer-events-none fixed inset-0 z-[5]"
     aria-hidden="true"
     :data-sky-ready="isReady || undefined"
   />

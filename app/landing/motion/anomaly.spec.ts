@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { makeAnomaly } from './anomaly';
-import { carHeight, FIRST_HOLE, glowOf, isCarThere, SECOND_HOLE, stepAt, VISIT_SECONDS } from './car-visit';
+import { type CarFlight, carShare, glowOf, HOLE, planCarFlight, stepAt, visitLength } from './car-visit';
 import type { Random } from './glitch';
 
 const seeded = (seed: number): Random => {
@@ -11,7 +11,7 @@ const seeded = (seed: number): Random => {
     return state / 2147483647;
   };
 };
-const HALF = 9;
+const HALF = 5;
 
 describe('makeAnomaly', () => {
   it('uses every cell once and is the same for the same numbers', () => {
@@ -46,35 +46,49 @@ describe('makeAnomaly', () => {
 });
 
 describe('the visit of the car', () => {
-  const frames = Array.from({ length: Math.ceil(VISIT_SECONDS * 120) }, (_, index) => index / 120);
-  const sizeAt = (steps: typeof FIRST_HOLE, seconds: number) => steps[stepAt(steps, seconds)]?.[1] ?? 0;
+  const look = { width: 1440, height: 900, scale: 1 };
+  const flights = Array.from({ length: 200 }, (_, index) =>
+    planCarFlight(seeded(index + 1), look, () => 'empty'),
+  ).filter((flight): flight is CarFlight => flight !== null);
 
-  it('moves without jumps from one hole to the other', () => {
-    for (const time of frames) {
-      expect(Math.abs(carHeight(time + 1 / 120) - carHeight(time))).toBeLessThan(0.04);
-    }
-    expect(carHeight(0)).toBe(-1);
-    expect(carHeight(VISIT_SECONDS)).toBe(1);
-  });
-
-  it('hangs in space for one and a half to two and a half seconds', () => {
-    const still = frames.filter((time) => Math.abs(carHeight(time)) < 0.03).length / 120;
-    expect(still).toBeGreaterThan(1.5);
-    expect(still).toBeLessThan(2.7);
-  });
-
-  it('passes a hole only while that is fully open', () => {
-    for (const time of frames.filter(isCarThere)) {
-      if (carHeight(time) < -0.25) expect(sizeAt(FIRST_HOLE, time)).toBe(1);
-      if (carHeight(time) > 0.05) expect(sizeAt(SECOND_HOLE, time)).toBe(1);
+  it('comes from both sides, always a little downhill, and from outside of the window', () => {
+    expect(flights.length).toBeGreaterThan(190);
+    expect(new Set(flights.map(({ direction }) => direction)).size).toBe(2);
+    for (const { x, y, direction, across, down } of flights) {
+      const start = x - direction * across;
+      expect(start < 0 || start > look.width).toBe(true);
+      expect(down / across).toBeGreaterThan(0.13);
+      expect(down / across).toBeLessThan(0.28);
+      expect(y - down).toBeGreaterThanOrEqual(0);
     }
   });
 
-  it('starts and ends with nothing', () => {
-    expect(isCarThere(0)).toBe(false);
-    expect(isCarThere(VISIT_SECONDS)).toBe(false);
-    expect(stepAt(SECOND_HOLE, VISIT_SECONDS)).toBe(-1);
-    expect(glowOf(FIRST_HOLE, 0)).toBe(0);
-    expect(glowOf(SECOND_HOLE, VISIT_SECONDS)).toBe(0);
+  it('does not come where it would cross a picture or fall into a text', () => {
+    expect(planCarFlight(seeded(3), look, () => 'text')).toBeNull();
+    expect(planCarFlight(seeded(3), look, (x) => (x < 300 || x > 1140 ? 'taken' : 'empty'))).toBeNull();
+  });
+
+  it('goes on without a jump and falls in only while the hole is open', () => {
+    for (const { seconds: whole, across } of flights) {
+      let last = carShare(0, whole);
+      expect(last).toBe(0);
+      for (let time = 1 / 60; time < whole + 1; time += 1 / 60) {
+        const share = carShare(time, whole);
+        expect(share).toBeGreaterThan(last);
+        expect((share - last) * across).toBeLessThan(5);
+        last = share;
+        // From the nose at the cut to the tail behind it
+        if (Math.abs(share - 1) * across < 45) expect(HOLE[stepAt(HOLE, time - whole)]?.[1]).toBe(1);
+      }
+    }
+  });
+
+  it('opens the hole in front of the car and leaves nothing behind', () => {
+    const [flight] = flights;
+    const opens = HOLE[0]![0];
+    expect((1 - carShare(flight!.seconds + opens, flight!.seconds)) * flight!.across).toBeGreaterThan(120);
+    expect(stepAt(HOLE, visitLength(flight!) - flight!.seconds)).toBe(-1);
+    expect(glowOf(HOLE, opens)).toBe(0);
+    expect(glowOf(HOLE, HOLE.at(-1)![0])).toBe(0);
   });
 });
