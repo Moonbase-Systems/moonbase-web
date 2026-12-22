@@ -61,8 +61,15 @@ export const FILMS = {
   },
 };
 
-/** The layers of the Studio interface; the readouts are left out, because their fields are empty. */
-export const STUDIO = { folder: 'studio-warstwy', skip: ['odczyty'] };
+/**
+ * The layers of the Studio interface, one folder per section. `skip` leaves out layers that the page does not show, such
+ * as the readouts of the editor, whose fields are empty. A layer with a sharper copy (`ostry` in uklad.json) uses it: the
+ * page shows that one larger than life. `film` plays on the picture of a monitor.
+ */
+export const STUDIOS = {
+  studio: { folder: 'studio-warstwy', skip: ['odczyty'] },
+  virtualStudio: { folder: 'studio-wirtualne-warstwy', skip: [], film: 'film/start.mp4' },
+};
 
 /** Line models are pairs of points in 16 bits; `groups`, `scale` and `offset` of their notes go to the manifest. */
 export const MODELS = {

@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { STUDIO_APP_URL } from '../../constants/links';
+import { EDITOR_STAGE } from '../../constants/studio';
 import LandingButton from '../landing-button/LandingButton.vue';
 import LandingContainer from '../landing-container/LandingContainer.vue';
 import LandingDetails from '../landing-details/LandingDetails.vue';
-import LandingStudioStage from '../landing-studio-stage/LandingStudioStage.vue';
+import LandingStudioTour from '../landing-studio-tour/LandingStudioTour.vue';
 
 const { t } = useI18n();
 
@@ -12,6 +13,12 @@ const PARTS = ['sources', 'preview', 'mixer', 'broadcast'] as const;
 const DETAILS = ['elements', 'transitions', 'layers', 'formats', 'pace', 'project', 'offline', 'setup'] as const;
 
 const active = ref(1);
+const parts = computed(() =>
+  PARTS.map((id) => ({
+    title: t(`landing.studio.parts.${id}.title`),
+    text: t(`landing.studio.parts.${id}.text`),
+  })),
+);
 const rows = computed(() =>
   DETAILS.map((id) => ({
     term: t(`landing.studio.details.${id}.term`),
@@ -43,37 +50,12 @@ const rows = computed(() =>
           </LandingButton>
         </div>
       </div>
-      <!-- On a wide screen the stage stays in the window while the descriptions go by. -->
-      <div class="gap-xxx-huge flex flex-wrap lg:flex-nowrap lg:items-start">
-        <div class="flex min-w-0 flex-[1_1_30rem] flex-col">
-          <div
-            v-for="(part, index) in PARTS"
-            :key="part"
-            data-studio-part
-            class="gap-xxx-sm py-xx-lg pl-xx-lg relative flex flex-col justify-center border-l transition-colors lg:min-h-[44svh]"
-            :class="active === index ? 'border-accent' : 'border-line'"
-          >
-            <h3 class="text-on-surface text-landing-card font-normal">
-              <!-- The button stretches over the whole description. -->
-              <button
-                type="button"
-                class="hover:text-accent text-left after:absolute after:inset-0"
-                :aria-pressed="active === index"
-                @click="active = index"
-              >
-                {{ t(`landing.studio.parts.${part}.title`) }}
-              </button>
-            </h3>
-            <p class="text-body-md text-on-surface-dim">{{ t(`landing.studio.parts.${part}.text`) }}</p>
-          </div>
-        </div>
-        <div class="min-w-0 flex-[999_1_64rem] max-lg:basis-full lg:sticky lg:top-[max(9.6rem,calc(50svh-22rem))]">
-          <LandingStudioStage
-            v-model:active="active"
-            :alt="t('landing.studio.alt')"
-          />
-        </div>
-      </div>
+      <LandingStudioTour
+        v-model:active="active"
+        :stage="EDITOR_STAGE"
+        :parts="parts"
+        :alt="t('landing.studio.alt')"
+      />
       <LandingDetails
         :rows="rows"
         open

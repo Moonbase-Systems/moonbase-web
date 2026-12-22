@@ -595,6 +595,55 @@
         }
       },
       "title": "Od kamery do widza."
+    },
+    "virtualStudio": {
+      "alt": "Wirtualne studio w Moonbase Studio rozsunięte na warstwy: plan 3D, monitory, wyścig scen i sygnały. W monitorze Program startuje rakieta",
+      "details": {
+        "camera": {
+          "term": "Kamera",
+          "value": "Położenie, kąt widzenia, typ ujęcia i priorytet od 1 do 5"
+        },
+        "keys": {
+          "term": "Klawisze",
+          "value": "1–9 dla scen realizatora, Shift i 1–9 dla pozostałych"
+        },
+        "layouts": {
+          "term": "Układy",
+          "value": "„Na żywo” z monitorami albo duży plan"
+        },
+        "needs": {
+          "term": "Wymagania",
+          "value": "Połączony Moonbase Bridge"
+        },
+        "room": {
+          "term": "Pomieszczenie",
+          "value": "Wymiary w metrach, siatka i stożki widzenia"
+        },
+        "target": {
+          "term": "Kogo widzi",
+          "value": "Wynika ze stożka albo wskazujesz osobę sam"
+        }
+      },
+      "lead": "Rozstaw na planie kamery, osoby i mikrofony tak, jak stoją naprawdę. Potem prowadź stąd całą transmisję.",
+      "parts": {
+        "monitors": {
+          "text": "Scena, która czeka na wejście, obok tej, którą widzą widzowie.",
+          "title": "Następna i Program"
+        },
+        "plan": {
+          "text": "Kamery, osoby i mikrofony w 3D albo z góry. Stożek pokazuje, kogo widzi każda kamera.",
+          "title": "Plan studia"
+        },
+        "race": {
+          "text": "Każda rakieta to scena. Im lepsza ocena, tym bliżej Programu. Klikasz rakietę, a jej scena wchodzi na Program.",
+          "title": "Wyścig scen"
+        },
+        "signals": {
+          "text": "Widzisz, kto mówi i czy obiektyw jest czysty. Dziennik podaje godzinę i powód ostatnich zmian.",
+          "title": "Sygnały i dziennik zmian"
+        }
+      },
+      "title": "Wirtualne studio na jednym ekranie."
     }
   }
 }
