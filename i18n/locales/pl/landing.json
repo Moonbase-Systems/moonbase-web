@@ -338,6 +338,25 @@
       },
       "title": "Zanim zaczniesz."
     },
+    "rail": {
+      "label": "Sekcje strony",
+      "stops": {
+        "bridge": "Bridge",
+        "commander": "Commander",
+        "comparison": "Porównanie",
+        "director": "Realizator",
+        "download": "Pobierz Bridge",
+        "finale": "Baza na Księżycu",
+        "outage": "Gdy coś padnie",
+        "questions": "Pytania",
+        "reasons": "Dlaczego Moonbase",
+        "sound": "Dźwięk",
+        "start": "Start",
+        "studio": "Studio",
+        "system": "Od kamery do widza",
+        "virtualStudio": "Wirtualne studio"
+      }
+    },
     "reasons": {
       "items": {
         "autoShot": {

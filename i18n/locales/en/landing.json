@@ -338,6 +338,25 @@
       },
       "title": "Before you start."
     },
+    "rail": {
+      "label": "Sections of the page",
+      "stops": {
+        "bridge": "Bridge",
+        "commander": "Commander",
+        "comparison": "Comparison",
+        "director": "Director",
+        "download": "Download Bridge",
+        "finale": "Moon base",
+        "outage": "When something fails",
+        "questions": "Questions",
+        "reasons": "Why Moonbase",
+        "sound": "Sound",
+        "start": "Start",
+        "studio": "Studio",
+        "system": "From camera to viewer",
+        "virtualStudio": "Virtual studio"
+      }
+    },
     "reasons": {
       "items": {
         "autoShot": {
