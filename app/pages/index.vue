@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { usePageMeta } from '~/composables/usePageMeta';
 
-import LandingLaunch from '../landing/components/landing-launch/LandingLaunch.vue';
+import LandingAnomaly from '../landing/components/landing-anomaly/LandingAnomaly.vue';
 import LandingBridge from '../landing/components/landing-sections/LandingBridge.vue';
 import LandingCommander from '../landing/components/landing-sections/LandingCommander.vue';
 import LandingComparison from '../landing/components/landing-sections/LandingComparison.vue';
@@ -39,9 +39,11 @@ useHead({ titleTemplate: (title) => title ?? 'Moonbase' });
   <div>
     <LandingSky />
     <LandingHero />
-    <LandingLaunch :alt="t('landing.launch.alt')">
-      <h2 class="text-on-surface max-w-[42rem] text-balance text-landing-heading">{{ t('landing.launch.title') }}</h2>
-    </LandingLaunch>
+    <LandingAnomaly
+      :alt="t('landing.anomaly.alt')"
+      :title="t('landing.anomaly.title')"
+      :reply="t('landing.anomaly.reply')"
+    />
     <LandingReasons />
     <LandingSystem />
     <LandingStudio />

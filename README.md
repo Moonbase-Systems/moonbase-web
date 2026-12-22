@@ -64,8 +64,8 @@ same command:
 ```sh
 pnpm media:landing                       # everything
 pnpm media:landing engine models         # only these: films, or studio, virtualStudio, models, pictures
-pnpm media:landing launch=<folder>       # one film from this folder of PNG frames, a video or a picture
-pnpm media:landing launch=auto           # back to the best source of films.mjs
+pnpm media:landing engine=<folder>       # one film from this folder of PNG frames, a video or a picture
+pnpm media:landing engine=auto           # back to the best source of films.mjs
 ```
 
 A source may have any size. It may also hold only every second, third or fourth frame: a film is played by the moment and

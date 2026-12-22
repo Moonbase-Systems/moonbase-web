@@ -9,7 +9,7 @@ import { createFilmPlayer, type FilmPlayer } from '../../media/film-player';
 import { loopFrame, pickSize, shareToFrame } from '../../utils/film.utils';
 import type { LandingFilmEmits, LandingFilmProps } from '.';
 
-const props = withDefaults(defineProps<LandingFilmProps>(), { wait: 0 });
+const props = withDefaults(defineProps<LandingFilmProps>(), { wait: 0, loopSeconds: LOOP_SECONDS });
 const emit = defineEmits<LandingFilmEmits>();
 
 /* A film never changes for one instance: only the texts of the caller do. */
@@ -33,13 +33,13 @@ const distance = () => {
 };
 
 /* The part that repeats runs on its own clock while the scroll stands in it. */
-const loopStart = film.loop ? film.loop[0] : Infinity;
+const [loopStart, loopEnd] = film.loop ?? [Infinity, -Infinity];
 let startedAt: number | null = null;
 const { pause, resume } = useRafFn(
   ({ timestamp }) => {
     if (!film.loop) return;
     startedAt ??= timestamp;
-    player?.seek(loopFrame((timestamp - startedAt) / 1000 / LOOP_SECONDS, film.loop), true);
+    player?.seek(loopFrame((timestamp - startedAt) / 1000 / props.loopSeconds, film.loop), true);
   },
   { immediate: false },
 );
@@ -54,8 +54,10 @@ watch(isLooping, (looping) => emit('loop', looping));
 const seek = (value: number) => {
   share = value;
   const frame = shareToFrame(share, film.frames, film.span);
-  isLooping.value = canMove.value && frame >= loopStart;
-  if (!isLooping.value) player?.seek(frame);
+  const wasLooping = isLooping.value;
+  isLooping.value = canMove.value && frame >= loopStart && frame <= loopEnd;
+  // Into the repeating part at once, before its own clock starts: a cut must not come one picture late
+  if (!isLooping.value || !wasLooping) player?.seek(frame, isLooping.value);
 };
 
 const start = () => {

@@ -37,11 +37,21 @@ export const loadingOrder = (frames: number, strides: readonly number[]): number
   });
 };
 
-/** The frame closest to `target` that passes the test, or -1. */
-export const nearestFrame = (target: number, frames: number, isReady: (index: number) => boolean): number => {
-  for (let offset = 0; offset < frames; offset += 1) {
-    if (target - offset >= 0 && isReady(target - offset)) return target - offset;
-    if (target + offset < frames && isReady(target + offset)) return target + offset;
+/** The first and the last frame of the shot that `frame` belongs to. */
+export const shotOf = (frame: number, frames: number, cuts: readonly number[] = []): [number, number] => [
+  Math.max(0, ...cuts.filter((cut) => cut <= frame)),
+  Math.min(frames, ...cuts.filter((cut) => cut > frame)) - 1,
+];
+
+/** The frame closest to `target` between `first` and `last` that passes the test, or -1. */
+export const nearestFrame = (
+  target: number,
+  [first, last]: readonly [number, number],
+  isReady: (index: number) => boolean,
+): number => {
+  for (let offset = 0; offset <= last - first; offset += 1) {
+    if (target - offset >= first && isReady(target - offset)) return target - offset;
+    if (target + offset <= last && isReady(target + offset)) return target + offset;
   }
   return -1;
 };

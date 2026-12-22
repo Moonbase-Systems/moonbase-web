@@ -9,6 +9,7 @@ import {
   nearestFrame,
   pickSize,
   shareToFrame,
+  shotOf,
 } from './film.utils';
 
 describe('shareToFrame', () => {
@@ -61,12 +62,31 @@ describe('loadingOrder', () => {
 describe('nearestFrame', () => {
   it('finds the closest ready frame on either side', () => {
     const ready = new Set([0, 8, 16]);
-    const find = (target: number) => nearestFrame(target, 20, (index) => ready.has(index));
+    const find = (target: number) => nearestFrame(target, [0, 19], (index) => ready.has(index));
     expect([1, 6, 13, 19].map(find)).toEqual([0, 8, 16, 16]);
   });
 
   it('says when there is none', () => {
-    expect(nearestFrame(3, 10, () => false)).toBe(-1);
+    expect(nearestFrame(3, [0, 9], () => false)).toBe(-1);
+  });
+});
+
+describe('shotOf', () => {
+  it('ends a shot before the next cut', () => {
+    expect([0, 83, 84, 179, 180, 215].map((frame) => shotOf(frame, 216, [84, 180]))).toEqual([
+      [0, 83],
+      [0, 83],
+      [84, 179],
+      [84, 179],
+      [180, 215],
+      [180, 215],
+    ]);
+    expect(shotOf(30, 72)).toEqual([0, 71]);
+  });
+
+  it('keeps the closest frame in its own shot', () => {
+    const ready = new Set([72, 84, 96]);
+    expect(nearestFrame(83, shotOf(83, 216, [84, 180]), (index) => ready.has(index))).toBe(72);
   });
 });
 

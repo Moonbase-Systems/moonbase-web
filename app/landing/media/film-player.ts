@@ -1,6 +1,6 @@
 import { landingMediaUrl } from '../constants/media';
 import type { LandingFilm, LandingFilmSize } from '../models/landing-media.domain';
-import { clamp, decodeWindow, frameToShare, loadingOrder, nearestFrame } from '../utils/film.utils';
+import { clamp, decodeWindow, frameToShare, loadingOrder, nearestFrame, shotOf } from '../utils/film.utils';
 import { drawGrain } from './film-grain';
 import type { FilmDownload } from './film-loader';
 
@@ -49,6 +49,11 @@ export const createFilmPlayer = ({
   let active = false;
   let broken = context === null;
 
+  /* Both sides of every cut stay decoded, so the picture changes at once from any moment of a part that repeats. */
+  const cutFrames = (film.cuts ?? []).flatMap((cut) => [cut, cut - 1]);
+  const nearest = (isReady: (index: number) => boolean) =>
+    nearestFrame(target, shotOf(target, film.frames, film.cuts), isReady);
+
   const flatColor = (index: number) => film.flat[index];
   const isLoaded = (index: number) => files.has(index);
 
@@ -80,7 +85,7 @@ export const createFilmPlayer = ({
       return;
     }
 
-    const best = nearestFrame(target, film.frames, (index) => bitmaps.has(index));
+    const best = nearest((index) => bitmaps.has(index));
     const bitmap = bitmaps.get(best);
     if (!bitmap) {
       // Nothing decoded yet: the last picture of this film stays, unless there has never been one.
@@ -99,10 +104,10 @@ export const createFilmPlayer = ({
 
   const decode = () => {
     if (!active || broken) return;
-    const center = nearestFrame(target, film.frames, isLoaded);
-    if (center < 0) return;
-
-    const wanted = decodeWindow(center, direction, film.frames, isLoaded, WINDOW, isLooping ? film.loop : null);
+    const center = nearest(isLoaded);
+    const around =
+      center < 0 ? [] : decodeWindow(center, direction, film.frames, isLoaded, WINDOW, isLooping ? film.loop : null);
+    const wanted = [...new Set([...around, ...cutFrames])];
     for (const [index, bitmap] of bitmaps) {
       if (wanted.includes(index)) continue;
       bitmap.close();
