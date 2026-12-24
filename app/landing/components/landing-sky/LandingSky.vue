@@ -6,15 +6,10 @@ import { whenIdle } from '../../utils/idle.utils';
 
 const host = useTemplateRef<HTMLElement>('host');
 
-/* Nothing flies over the first view, so it all waits until the visitor goes on. */
-const FIRST_VIEW = 0.25;
-const { y } = useWindowScroll();
-const whenScrolled = () => until(y).toMatch((value) => value > window.innerHeight * FIRST_VIEW);
-
 const { scene, isReady, isVisible } = useModel(host, {
   query: MOTION_QUERY,
   load: async (options) => {
-    await whenScrolled();
+    // It covers the window from the start, but nothing flies over the first view: the rocket goes first
     await whenIdle();
     const { createSkyScene } = await import('../../three/sky-scene');
     return createSkyScene(options);

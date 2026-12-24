@@ -15,7 +15,7 @@ import { LANDING_MODELS } from '../constants/media';
 import type { GlitchShape } from '../motion/glitch';
 import { createGlitchMask, showInside } from './glitch-mask';
 import { loadLines, loadSolid, makeLines } from './lines';
-import { createStage, disposeScene, type StageOptions } from './stage';
+import { createStage, disposeScene, type StageOptions, warmUp } from './stage';
 
 /** The background of the page: inside of the shapes the body of the engine turns into it. */
 const DARK = 0x050004;
@@ -56,7 +56,6 @@ export const createEngineScene = async (options: StageOptions) => {
 
   const mask = createGlitchMask();
   scene.add(mask.mesh);
-  engine.visible = false;
 
   const stage = createStage({
     ...options,
@@ -66,7 +65,8 @@ export const createEngineScene = async (options: StageOptions) => {
       return false;
     },
   });
-  await stage.renderer.compileAsync(scene, camera);
+  await warmUp(stage.renderer, scene, camera);
+  engine.visible = false;
 
   return {
     setActive: stage.setActive,

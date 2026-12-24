@@ -2,9 +2,18 @@
  * The renderer that all 3D pictures of the front page use. A frame is drawn only when somebody asks for it and the
  * picture is on the screen, so a still scene costs nothing.
  */
-import { type Camera, Material, type Object3D, type Scene, Texture, WebGLRenderer } from 'three';
+import { type Camera, Material, type Object3D, type Scene, Texture, Vector2, WebGLRenderer } from 'three';
+
+import { whenStill } from '../utils/idle.utils';
+import { createPace } from '../utils/pace.utils';
 
 const MAX_PIXEL_RATIO = 1.75;
+
+/** Half of the pixels, once, for a computer that does not keep up. */
+const COARSER = 0.7;
+
+/** What one picture has learned about the computer holds for the ones that come after it. */
+let isSlow = false;
 
 export type StageOptions = {
   canvas: HTMLCanvasElement;
@@ -34,6 +43,8 @@ export const createStage = ({
   onReady,
 }: StageSetup) => {
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, stencil });
+  // Asking for errors makes the page wait until the graphics driver has finished every shader
+  renderer.debug.checkShaderErrors = import.meta.dev;
   renderer.setClearColor(0x000000, 0);
 
   let frame = 0;
@@ -41,6 +52,20 @@ export const createStage = ({
   let isDirty = true;
   let isReady = false;
   let isDisposed = false;
+  const size = new Vector2();
+
+  /* A computer that does not keep up gets a coarser picture instead of a jerky one. */
+  let isCoarse = isSlow;
+  const pace = createPace();
+  const watchPace = (milliseconds: number) => {
+    if (isCoarse || !pace.step(milliseconds)) return;
+    isCoarse = true;
+    isSlow = true;
+    // A new size makes the page wait for the graphics card, and nobody should feel that in the scroll
+    void whenStill().then(() => {
+      if (!isDisposed) resize();
+    });
+  };
 
   const tick = (milliseconds: number) => {
     frame = 0;
@@ -50,7 +75,10 @@ export const createStage = ({
       isReady = true;
       onReady();
     }
-    if (isDirty) request();
+    if (isDirty) {
+      watchPace(milliseconds);
+      request();
+    } else pace.rest();
   };
   const request = () => {
     if (isActive && !frame && !isDisposed) frame = requestAnimationFrame(tick);
@@ -59,8 +87,12 @@ export const createStage = ({
   const resize = () => {
     const { clientWidth: width, clientHeight: height } = canvas;
     if (width === 0 || height === 0) return;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, maxPixelRatio));
-    renderer.setSize(width, height, false);
+    // Each of the two makes the picture anew, and the graphics card has to finish everything before that
+    const ratio = Math.min(window.devicePixelRatio, maxPixelRatio) * (isCoarse ? COARSER : 1);
+    const isSameSize = size.x === width && size.y === height;
+    size.set(width, height);
+    if (renderer.getPixelRatio() !== ratio) renderer.setPixelRatio(ratio);
+    if (!isSameSize) renderer.setSize(width, height, false);
     onResize?.(width, height);
     // A new size empties the canvas, so waiting for the next frame would show a gap
     if (isReady && isActive) draw(renderer, performance.now() / 1000);
@@ -86,6 +118,7 @@ export const createStage = ({
     },
     setActive: (value: boolean) => {
       isActive = value;
+      if (!isActive) pace.rest();
       if (isActive && isDirty) request();
     },
     dispose: () => {
@@ -108,6 +141,12 @@ export const warmUp = async (renderer: WebGLRenderer, scene: Scene, camera: Came
     await pause();
     renderer.initTexture(texture);
   }
+  await pause();
+  // One frame, of which a single pixel is drawn: it sends the shapes, so the first real one does not have to
+  renderer.setScissor(0, 0, 1, 1);
+  renderer.setScissorTest(true);
+  renderer.render(scene, camera);
+  renderer.setScissorTest(false);
 };
 
 /** Lets the browser draw and answer the visitor. */

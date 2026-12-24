@@ -2,6 +2,8 @@ import { useMediaQuery } from '@vueuse/core';
 
 import { MODEL_QUERY } from '../constants/motion';
 import type { StageOptions } from '../three/stage';
+import { hasGraphicsCard } from '../utils/graphics.utils';
+import { inTurn, useEarly } from './useEarly';
 import { usePresence } from './usePresence';
 
 type ModelScene = { setActive: (value: boolean) => void; dispose: () => void };
@@ -15,8 +17,8 @@ type UseModelOptions<Scene> = {
 };
 
 /**
- * Puts a canvas with a 3D scene into `host` when the visitor comes near. The picture that was there before stays until
- * `isReady`, and it comes back when WebGL is missing or is taken away.
+ * Puts a canvas with a 3D scene into `host` once the page is quiet, or at once when the visitor comes near. The picture that was there before stays until
+ * `isReady`, and it comes back when WebGL is taken away. Without a graphics card the picture is all there is.
  */
 export const useModel = <Scene extends ModelScene>(
   host: Readonly<Ref<HTMLElement | null>>,
@@ -25,6 +27,7 @@ export const useModel = <Scene extends ModelScene>(
   const scene = shallowRef<Scene | null>(null);
   const isReady = ref(false);
   const { isNear, isVisible } = usePresence(host, { margin });
+  const isEarly = useEarly();
   const isWanted = useMediaQuery(query, { ssrWidth: 0 });
 
   let canvas: HTMLCanvasElement | null = null;
@@ -46,7 +49,7 @@ export const useModel = <Scene extends ModelScene>(
   };
 
   const start = async () => {
-    if (!host.value || canvas || hasFailed) return;
+    if (!host.value || canvas || hasFailed || !hasGraphicsCard()) return;
     const own = ++attempt;
     // Always a new one: a canvas gives its context only once
     canvas = document.createElement('canvas');
@@ -71,10 +74,11 @@ export const useModel = <Scene extends ModelScene>(
 
   onMounted(() => {
     watch(
-      [isNear, isWanted],
-      ([near, wanted]) => {
-        if (near && wanted) void start();
-        else if (!wanted) stop();
+      [isNear, isWanted, isEarly],
+      ([near, wanted, early]) => {
+        if (!wanted) stop();
+        else if (near) void start();
+        else if (early) inTurn(async () => isWanted.value && start());
       },
       { immediate: true },
     );

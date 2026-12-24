@@ -2,6 +2,9 @@ export type LandingFilmId = 'anomaly' | 'engine' | 'astronaut' | 'astronautHolog
 
 export type LandingFilmSize = { folder: string; width: number; height: number; bytes: number };
 
+/** One film in one file, see scripts/media/landing.mjs. */
+export type LandingFilmVideo = { file: string; codec: string; width: number; height: number; bytes: number };
+
 export type LandingFilm = {
   frames: number;
   /**
@@ -18,6 +21,8 @@ export type LandingFilm = {
   flat: Readonly<Record<string, string>>;
   /** For a film cut to a part of the picture: left, top, width and height as shares of the whole. */
   box?: readonly [number, number, number, number];
+  videos: readonly LandingFilmVideo[];
+  /** Separate pictures, for browsers that cannot take a video apart. */
   sizes: readonly LandingFilmSize[];
 };
 
