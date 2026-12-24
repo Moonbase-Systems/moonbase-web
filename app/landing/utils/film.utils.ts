@@ -1,5 +1,3 @@
-import type { LandingFilmSize } from '../models/landing-media.domain';
-
 export const clamp = (value: number, min = 0, max = 1): number =>
   Number.isNaN(value) ? min : Math.min(Math.max(value, min), max);
 
@@ -84,9 +82,9 @@ export const decodeWindow = (
 };
 
 /** The smallest size that covers `width` device pixels, or the largest one there is. */
-export const pickSize = (sizes: readonly LandingFilmSize[], width: number): LandingFilmSize => {
+export const pickSize = <Size extends { width: number }>(sizes: readonly Size[], width: number): Size => {
   const ordered = [...sizes].sort((a, b) => a.width - b.width);
-  return (ordered.find((size) => size.width >= width) ?? ordered.at(-1)) as LandingFilmSize;
+  return (ordered.find((size) => size.width >= width) ?? ordered.at(-1)) as Size;
 };
 
 /** The frame of a repeating part after `turns` of it: 1.5 is the middle of the second turn. */

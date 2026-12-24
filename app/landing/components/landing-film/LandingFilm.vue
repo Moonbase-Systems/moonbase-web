@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { useMediaQuery } from '@vueuse/core';
 
+import { savesData, useEarly } from '../../composables/useEarly';
 import { usePresence } from '../../composables/usePresence';
 import { LANDING_FILMS, landingMediaUrl } from '../../constants/media';
 import { LOOP_SECONDS, MOTION_QUERY } from '../../constants/motion';
-import { filmLoader } from '../../media/film-loader';
-import { createFilmPlayer, type FilmPlayer } from '../../media/film-player';
-import { loopFrame, pickSize, shareToFrame } from '../../utils/film.utils';
+import { type Film, openFilm } from '../../media/film';
+import { loopFrame, shareToFrame } from '../../utils/film.utils';
 import type { LandingFilmEmits, LandingFilmProps } from '.';
 
 const props = withDefaults(defineProps<LandingFilmProps>(), { wait: 0, loopSeconds: LOOP_SECONDS });
@@ -22,7 +22,7 @@ const hasPicture = ref(false);
 const { isNear, isVisible } = usePresence(root);
 const canMove = useMediaQuery(MOTION_QUERY, { ssrWidth: 0 });
 
-let player: FilmPlayer | null = null;
+let player: Film | null = null;
 let share = 0;
 
 /* Heights of the window from the film to the window. */
@@ -68,13 +68,12 @@ const seek = (value: number) => {
 
 const start = () => {
   if (player || !canvas.value || !root.value) return;
-  const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } };
-  player = createFilmPlayer({
+  player = openFilm({
     canvas: canvas.value,
     film,
-    size: pickSize(film.sizes, root.value.clientWidth * window.devicePixelRatio),
+    width: root.value.clientWidth * window.devicePixelRatio,
     distance,
-    sparse: connection?.saveData ?? false,
+    sparse: savesData(),
     onPicture: (shown) => {
       hasPicture.value = shown;
     },
@@ -82,26 +81,19 @@ const start = () => {
   });
   seek(share);
   player.setActive(isVisible.value);
-  filmLoader.add(player.download);
 };
 
 const stop = () => {
-  if (player) filmLoader.remove(player.download);
   player?.dispose();
   player = null;
   isLooping.value = false;
   hasPicture.value = false;
 };
 
-/* Nothing is downloaded for a visitor who has not scrolled yet. */
-const { y } = useWindowScroll();
-const hasScrolled = ref(false);
-watch(y, (value) => {
-  if (value > 0) hasScrolled.value = true;
-});
-
-watch([isNear, canMove, hasScrolled], () => {
-  if (isNear.value && canMove.value && hasScrolled.value) start();
+/* The whole film comes as soon as the page itself is there: a visitor who scrolls fast must not overtake it. */
+const isEarly = useEarly();
+watch([isNear, canMove, isEarly], () => {
+  if ((isNear.value || isEarly.value) && canMove.value) start();
   else if (!canMove.value) stop();
 });
 watch(isVisible, (visible) => player?.setActive(visible));

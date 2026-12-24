@@ -31,7 +31,12 @@ const ASSETS = resolve(process.env.MOONBASE_LANDING_ASSETS ?? join(ROOT, '../lan
 const OUT = join(ROOT, 'media/landing');
 const MANIFEST = join(ROOT, 'media/landing.json');
 const WIDTHS = [1280, 1920];
+/** Separate pictures are only for browsers that cannot decode the video by themselves, so one size is enough. */
+const FRAME_WIDTHS = [1280];
 const QUALITY = 55;
+/** Every video starts anew this often: the scroll may ask for any frame, and it has to be decoded from there. */
+const KEY_EVERY = 8;
+const VIDEO_QUALITY = 21;
 
 const run = promisify(execFile);
 const ffmpeg = (...args) => run('ffmpeg', ['-v', 'error', '-y', ...args]);
@@ -141,6 +146,67 @@ const writeHashed = async (name, extension, data) => {
   return file;
 };
 
+const NAL = { sps: 7, delimiter: 9, key: 5 };
+
+/** Where the units of an H.264 stream start, and what they are. */
+const unitsOf = (stream) => {
+  const units = [];
+  for (let at = stream.indexOf('\0\0\x01', 0, 'latin1'); at >= 0; at = stream.indexOf('\0\0\x01', at + 3, 'latin1')) {
+    // A start code may have one more zero in front
+    units.push({ start: stream[at - 1] === 0 ? at - 1 : at, body: at + 3, type: stream[at + 3] & 31 });
+  }
+  return units;
+};
+
+/**
+ * One film as a file that the page can cut into frames while it is still loading: the number of frames, the size of each
+ * one with the highest bit set for a key frame (all in 32 bits, little endian), then the frames as H.264 (Annex B).
+ */
+const packVideo = (stream) => {
+  const units = unitsOf(stream);
+  const starts = units.filter(({ type }) => type === NAL.delimiter).map(({ start }) => start);
+  const head = Buffer.alloc(4 + starts.length * 4);
+  head.writeUInt32LE(starts.length, 0);
+  starts.forEach((start, index) => {
+    const end = starts[index + 1] ?? stream.length;
+    const isKey = units.some((unit) => unit.type === NAL.key && unit.start >= start && unit.start < end);
+    head.writeUInt32LE(((end - start) | (isKey ? 0x80000000 : 0)) >>> 0, 4 + index * 4);
+  });
+  const { body } = units.find(({ type }) => type === NAL.sps);
+  return {
+    data: Buffer.concat([head, stream]),
+    frames: starts.length,
+    codec: `avc1.${stream.subarray(body + 1, body + 4).toString('hex')}`,
+  };
+};
+
+/** `keys` are frames that something jumps to: they start anew too. */
+const encodeVideo = async (name, width, pictures, keys) => {
+  const temporary = await mkdtemp(join(tmpdir(), 'moonbase-video-'));
+  try {
+    await inParallel(pictures, async (picture, index) => {
+      await writeFile(join(temporary, frameName(index, 'png')), await picture(width));
+    });
+    const output = join(temporary, 'film.h264');
+    const isKey = [`not(mod(n,${KEY_EVERY}))`, ...keys.map((key) => `eq(n,${key})`)].join('+');
+    await ffmpeg(
+      ...['-framerate', '24', '-i', join(temporary, '%04d.png')],
+      ...['-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p'],
+      ...['-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-color_range', 'tv'],
+      // Without frames that wait for later ones, every frame comes out as soon as it goes in
+      ...['-c:v', 'libx264', '-preset', 'veryslow', '-crf', String(VIDEO_QUALITY), '-bf', '0', '-refs', '2'],
+      ...['-g', '999', '-force_key_frames', `expr:${isKey}`, '-forced-idr', '1'],
+      ...['-x264-params', 'aud=1:repeat-headers=1:scenecut=0:aq-mode=3', '-f', 'h264', output],
+    );
+    const { data, frames, codec } = packVideo(await readFile(output));
+    if (frames !== pictures.length) throw new Error(`${name}: ${frames} frames of ${pictures.length} in the video.`);
+    const { height } = await sharp(join(temporary, frameName(0, 'png'))).metadata();
+    return { file: await writeHashed(`${name}-${width}`, 'bin', data), codec, width, height, bytes: data.length };
+  } finally {
+    await rm(temporary, { recursive: true, force: true });
+  }
+};
+
 const buildFilm = async (name, given) => {
   const temporary = await mkdtemp(join(tmpdir(), 'moonbase-film-'));
   try {
@@ -179,8 +245,35 @@ const buildFilm = async (name, given) => {
     if (film.seams?.[0]) flat[0] = film.seams[0];
     if (film.seams?.[1]) flat[last] = film.seams[1];
 
-    const sizes = [];
+    // The part that repeats may have fewer frames than the render, but never one from outside of it
+    const inLoop = film.loop
+      ? frames.flatMap(({ number }, index) => (number >= film.loop[0] && number <= film.loop[1] ? [index] : []))
+      : [];
+    const cuts = film.cuts?.map((cut) => frames.findIndex(({ number }) => number >= cut));
+
+    // This video has no transparency, so a film with a silhouette brings the picture that lies under it
+    const under = film.over && (await pickSource(film.over, undefined, temporary)).frames;
+    const videoFrames = frames.map(({ number }, index) => async (width) => {
+      const picture = await pictureOf(index);
+      if (!under) return picture.resize({ width }).png({ compressionLevel: 1 }).toBuffer();
+      const { file } = under.find((frame) => frame.number === number);
+      const whole = await sharp(file).toColourspace('srgb').removeAlpha().extract(box).png().toBuffer();
+      const both = await sharp(whole)
+        .composite([{ input: await picture.png().toBuffer() }])
+        .png()
+        .toBuffer();
+      const height = Math.round((box.height * width) / box.width / 2) * 2;
+      return sharp(both).removeAlpha().resize({ width, height, fit: 'fill' }).png({ compressionLevel: 1 }).toBuffer();
+    });
+    const videos = [];
     for (const width of widths) {
+      // The codec takes only even sizes
+      const cut = box ? Math.round((box.width * width) / sourceWidth / 2) * 2 : width;
+      videos.push(await encodeVideo(name, cut, videoFrames, [...(cuts ?? []), ...inLoop.slice(0, 1)]));
+    }
+
+    const sizes = [];
+    for (const width of widths.filter((width) => FRAME_WIDTHS.includes(width) || widths.length === 1)) {
       const cut = box ? Math.round((box.width * width) / sourceWidth) : width;
       const encoded = await inParallel(frames, async (_, index) =>
         flat[index]
@@ -213,18 +306,16 @@ const buildFilm = async (name, given) => {
       );
     }
 
-    // The part that repeats may have fewer frames than the render, but never one from outside of it
-    const inLoop = film.loop
-      ? frames.flatMap(({ number }, index) => (number >= film.loop[0] && number <= film.loop[1] ? [index] : []))
-      : [];
-    const weights = sizes.map(({ width, bytes }) => `${width}px ${(bytes / 1e6).toFixed(2)} MB`).join(', ');
+    const weights = [...videos, ...sizes]
+      .map(({ width, bytes }) => `${width}px ${(bytes / 1e6).toFixed(2)} MB`)
+      .join(', ');
     console.log(`${name}: ${frames.length} frames, ${weights}, from ${picked.source}`);
     return {
       ...(picked.chosen && { chosen: picked.chosen }),
       frames: frames.length,
       span: [share(frames[0].number), share(frames[last].number)],
       loop: inLoop.length > 1 ? [inLoop[0], inLoop.at(-1)] : null,
-      ...(film.cuts && { cuts: film.cuts.map((cut) => frames.findIndex(({ number }) => number >= cut)) }),
+      ...(cuts && { cuts }),
       still: still ?? null,
       flat,
       ...(box && {
@@ -232,6 +323,7 @@ const buildFilm = async (name, given) => {
           (value) => Number(value.toFixed(6)),
         ),
       }),
+      videos,
       sizes,
     };
   } finally {

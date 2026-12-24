@@ -54,7 +54,7 @@ with a new manifest. The container reads the folder named by `MEDIA_DIR`.
 
 ### Front page
 
-`pnpm media:landing` makes the frames of the front page films, the 3D models with their still pictures, and
+`pnpm media:landing` makes the front page films, the 3D models with their still pictures, and
 the layers of the Studio interface (the editor and the virtual studio) from `$MOONBASE_LANDING_ASSETS` (default `../landing-assets`). It needs `ffmpeg`. It writes `media/landing/` and
 `media/landing.json`. Both are committed and travel in the image of the site, so they need no sync. The server reads them
 from `LANDING_MEDIA_DIR` (default `media`). Commit only finished films: every version stays in the history of git.
@@ -73,7 +73,13 @@ A source may have any size. It may also hold only every second, third or fourth 
 not by the number of a frame. A chosen source stays in `media/landing.json` for the next runs. The page moves only on a
 computer (`MOTION_QUERY` in `app/landing/constants/motion.ts`). Elsewhere it shows one still per film.
 
-three.js is used only in `app/landing/three/` and loads when the visitor comes near a model. The model of the Commander
+Every film is one file (`*.bin`): a list of frame sizes and then H.264 with a key frame every 8 frames, so the scroll can ask for
+any frame. `app/landing/media/video-player.ts` decodes it with WebCodecs. A browser without them gets the same frames as separate
+AVIF pictures, 1280 pixels wide. Films and 3D models are prepared as soon as the page is quiet, not when the visitor comes near.
+A computer that does not keep up goes on with the smaller film and a coarser 3D picture by itself.
+Without a graphics card the 3D models stay still pictures.
+
+three.js is used only in `app/landing/three/`. The model of the Commander
 is the one of the Commander page, from `pnpm media:build`.
 
 ## Step panels

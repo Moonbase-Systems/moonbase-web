@@ -5,46 +5,92 @@
       "flat": { "0": "#050004", "215": "#050004" },
       "frames": 216,
       "loop": [84, 179],
-      "sizes": [
-        { "bytes": 2789999, "folder": "anomaly-1280.322bc0f5a1", "height": 720, "width": 1280 },
-        { "bytes": 4508706, "folder": "anomaly-1920.0929bb5037", "height": 1080, "width": 1920 }
-      ],
+      "sizes": [{ "bytes": 2789999, "folder": "anomaly-1280.322bc0f5a1", "height": 720, "width": 1280 }],
       "span": [0, 1],
-      "still": "anomaly-still.809f669e70.webp"
+      "still": "anomaly-still.809f669e70.webp",
+      "videos": [
+        {
+          "bytes": 2325738,
+          "codec": "avc1.64001f",
+          "file": "anomaly-1280.1fe8b493d6.bin",
+          "height": 720,
+          "width": 1280
+        },
+        {
+          "bytes": 4531026,
+          "codec": "avc1.640028",
+          "file": "anomaly-1920.24a4dfbf6c.bin",
+          "height": 1080,
+          "width": 1920
+        }
+      ]
     },
     "astronaut": {
       "flat": {},
       "frames": 168,
       "loop": [72, 167],
-      "sizes": [
-        { "bytes": 5043499, "folder": "astronaut-1280.f3abf39137", "height": 720, "width": 1280 },
-        { "bytes": 9538432, "folder": "astronaut-1920.f6e6649593", "height": 1080, "width": 1920 }
-      ],
+      "sizes": [{ "bytes": 5043499, "folder": "astronaut-1280.f3abf39137", "height": 720, "width": 1280 }],
       "span": [0, 1],
-      "still": "astronaut-still.105bff0eab.webp"
+      "still": "astronaut-still.105bff0eab.webp",
+      "videos": [
+        {
+          "bytes": 2602405,
+          "codec": "avc1.64001f",
+          "file": "astronaut-1280.48a20b7bf2.bin",
+          "height": 720,
+          "width": 1280
+        },
+        {
+          "bytes": 5766246,
+          "codec": "avc1.640028",
+          "file": "astronaut-1920.51ec73d2ff.bin",
+          "height": 1080,
+          "width": 1920
+        }
+      ]
     },
     "astronautHologram": {
       "box": [0.616667, 0.237037, 0.370833, 0.474074],
       "flat": {},
       "frames": 168,
       "loop": [72, 167],
-      "sizes": [
-        { "bytes": 1316105, "folder": "astronautHologram-1280.eb8271bea0", "height": 342, "width": 475 },
-        { "bytes": 2037132, "folder": "astronautHologram-1920.21e9ee0c80", "height": 512, "width": 712 }
-      ],
+      "sizes": [{ "bytes": 1316105, "folder": "astronautHologram-1280.eb8271bea0", "height": 342, "width": 475 }],
       "span": [0, 1],
-      "still": null
+      "still": null,
+      "videos": [
+        {
+          "bytes": 1129760,
+          "codec": "avc1.640015",
+          "file": "astronautHologram-474.7380242017.bin",
+          "height": 340,
+          "width": 474
+        },
+        {
+          "bytes": 2645834,
+          "codec": "avc1.64001e",
+          "file": "astronautHologram-712.ca42b32d32.bin",
+          "height": 512,
+          "width": 712
+        }
+      ]
     },
     "engine": {
       "flat": {},
       "frames": 72,
       "loop": [24, 71],
-      "sizes": [
-        { "bytes": 926781, "folder": "engine-1280.314166eb7c", "height": 720, "width": 1280 },
-        { "bytes": 1574036, "folder": "engine-1920.e1a19e6067", "height": 1080, "width": 1920 }
-      ],
+      "sizes": [{ "bytes": 926781, "folder": "engine-1280.314166eb7c", "height": 720, "width": 1280 }],
       "span": [0, 1],
-      "still": "engine-still.84bc2af62c.webp"
+      "still": "engine-still.84bc2af62c.webp",
+      "videos": [
+        { "bytes": 847785, "codec": "avc1.64001f", "file": "engine-1280.c00d2af154.bin", "height": 720, "width": 1280 },
+        {
+          "bytes": 1850737,
+          "codec": "avc1.640028",
+          "file": "engine-1920.1467a537fd.bin",
+          "height": 1080,
+          "width": 1920
+        }
+      ]
     }
   },
   "models": {

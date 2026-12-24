@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import { useMediaQuery } from '@vueuse/core';
 
+import { useEarly } from '../../composables/useEarly';
 import { useGlitches } from '../../composables/useGlitches';
 import { usePresence } from '../../composables/usePresence';
 import { useScrollScene } from '../../composables/useScrollScene';
 import { LANDING_FILMS } from '../../constants/media';
 import { MOTION_QUERY } from '../../constants/motion';
-import { filmLoader } from '../../media/film-loader';
-import { createFilmPlayer, type FilmPlayer } from '../../media/film-player';
+import { type Film, openFilm } from '../../media/film';
 import { glitchClipPath } from '../../motion/glitch';
 import { advanceLeap, leapShare, leapTarget } from '../../motion/leap';
-import { pickSize, shareToFrame } from '../../utils/film.utils';
+import { shareToFrame } from '../../utils/film.utils';
 import LandingBrackets from '../landing-brackets/LandingBrackets.vue';
 import LandingContainer from '../landing-container/LandingContainer.vue';
 import LandingFilm from '../landing-film/LandingFilm.vue';
@@ -74,16 +74,16 @@ const clip = ref<string>();
 const isFilmShown = ref(false);
 const hasHologram = ref(false);
 let moment = 0;
-let player: FilmPlayer | null = null;
+let player: Film | null = null;
 
 const start = () => {
   if (player || !canvas.value || !picture.value) return;
-  player = createFilmPlayer({
+  player = openFilm({
     canvas: canvas.value,
     film: hologram,
-    size: pickSize(hologram.sizes, picture.value.clientWidth * width * window.devicePixelRatio),
-    // After the frames of the picture itself
-    distance: () => 1,
+    width: picture.value.clientWidth * width * window.devicePixelRatio,
+    // After the picture itself and everything above it
+    distance: () => Number.MAX_VALUE,
     sparse: false,
     transparent: true,
     onPicture: (shown) => {
@@ -92,10 +92,8 @@ const start = () => {
   });
   player.setActive(isVisible.value);
   onFrame(moment);
-  filmLoader.add(player.download);
 };
 const stop = () => {
-  if (player) filmLoader.remove(player.download);
   player?.dispose();
   player = null;
   hasHologram.value = false;
@@ -108,9 +106,9 @@ const onFrame = (share: number) => {
   const [loopStart] = hologram.loop ?? [Infinity];
   player?.seek(frame, frame >= loopStart);
 };
-/* The still picture is another moment, so the hologram waits for the first frame of the film. */
-watch([isNear, isFilmShown, canMove], () => {
-  if (isNear.value && isFilmShown.value && canMove.value) start();
+const isEarly = useEarly();
+watch([isNear, isEarly, canMove], () => {
+  if ((isNear.value || isEarly.value) && canMove.value) start();
   else if (!canMove.value) stop();
 });
 watch(isVisible, (visible) => {
@@ -121,7 +119,8 @@ watch(isVisible, (visible) => {
 onBeforeUnmount(stop);
 
 useGlitches(
-  () => hasHologram.value && isVisible.value,
+  // The still picture is another moment, so the hologram waits for the first frame of the film
+  () => isFilmShown.value && hasHologram.value && isVisible.value,
   // Small ones, but he fails all the way: on the way up and on through the hovering
   { area: [0.04, 0.04, 0.96, 0.96], aspect: size.width / size.height, cell: 0.07, clusters: 2, quiet: [600, 1400] },
   (shapes) => {

@@ -19,7 +19,8 @@
  * `quality` of the frames is 55 unless the film says otherwise: dark pictures look the same with less.
  *
  * `alpha` is a folder of silhouettes, white on black: they become the transparency of the film, and the film is cut to
- * the part of the picture where they ever are.
+ * the part of the picture where they ever are. `over` names the film that lies under it, for the video, which has no
+ * transparency.
  */
 export const FILMS = {
   anomaly: {
@@ -63,6 +64,7 @@ export const FILMS = {
     sources: [{ path: 'hologramy/astronauta-skok/klatki-hologram', last: 168 }],
     loop: [73, 168],
     alpha: 'hologramy/astronauta-skok/klatki-sylwetka',
+    over: 'astronaut',
   },
 };
 

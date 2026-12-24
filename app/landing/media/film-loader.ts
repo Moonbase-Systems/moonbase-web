@@ -7,6 +7,8 @@ export type FilmDownload = {
   distance: () => number;
   /** Never rejects: a film that cannot be fetched empties its own passes. */
   fetch: (index: number) => Promise<void>;
+  /** How much of the connection one fetch takes, when it is more than a small file. */
+  cost?: number;
 };
 
 const CONCURRENT = 8;
@@ -39,9 +41,10 @@ export const createFilmLoader = (lookahead: () => number) => {
     while (!disposed && running < CONCURRENT) {
       const job = next();
       if (!job) return;
-      running += 1;
+      const { cost = 1 } = job.download;
+      running += cost;
       void job.download.fetch(job.index).finally(() => {
-        running -= 1;
+        running -= cost;
         pump();
       });
     }
