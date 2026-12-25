@@ -98,3 +98,9 @@ until the visitor does something in the panel, and returns after 25 s without in
 CI publishes `ghcr.io/moonbase-systems/moonbase-web` for amd64 and arm64 on every push to `main`. The deploy job runs
 only when the repository variable `DEPLOY_ENABLED` is `true`, which it is now: **a merge to `main` deploys the
 site**. It reads the secrets `DEPLOY_HOST`, `DEPLOY_PORT` (optional), `DEPLOY_SSH_KEY` and `DEPLOY_KNOWN_HOSTS`.
+
+## No licence, on purpose
+
+This repository has no licence, and that is a decision of its authors, not an omission. All rights are reserved: you can read the code here, but you may not use, copy, change or distribute it without the authors' written consent. The [GitHub Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) still let you view and fork it on GitHub. Code and packages of others keep their own licences.
+
+Do not add a `LICENSE` file or change `"license": "UNLICENSED"`. The `No licence` check rejects both.
