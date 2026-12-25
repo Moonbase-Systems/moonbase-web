@@ -3,8 +3,11 @@
 Public website of the Moonbase system: [moonbasestudio.pl](https://moonbasestudio.pl). A Nuxt 4 app that extends the
 [moonbase-core](https://github.com/Moonbase-Systems/moonbase-core) layer.
 
-The site presents the Moonbase Commander, a modular hardware controller. The device is a prototype in development, and
-all images on the site are renders.
+The front page presents the whole system: Studio, Bridge and the Moonbase Commander. The other pages are about the
+Commander, a modular hardware controller. The device is a prototype in development, and all its images are renders.
+
+**[docs/front-page.md](docs/front-page.md)** explains the front page: its sections, where things live, how to replace a film
+or a model, and why it looks the way it does.
 
 ## Development
 
@@ -32,7 +35,8 @@ needs no token.
 
 ## Content
 
-- `app/data/commander.ts` is the only place a Commander number lives. Pages and panels read it.
+- `app/data/commander.ts` is the only place a Commander number lives. Pages and panels read it. The front page is the
+  exception: its few numbers are in the texts of `landing.json`.
 - Texts are in `i18n/locales/{pl,en}`, one file per feature. Polish is served at `/`, English at `/en`.
 
 ## Media
@@ -75,12 +79,12 @@ computer (`MOTION_QUERY` in `app/landing/constants/motion.ts`). Elsewhere it sho
 
 Every film is one file (`*.bin`): a list of frame sizes and then H.264 with a key frame every 8 frames, so the scroll can ask for
 any frame. `app/landing/media/video-player.ts` decodes it with WebCodecs. A browser without them gets the same frames as separate
-AVIF pictures, 1280 pixels wide. Films and 3D models are prepared as soon as the page is quiet, not when the visitor comes near.
-A computer that does not keep up goes on with the smaller film and a coarser 3D picture by itself.
+AVIF pictures, 1280 pixels wide. Films and 3D models are prepared as soon as the page is quiet; with data saving or a slow
+connection, when the visitor comes near. A computer that does not keep up goes on with the smaller film and a coarser 3D picture by itself.
 Without a graphics card the 3D models stay still pictures.
 
-three.js is used only in `app/landing/three/`. The model of the Commander
-is the one of the Commander page, from `pnpm media:build`.
+On the front page three.js is used only in `app/landing/three/`. The model of the Commander is the one of the Commander page,
+from `pnpm media:build`.
 
 ## Step panels
 
@@ -92,5 +96,5 @@ until the visitor does something in the panel, and returns after 25 s without in
 ## Deployment
 
 CI publishes `ghcr.io/moonbase-systems/moonbase-web` for amd64 and arm64 on every push to `main`. The deploy job runs
-only when the repository variable `DEPLOY_ENABLED` is `true`. It reads the secrets `DEPLOY_HOST`, `DEPLOY_PORT`
-(optional), `DEPLOY_SSH_KEY` and `DEPLOY_KNOWN_HOSTS`.
+only when the repository variable `DEPLOY_ENABLED` is `true`, which it is now: **a merge to `main` deploys the
+site**. It reads the secrets `DEPLOY_HOST`, `DEPLOY_PORT` (optional), `DEPLOY_SSH_KEY` and `DEPLOY_KNOWN_HOSTS`.
