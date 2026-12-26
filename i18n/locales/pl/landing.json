@@ -332,7 +332,7 @@
           "question": "A macOS i Linux?"
         },
         "warning": {
-          "answer": "Instalator nie ma jeszcze podpisu cyfrowego. Obok pliku w wydaniu jest suma SHA-256, którą możesz sprawdzić.",
+          "answer": "Instalator nie ma podpisu cyfrowego. Obok pliku w wydaniu jest suma SHA-256, którą możesz sprawdzić.",
           "question": "Dlaczego Windows ostrzega przy instalacji?"
         }
       },

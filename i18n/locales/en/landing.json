@@ -332,7 +332,7 @@
           "question": "What about macOS and Linux?"
         },
         "warning": {
-          "answer": "The installer isn’t digitally signed yet. The release has a SHA-256 checksum next to the file, which you can verify.",
+          "answer": "The installer isn’t digitally signed. The release has a SHA-256 checksum next to the file, which you can verify.",
           "question": "Why does Windows warn me during installation?"
         }
       },
