@@ -62,7 +62,7 @@
       "mixer": "Mikser w Studiu",
       "modules": {
         "core": {
-          "name": "Core",
+          "name": "Moduł główny",
           "text": "Ekran dotykowy 7 cali i osiem klawiszy."
         },
         "deck": {
@@ -70,7 +70,7 @@
           "text": "Dziewięć klawiszy, każdy z własnym wyświetlaczem."
         },
         "strip": {
-          "name": "Strip",
+          "name": "Kanał i Suma",
           "text": "Suwak 100 mm z silnikiem: gdy zmienisz dźwięk w Studiu, sam ustawi się na nowym poziomie."
         }
       },

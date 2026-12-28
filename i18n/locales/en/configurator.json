@@ -2,10 +2,10 @@
   "configurator": {
     "alt": "Render of the row. Bay: {place}. Inserts: {contents}. Position: {stand}.",
     "contents": {
-      "deck-deck": "Two ScreenKey decks",
-      "deck-encoders": "ScreenKey deck and Encoder deck",
+      "deck-deck": "Two Decks",
+      "deck-encoders": "Deck and Encoder deck",
       "encoders-blank": "Encoder deck and blank cover",
-      "encoders-deck": "Encoder deck and ScreenKey deck",
+      "encoders-deck": "Encoder deck and Deck",
       "encoders-encoders": "Two Encoder decks",
       "title": "Inserts, front and rear"
     },

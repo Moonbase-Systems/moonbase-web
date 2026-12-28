@@ -34,7 +34,7 @@
       "joint": "A module goes in from above, and the lock slider pulls it against its neighbour. The connectors then meet: {pins} pins, {pitch} mm apart. They carry power, an I²C bus and the line Core uses to tell the order of the modules.",
       "jointAlt": "The master strip moved away from Core, with the connector visible on its side.",
       "latch": "An insert clicks into the Bay from above. A pair of buttons on the front or rear of the Bay releases it. Power and data pass through {pins} spring contacts in the floor of the slot.",
-      "latchAlt": "The ScreenKey deck lifted above its slot in the Bay.",
+      "latchAlt": "The Deck lifted above its slot in the Bay.",
       "title": "Lock and connector"
     },
     "description": "A modular hardware controller for Moonbase Studio: a screen, motorised faders, encoders and keys with displays in one row.",
@@ -60,8 +60,8 @@
         "title": "USB⁠-⁠C ports"
       },
       "screenkey": {
-        "alt": "Keys of the ScreenKey deck with captions on their displays.",
-        "body": "Every key of the ScreenKey deck has its own {diagonal}″ display. The caption changes with the function of the key.",
+        "alt": "Keys of the Deck with captions on their displays.",
+        "body": "Every key of the Deck has its own {diagonal}″ display. The caption changes with the function of the key.",
         "title": "Keys with a display"
       },
       "title": "Up close"
@@ -73,9 +73,9 @@
     "lead": "A modular hardware controller for Moonbase Studio. A screen, motorised faders, encoders and keys with displays stand in one row.",
     "modules": {
       "bay": {
-        "alt": "The Bay with the ScreenKey deck in front and the Encoder deck behind it.",
+        "alt": "The Bay with the Deck in front and the Encoder deck behind it.",
         "body": [
-          "The Bay has a front slot and a rear slot. Each takes a ScreenKey deck, an Encoder deck or a blank, in any arrangement.",
+          "The Bay has a front slot and a rear slot. Each takes a Deck, an Encoder deck or a blank, in any arrangement.",
           "A slot gets power only after an insert is detected, and each slot has its own fuse."
         ],
         "name": "Bay",
@@ -100,12 +100,12 @@
         "summary": "The screen, the keys, the speaker and the link to the computer."
       },
       "deck": {
-        "alt": "ScreenKey deck: three rows of keys with captions, one key lit green.",
+        "alt": "Deck: three rows of keys with captions, one key lit green.",
         "body": [
-          "In the Bay the deck takes power and data from the row, and its cell charges.",
+          "In the Bay the Deck takes power and data from the row, and its cell charges.",
           "It is designed to work away from the row as well. It has its own cell, radio and USB⁠-⁠C port."
         ],
-        "name": "ScreenKey deck",
+        "name": "Deck",
         "summary": "Keys with their own displays and a cell for use away from the row."
       },
       "encoder-deck": {

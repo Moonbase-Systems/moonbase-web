@@ -4,8 +4,8 @@
  *   node scripts/media/capture-share.mjs --out <folder> [--base http://localhost:3010]
  *
  * The running site supplies the fonts, the colours, the wordmark and the renders. Text on a picture is only the
- * wordmark and a module name, which are the same in both languages. `pnpm media:build` picks the pictures up from
- * the `share` folder of $MOONBASE_WEB_CAPTURES.
+ * wordmark and a module name. The name comes from the Polish page, and both languages share the picture.
+ * `pnpm media:build` picks the pictures up from the `share` folder of $MOONBASE_WEB_CAPTURES.
  */
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
