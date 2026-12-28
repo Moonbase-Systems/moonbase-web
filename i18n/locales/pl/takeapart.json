@@ -13,9 +13,9 @@
     },
     "fallback": {
       "alt": {
-        "core": "Core z góry pod kątem",
+        "core": "Moduł główny z góry pod kątem",
         "joint": "Krawędzie dwóch modułów ze stykami i zamkiem",
-        "ports": "Tylna ścianka Core z dwoma gniazdami USB-C"
+        "ports": "Tylna ścianka modułu głównego z dwoma gniazdami USB-C"
       },
       "note": "Ta przeglądarka nie pokaże modelu 3D płynnie, więc oto nagranie tego samego widoku.",
       "video": "Nagranie: rząd Commandera rozbierany na części"
@@ -45,11 +45,11 @@
         "note": "{count} pinów"
       },
       "carrier": {
-        "name": "Nośnik stripu",
+        "name": "Płytka nośna",
         "note": "{controller}"
       },
       "channel": {
-        "name": "Channel strip",
+        "name": "Kanał",
         "note": "{width} mm"
       },
       "chocKeys": {
@@ -61,7 +61,7 @@
         "note": "{count} szt."
       },
       "core": {
-        "name": "Core",
+        "name": "Moduł główny",
         "note": "{width} mm"
       },
       "coreBoard": {
@@ -69,7 +69,7 @@
         "note": "zasilanie i magistrale"
       },
       "deck": {
-        "name": "ScreenKey deck",
+        "name": "Deck",
         "note": "wkład"
       },
       "deckBoard": {
@@ -77,7 +77,7 @@
         "note": "{controller}"
       },
       "encoder-deck": {
-        "name": "Encoder deck",
+        "name": "Enkodery",
         "note": "wkład"
       },
       "encoderBoard": {
@@ -92,11 +92,11 @@
         "note": "druk 3D, PETG"
       },
       "insertDeck": {
-        "name": "ScreenKey deck",
+        "name": "Deck",
         "note": "wkład przedni"
       },
       "insertEncoderDeck": {
-        "name": "Encoder deck",
+        "name": "Enkodery",
         "note": "wkład tylny"
       },
       "keyPlate": {
@@ -121,7 +121,7 @@
         "name": "Listwa zamka"
       },
       "master": {
-        "name": "Master strip",
+        "name": "Suma",
         "note": "{width} mm"
       },
       "panelBoard": {
@@ -166,24 +166,24 @@
         "title": "Bay"
       },
       "channel": {
-        "label": "Channel",
+        "label": "Kanał",
         "text": "Fader z silnikiem wisi pod pokrywą, a dwa enkodery stoją na własnej płytce z pierścieniami LED.",
-        "title": "Channel strip"
+        "title": "Kanał"
       },
       "core": {
-        "label": "Core",
+        "label": "Moduł główny",
         "text": "Ekran dotykowy, głośnik i klawisze nad jedną płytką, która rozdziela zasilanie i magistrale.",
-        "title": "Core"
+        "title": "Moduł główny"
       },
       "deck": {
         "label": "Deck",
         "text": "Dziewięć klawiszy z własnymi ekranami i ogniwo, dzięki któremu deck działa też poza rzędem.",
-        "title": "ScreenKey deck"
+        "title": "Deck"
       },
       "encoder-deck": {
-        "label": "Encoder deck",
+        "label": "Enkodery",
         "text": "Cztery enkodery z pierścieniami LED i rząd klawiszy Choc w obudowie wkładu.",
-        "title": "Encoder deck"
+        "title": "Enkodery"
       },
       "joint": {
         "label": "Złącze",
@@ -196,18 +196,18 @@
         "title": "Cały rząd, warstwa po warstwie"
       },
       "master": {
-        "label": "Master",
-        "text": "Ta sama budowa co channel strip, w szerszej obudowie i z większymi gałkami.",
-        "title": "Master strip"
+        "label": "Suma",
+        "text": "Ta sama budowa co w module Kanał, w szerszej obudowie i z większymi gałkami.",
+        "title": "Suma"
       },
       "ports": {
         "label": "Porty",
-        "text": "Dwa gniazda USB-C w Core: jedno na dane, drugie na zasilanie.",
+        "text": "Dwa gniazda USB-C w module głównym: jedno na dane, drugie na zasilanie.",
         "title": "Tylna ścianka"
       },
       "row": {
         "label": "Rząd",
-        "text": "Moduły stoją w jednym rzędzie, spięte zamkami. Z komputerem łączy je Core.",
+        "text": "Moduły stoją w jednym rzędzie, spięte zamkami. Z komputerem łączy je moduł główny.",
         "title": "Zamknięty rząd"
       }
     },

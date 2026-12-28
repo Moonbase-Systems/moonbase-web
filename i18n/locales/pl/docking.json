@@ -10,7 +10,7 @@
     "idea": "Jeden suwak dociąga moduł, trzyma go w rzędzie i zamyka wszystkie styki.",
     "parts": {
       "bar": "Listwa",
-      "core": "Core",
+      "core": "Moduł główny",
       "module": "Nowy moduł",
       "slider": "Suwak",
       "tongue": "Pióro"
@@ -22,7 +22,7 @@
       },
       "bus": {
         "label": "Zasil i przedstaw",
-        "text": "Przez styki płynie zasilanie. Core podaje sygnał CHAIN, nowy moduł zgłasza swój typ i numer, a Core nadaje mu adres."
+        "text": "Przez styki płynie zasilanie. Moduł główny podaje sygnał CHAIN, nowy moduł zgłasza swój typ i numer, a moduł główny nadaje mu adres."
       },
       "contact": {
         "label": "Zablokuj",

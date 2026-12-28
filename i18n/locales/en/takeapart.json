@@ -69,7 +69,7 @@
         "note": "power and buses"
       },
       "deck": {
-        "name": "ScreenKey deck",
+        "name": "Deck",
         "note": "insert"
       },
       "deckBoard": {
@@ -92,7 +92,7 @@
         "note": "3D print, PETG"
       },
       "insertDeck": {
-        "name": "ScreenKey deck",
+        "name": "Deck",
         "note": "front insert"
       },
       "insertEncoderDeck": {
@@ -166,7 +166,7 @@
         "title": "Bay"
       },
       "channel": {
-        "label": "Channel",
+        "label": "Channel strip",
         "text": "The motorised fader hangs under the lid, and two encoders stand on their own board with LED rings.",
         "title": "Channel strip"
       },
@@ -177,8 +177,8 @@
       },
       "deck": {
         "label": "Deck",
-        "text": "Nine keys with their own displays, and a cell that keeps the deck working away from the row.",
-        "title": "ScreenKey deck"
+        "text": "Nine keys with their own displays, and a cell that keeps the Deck working away from the row.",
+        "title": "Deck"
       },
       "encoder-deck": {
         "label": "Encoder deck",
@@ -196,7 +196,7 @@
         "title": "The whole row, layer by layer"
       },
       "master": {
-        "label": "Master",
+        "label": "Master strip",
         "text": "Built like the channel strip, in a wider housing and with larger knobs.",
         "title": "Master strip"
       },

@@ -18,10 +18,10 @@
         "ring-channel": "Pierścień LED",
         "ring-master": "Pierścień LED",
         "screenkey-deck": "Płytka główna",
-        "strip-channel": "Nośnik stripu",
+        "strip-channel": "Płytka nośna",
         "strip-encoders-channel": "Płytka enkoderów",
         "strip-encoders-master": "Płytka enkoderów",
-        "strip-master": "Nośnik stripu"
+        "strip-master": "Płytka nośna"
       },
       "title": "Płytki"
     },
@@ -31,16 +31,16 @@
       "title": "Steruje Moonbase Studio"
     },
     "connection": {
-      "joint": "Moduł wchodzi z góry, a suwak zamka dosuwa go do sąsiada. Stykają się wtedy złącza: {pins} pinów co {pitch} mm. Niosą zasilanie, magistralę I²C i linię, po której Core rozpoznaje kolejność modułów.",
-      "jointAlt": "Master strip odsunięty od Core, na jego boku widać złącze.",
+      "joint": "Moduł wchodzi z góry, a suwak zamka dosuwa go do sąsiada. Stykają się wtedy złącza: {pins} pinów co {pitch} mm. Niosą zasilanie, magistralę I²C i linię, po której moduł główny rozpoznaje kolejność modułów.",
+      "jointAlt": "Suma odsunięta od modułu głównego, na jej boku widać złącze.",
       "latch": "Wkład wchodzi do Bay z góry, na klik. Zwalnia go para przycisków z przodu albo z tyłu Bay. Zasilanie i dane idą przez {pins} styków sprężynowych w dnie wnęki.",
-      "latchAlt": "ScreenKey deck uniesiony nad wnęką Bay.",
+      "latchAlt": "Deck uniesiony nad wnęką Bay.",
       "title": "Zamek i złącze"
     },
     "description": "Modułowy kontroler sprzętowy dla Moonbase Studio: ekran, fadery z silnikami, enkodery i klawisze z wyświetlaczami w jednym rzędzie.",
     "details": {
       "choc": {
-        "alt": "Przezroczyste klawisze Core za ekranem, pod nimi świecą diody.",
+        "alt": "Przezroczyste klawisze modułu głównego za ekranem, pod nimi świecą diody.",
         "body": "Niskie przełączniki z przezroczystymi nakładkami i diodą RGB pod każdą. Nie mają nadruku, bo funkcję pokazuje ekran.",
         "title": "Klawisze mechaniczne"
       },
@@ -50,18 +50,18 @@
         "title": "Fader z silnikiem"
       },
       "knob-ring": {
-        "alt": "Złota i srebrna gałka master stripu ze świecącymi pierścieniami.",
-        "body": "{leds} diod RGB wokół enkodera pokazuje wartość jako słupek. Dokładną liczbę podaje ekran Core.",
+        "alt": "Złota i srebrna gałka modułu Suma ze świecącymi pierścieniami.",
+        "body": "{leds} diod RGB wokół enkodera pokazuje wartość jako słupek. Dokładną liczbę podaje ekran modułu głównego.",
         "title": "Pierścień LED"
       },
       "ports": {
-        "alt": "Tylna ścianka Core z dwoma gniazdami USB⁠-⁠C.",
-        "body": "Oba są z tyłu Core: jedno do danych, drugie do zasilacza USB Power Delivery.",
+        "alt": "Tylna ścianka modułu głównego z dwoma gniazdami USB⁠-⁠C.",
+        "body": "Oba są z tyłu modułu głównego: jedno do danych, drugie do zasilacza USB Power Delivery.",
         "title": "Gniazda USB⁠-⁠C"
       },
       "screenkey": {
-        "alt": "Klawisze ScreenKey decka z napisami na wyświetlaczach.",
-        "body": "Każdy klawisz ScreenKey decka ma własny wyświetlacz {diagonal}″. Podpis zmienia się razem z funkcją klawisza.",
+        "alt": "Klawisze decka z napisami na wyświetlaczach.",
+        "body": "Każdy klawisz decka ma własny wyświetlacz {diagonal}″. Podpis zmienia się razem z funkcją klawisza.",
         "title": "Klawisze z ekranem"
       },
       "title": "Z bliska"
@@ -73,57 +73,57 @@
     "lead": "Modułowy kontroler sprzętowy dla Moonbase Studio. Ekran, fadery z silnikami, enkodery i klawisze z wyświetlaczami stoją w jednym rzędzie.",
     "modules": {
       "bay": {
-        "alt": "Bay z ScreenKey deckiem z przodu i Encoder deckiem z tyłu.",
+        "alt": "Bay: z przodu Deck, z tyłu Enkodery.",
         "body": [
-          "Bay ma wnękę z przodu i z tyłu. Do każdej pasuje ScreenKey deck, Encoder deck albo zaślepka, w dowolnym układzie.",
+          "Bay ma wnękę z przodu i z tyłu. Do każdej pasuje Deck, Enkodery albo zaślepka, w dowolnym układzie.",
           "Zasilanie wnęki włącza się dopiero po wykryciu wkładu, a każda wnęka ma własny bezpiecznik."
         ],
         "name": "Bay",
         "summary": "Wnęki na wymienne wkłady."
       },
       "channel": {
-        "alt": "Channel strip: czarna i srebrna gałka, niżej fader.",
+        "alt": "Kanał: czarna i srebrna gałka, niżej fader.",
         "body": [
-          "Channel strip obsługuje jeden kanał. Ma ten sam fader i te same enkodery co master strip, ale węższą obudowę i mniejsze gałki.",
+          "Moduł Kanał obsługuje jeden kanał. Ma ten sam fader i te same enkodery co Suma, ale węższą obudowę i mniejsze gałki.",
           "Silnikiem fadera steruje płytka FaderBuddy. Ustawia suwak w zadanej pozycji i wykrywa dotyk."
         ],
-        "name": "Channel strip",
+        "name": "Kanał",
         "summary": "Fader i enkodery w wąskiej obudowie, do jednego kanału."
       },
       "core": {
-        "alt": "Core: ekran z przodu, za nim rząd klawiszy, głośnik i pasek świetlny.",
+        "alt": "Moduł główny: ekran z przodu, za nim rząd klawiszy, głośnik i pasek świetlny.",
         "body": [
-          "Core zarządza całym rzędem: rozdziela zasilanie, nadaje modułom adresy i rysuje interfejs na ekranie.",
+          "Moduł główny zarządza całym rzędem: rozdziela zasilanie, nadaje modułom adresy i rysuje interfejs na ekranie.",
           "Za ekranem są klawisze, głośnik i pasek świetlny po obu stronach znaku NFC. Klawisze nie mają podpisów, bo ich funkcję pokazuje ekran."
         ],
-        "name": "Core",
+        "name": "Moduł główny",
         "summary": "Ekran, klawisze, głośnik i połączenie z komputerem."
       },
       "deck": {
-        "alt": "ScreenKey deck: trzy rzędy klawiszy z napisami, jeden klawisz świeci na zielono.",
+        "alt": "Deck: trzy rzędy klawiszy z napisami, jeden klawisz świeci na zielono.",
         "body": [
           "We wnęce Bay deck dostaje zasilanie i dane z rzędu, a jego ogniwo się ładuje.",
           "Jest zaprojektowany także do pracy poza rzędem. Ma własne ogniwo, radio i gniazdo USB⁠-⁠C."
         ],
-        "name": "ScreenKey deck",
+        "name": "Deck",
         "summary": "Klawisze z własnymi wyświetlaczami i ogniwo do pracy poza rzędem."
       },
       "encoder-deck": {
-        "alt": "Encoder deck: cztery gałki ze świecącymi pierścieniami i rząd klawiszy.",
+        "alt": "Enkodery: cztery gałki ze świecącymi pierścieniami i rząd klawiszy.",
         "body": [
-          "Encoder deck dodaje do rzędu enkodery takie same jak w channel stripie i rząd klawiszy mechanicznych.",
+          "Wkład Enkodery dodaje do rzędu enkodery takie same jak w module Kanał i rząd klawiszy mechanicznych.",
           "Zasilanie i dane bierze z Bay. Nie ma ogniwa ani gniazda USB, więc poza wnęką nie działa."
         ],
-        "name": "Encoder deck",
+        "name": "Enkodery",
         "summary": "Enkodery z pierścieniami LED i klawisze mechaniczne."
       },
       "master": {
-        "alt": "Master strip: złota i srebrna gałka, niżej fader.",
+        "alt": "Suma: złota i srebrna gałka, niżej fader.",
         "body": [
-          "Master strip obsługuje główny poziom dźwięku albo inny najważniejszy parametr. Ma szerszą obudowę i większe gałki niż channel strip: złotą i srebrną.",
-          "Pierścień LED wokół gałki pokazuje wartość jako słupek. Dokładną liczbę podaje ekran Core."
+          "Suma obsługuje główny poziom dźwięku albo inny najważniejszy parametr. Ma szerszą obudowę i większe gałki niż Kanał: złotą i srebrną.",
+          "Pierścień LED wokół gałki pokazuje wartość jako słupek. Dokładną liczbę podaje ekran modułu głównego."
         ],
-        "name": "Master strip",
+        "name": "Suma",
         "summary": "Fader i enkodery z dużymi gałkami, do głównego poziomu dźwięku."
       }
     },
@@ -143,7 +143,7 @@
       "widthNote": "głębokość {depth} mm"
     },
     "overview": {
-      "body": "Core ma ekran dotykowy {diagonal}″ i łączy się z komputerem przez USB⁠-⁠C. Obok niego stają stripy z faderami i Bay z wymiennymi wkładami, w dowolnej kolejności.",
+      "body": "Moduł główny ma ekran dotykowy {diagonal}″ i łączy się z komputerem przez USB⁠-⁠C. Obok niego stają moduły z faderami i Bay z wymiennymi wkładami, w dowolnej kolejności.",
       "link": "Sąsiednie moduły spina zamek i złącze, które przenosi zasilanie i dane. Między modułami nie ma kabli.",
       "row": "Rząd na renderach",
       "title": "Kontroler złożony z modułów"
@@ -153,7 +153,7 @@
       "next": "Następny moduł",
       "previous": "Poprzedni moduł"
     },
-    "rowAlt": "Commander w układzie: dwa channel stripy, master strip, Core z ekranem i Bay z dwoma wkładami.",
+    "rowAlt": "Commander w układzie: dwa moduły Kanał, Suma, moduł główny z ekranem i Bay z dwoma wkładami.",
     "specs": {
       "bayConnector": "{pins} styków w dnie",
       "cell": "Ogniwo Li-Po",
