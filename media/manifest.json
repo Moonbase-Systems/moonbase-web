@@ -1286,14 +1286,20 @@
     }
   },
   "share": {
-    "bay": { "file": "share-bay.3ef0f43b08.jpg", "height": 630, "width": 1200 },
-    "channel": { "file": "share-channel.079f9878cf.jpg", "height": 630, "width": 1200 },
+    "bay-en": { "file": "share-bay-en.3ef0f43b08.jpg", "height": 630, "width": 1200 },
+    "bay-pl": { "file": "share-bay-pl.3ef0f43b08.jpg", "height": 630, "width": 1200 },
+    "channel-en": { "file": "share-channel-en.079f9878cf.jpg", "height": 630, "width": 1200 },
+    "channel-pl": { "file": "share-channel-pl.2f001e92b4.jpg", "height": 630, "width": 1200 },
     "commander": { "file": "share-commander.7c05334f85.jpg", "height": 630, "width": 1200 },
-    "core": { "file": "share-core.db825a0ed8.jpg", "height": 630, "width": 1200 },
-    "deck": { "file": "share-deck.0aae27cb05.jpg", "height": 630, "width": 1200 },
-    "encoder-deck": { "file": "share-encoder-deck.144f8dd14f.jpg", "height": 630, "width": 1200 },
+    "core-en": { "file": "share-core-en.db825a0ed8.jpg", "height": 630, "width": 1200 },
+    "core-pl": { "file": "share-core-pl.946581e501.jpg", "height": 630, "width": 1200 },
+    "deck-en": { "file": "share-deck-en.26d74c7079.jpg", "height": 630, "width": 1200 },
+    "deck-pl": { "file": "share-deck-pl.26d74c7079.jpg", "height": 630, "width": 1200 },
+    "encoder-deck-en": { "file": "share-encoder-deck-en.144f8dd14f.jpg", "height": 630, "width": 1200 },
+    "encoder-deck-pl": { "file": "share-encoder-deck-pl.d957c21c10.jpg", "height": 630, "width": 1200 },
     "home": { "file": "share-home.f6d6bc5cff.jpg", "height": 630, "width": 1200 },
-    "master": { "file": "share-master.5b6187ff93.jpg", "height": 630, "width": 1200 }
+    "master-en": { "file": "share-master-en.5b6187ff93.jpg", "height": 630, "width": 1200 },
+    "master-pl": { "file": "share-master-pl.19319d2382.jpg", "height": 630, "width": 1200 }
   },
   "videos": {
     "takeapart-tour": { "bytes": 6876850, "file": "takeapart-tour.782162ab8b.mp4", "height": 894, "width": 1600 }

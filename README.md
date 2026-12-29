@@ -51,7 +51,8 @@ Images, the turntable and the 3D model of the Commander pages are not in git. `p
 Pages never write a file name. They use `<MediaStill>` or the functions in `app/composables/useMedia.ts`.
 
 `scripts/media/capture-share.mjs` makes the pictures for shared links from the running site. Run it again into
-`$MOONBASE_WEB_CAPTURES/share` when a hero render or the wordmark changes, then run `pnpm media:build`.
+`$MOONBASE_WEB_CAPTURES/share` when a hero render, the name of a module or the wordmark changes, then run
+`pnpm media:build`. Every module has one picture in each language.
 
 `MEDIA_SYNC_TARGET=<admin>@<host> scripts/media/sync.sh` copies `.media/` to the host. Sync before deploying a version
 with a new manifest. The container reads the folder named by `MEDIA_DIR`.
