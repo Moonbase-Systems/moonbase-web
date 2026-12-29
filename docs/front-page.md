@@ -309,7 +309,6 @@ it yet.
 | CGI Moon Kit, NASA SVS / Ernie Wright               | Moon                     | Name NASA as the source |
 | Blue Marble Next Generation, NASA Earth Observatory | Earth by day             | Name NASA as the source |
 | Earth at Night, NASA Earth Observatory              | City lights              | Name NASA as the source |
-| Fader cap by omriharel, Thingiverse 4557896         | Commander                | CC BY 4.0, changed      |
 
 NASA must not seem to support Moonbase, and its logo must not appear
 ([terms](https://www.nasa.gov/nasa-brand-center/images-and-media/)). The footer and `/credits` say so. Addresses and

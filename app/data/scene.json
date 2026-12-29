@@ -1,16 +1,5 @@
 {
-  "credits": [
-    {
-      "author": "omriharel",
-      "changes": "Modified: our cap keeps the saddle, the side ribs and the hollow underside, and has a new socket and a white centre stripe.",
-      "licence": "CC BY 4.0",
-      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-      "part": "fader cap",
-      "parts": "fader-cap$",
-      "source": "https://www.thingiverse.com/thing:4557896",
-      "title": "Fader cap for slide potentiometer (4x1 mm)"
-    }
-  ],
+  "credits": [],
   "explode": {
     "gap": 10,
     "insert_lift": 393.3,
