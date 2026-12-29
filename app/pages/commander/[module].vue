@@ -7,7 +7,7 @@ definePageMeta({
   validate: (route) => isModuleId(route.params.module),
 });
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 const route = useRoute();
 const localePath = useLocalePath();
 
@@ -18,7 +18,7 @@ const name = computed(() => t(`commander.modules.${id}.name`));
 usePageMeta({
   title: () => `${name.value} · ${t('commander.title')}`,
   description: () => t(`commander.modules.${id}.summary`),
-  share: id,
+  share: () => `${id}-${locale.value}` as const,
   shareAlt: () => t(`commander.modules.${id}.alt`),
 });
 </script>
