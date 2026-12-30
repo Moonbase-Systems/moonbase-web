@@ -1,0 +1,20 @@
+{
+  "security": {
+    "fixed": {
+      "none": "We have not announced any fixed vulnerabilities so far.",
+      "title": "Fixed vulnerabilities"
+    },
+    "lead": "The Commander is a prototype from an engineering thesis, not a finished product, and it is not for sale. The company Moonbase Systems does not exist yet, and we do not have an address for reporting vulnerabilities yet.",
+    "report": {
+      "cert": "Report a security vulnerability to CERT Polska: {address}.",
+      "certAddress": "https://cert.pl/en/cvd/",
+      "later": "When the address works, we will describe here how to report a vulnerability and what we do with it.",
+      "title": "How to report"
+    },
+    "scope": {
+      "body": "This page covers the firmware of the Commander modules: Core, Master strip, Channel strip, Deck, Encoder deck and Bay. It does not cover Moonbase Studio, Moonbase Bridge or this website.",
+      "title": "What this covers"
+    },
+    "title": "Report a vulnerability"
+  }
+}

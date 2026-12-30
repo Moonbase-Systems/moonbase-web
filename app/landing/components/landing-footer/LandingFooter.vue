@@ -46,6 +46,13 @@ const SECTIONS = ['studio', 'bridge', 'commander'] as const;
         >
           {{ t('landing.nav.credits') }}
         </NuxtLink>
+        <NuxtLink
+          :to="localePath('/security')"
+          class="text-on-surface-dim"
+          :class="LANDING_NAV_LINK"
+        >
+          {{ t('security.title') }}
+        </NuxtLink>
         <LandingLanguageLink class="-mx-x-sm text-on-surface-dim min-w-[4.4rem]" />
       </nav>
       <p class="text-body-sm text-on-surface-dim basis-full">{{ t('landing.footer.note') }}</p>

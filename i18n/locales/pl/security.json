@@ -1,0 +1,20 @@
+{
+  "security": {
+    "fixed": {
+      "none": "Nie ogłosiliśmy dotąd żadnej usuniętej luki.",
+      "title": "Usunięte luki"
+    },
+    "lead": "Commander to prototyp z pracy inżynierskiej, a nie gotowy produkt, i nie jest w sprzedaży. Firma Moonbase Systems jeszcze nie istnieje i nie mamy jeszcze adresu do zgłaszania luk.",
+    "report": {
+      "cert": "Lukę w zabezpieczeniach zgłoś do CERT Polska: {address}.",
+      "certAddress": "https://cert.pl/cvd/",
+      "later": "Gdy adres zacznie działać, opiszemy tu, jak zgłosić lukę i co z nią robimy.",
+      "title": "Jak zgłosić lukę"
+    },
+    "scope": {
+      "body": "Ta strona dotyczy oprogramowania w modułach Commandera: Moduł główny, Suma, Kanał, Deck, Enkodery i Bay. Nie obejmuje Moonbase Studio, Moonbase Bridge ani tej strony internetowej.",
+      "title": "Czego to dotyczy"
+    },
+    "title": "Zgłaszanie luk"
+  }
+}
