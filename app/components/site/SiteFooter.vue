@@ -23,6 +23,14 @@ const linkClass =
         </NuxtLink>
       </li>
       <li>
+        <NuxtLink
+          :to="localePath('/security')"
+          :class="linkClass"
+        >
+          {{ t('security.title') }}
+        </NuxtLink>
+      </li>
+      <li>
         <a
           :href="GITHUB_URL"
           :class="linkClass"

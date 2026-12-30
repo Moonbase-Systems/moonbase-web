@@ -14,7 +14,7 @@ const VIEWPORTS = [
   { width: 390, height: 844 },
 ];
 const MODULES = ['core', 'master', 'channel', 'bay', 'deck', 'encoder-deck'];
-const ALL_ROUTES = ['/', '/credits', '/commander', ...MODULES.map((id) => `/commander/${id}`)];
+const ALL_ROUTES = ['/', '/credits', '/security', '/commander', ...MODULES.map((id) => `/commander/${id}`)];
 
 const { values } = parseArgs({
   options: {
